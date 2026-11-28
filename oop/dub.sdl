@@ -10,10 +10,6 @@ targetName "uim-oop"
 targetType "library"
 targetPath "build"
 
-// Source and import paths
-sourcePaths "source"
-importPaths "source"
-
 // Dependencies
 dependency "uim-framework:core" path=".."
 
