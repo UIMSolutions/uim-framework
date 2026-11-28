@@ -5,7 +5,7 @@
 *****************************************************************************************************************/
 module uim.oop.patterns.transferobjects;
 
-public {
+public:
   import uim.oop.patterns.transferobjects.interfaces;
   import uim.oop.patterns.transferobjects.transferobject;
-}
+

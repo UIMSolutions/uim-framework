@@ -5,11 +5,7 @@
 *****************************************************************************************************************/
 module uim.oop.patterns.chains;
 
-public { // Packages
+public: // Packages
   import uim.oop.patterns.chains.classes;
   import uim.oop.patterns.chains.helpers;
   import uim.oop.patterns.chains.interfaces;
-}
-
-public { // Modules
-}

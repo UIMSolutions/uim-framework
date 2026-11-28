@@ -5,6 +5,6 @@
 *****************************************************************************************************************/
 module uim.oop.patterns.transferobjects.tests;
 
-public {
+public:
   import uim.oop.patterns.transferobjects.tests.test;
-}
+

@@ -5,7 +5,7 @@
 *****************************************************************************************************************/
 module uim.oop.patterns;
 
-public {
+public:
     import uim.oop.patterns.bridges;
     import uim.oop.patterns.chains;
     import uim.oop.patterns.commands;
@@ -28,5 +28,4 @@ public {
     import uim.oop.patterns.strategies;
     import uim.oop.patterns.transferobjects;
     import uim.oop.patterns.visitors;
-}
 /* public import uim.oop.patterns.singleton; */
