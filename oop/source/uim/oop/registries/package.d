@@ -5,11 +5,9 @@
 *****************************************************************************************************************/
 module uim.oop.registries;
 
-public {
+public:
   import uim.oop.registries.helpers;
-}
 
-public {
   import uim.oop.registries.registry;
   import uim.oop.registries.interfaces;
   import uim.oop.registries.hierarchical;
@@ -17,4 +15,4 @@ public {
   import uim.oop.registries.singleton;
   import uim.oop.registries.threadsafe;
   import uim.oop.registries.typed;
-}
+

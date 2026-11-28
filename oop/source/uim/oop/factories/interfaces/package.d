@@ -5,7 +5,6 @@
 *****************************************************************************************************************/
 module uim.oop.factories.interfaces;
 
-public {
+public:
   import uim.oop.factories.interfaces.abstract_;
   import uim.oop.factories.interfaces.factory;
-}

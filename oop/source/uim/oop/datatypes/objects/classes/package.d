@@ -5,6 +5,5 @@
 *****************************************************************************************************************/
 module uim.oop.datatypes.objects.classes;
 
-public {
+public:
   import uim.oop.datatypes.objects.classes.obj;
-}

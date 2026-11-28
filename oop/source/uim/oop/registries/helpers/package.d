@@ -5,7 +5,6 @@
 *****************************************************************************************************************/
 module uim.oop.registries.helpers;
 
-public {
+public:
   import uim.oop.registries.helpers.factory;
   // import uim.oop.registries.helpers.registry;
-}

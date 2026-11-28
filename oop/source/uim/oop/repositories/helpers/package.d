@@ -5,6 +5,6 @@
 *****************************************************************************************************************/
 module uim.oop.repositories.helpers;
 
-public {
+public:
     import uim.oop.repositories.helpers.factory;
-}
+

@@ -5,6 +5,5 @@
 *****************************************************************************************************************/
 module uim.oop.factories.tests;
 
-public {
+public:
   import uim.oop.factories.tests.test;
-}

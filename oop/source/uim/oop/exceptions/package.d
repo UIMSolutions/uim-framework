@@ -5,6 +5,5 @@
 *****************************************************************************************************************/
 module uim.oop.exceptions;
 
-public {
+public:
     import uim.oop.exceptions.exception;
-}

@@ -43,7 +43,7 @@ module uim.oop.containers.plist;
  * ---
  */
 
-public {
+public:
     import uim.oop;
 
     import uim.oop.containers.plist.exceptions;
@@ -51,4 +51,4 @@ public {
     import uim.oop.containers.plist.propertylist;
     import uim.oop.containers.plist.xml;
     import uim.oop.containers.plist.json;
-}
+

@@ -5,6 +5,5 @@
 *****************************************************************************************************************/
 module uim.oop.datatypes.objects.interfaces;
 
-public {
+public:
     import uim.oop.datatypes.objects.interfaces.obj;
-}

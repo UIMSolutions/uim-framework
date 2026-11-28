@@ -5,7 +5,6 @@
 *****************************************************************************************************************/
 module uim.oop.factories.helpers;
 
-public {
+public:
   import uim.oop.factories.helpers.builder;
   import uim.oop.factories.helpers.singleton;
-}

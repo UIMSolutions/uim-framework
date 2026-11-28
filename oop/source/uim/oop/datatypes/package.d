@@ -5,6 +5,6 @@
 *****************************************************************************************************************/
 module uim.oop.datatypes;
 
-public {
+public:
     import uim.oop.datatypes.objects;
-}
+
