@@ -5,8 +5,7 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.jsons.types.scalars;
 
-public {
+public:
   import uim.core.datatypes.jsons.types.scalars.get;
   import uim.core.datatypes.jsons.types.scalars.remove;
   import uim.core.datatypes.jsons.types.scalars.typecheck;
-}

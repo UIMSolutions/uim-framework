@@ -5,9 +5,9 @@
 *****************************************************************************************************************/
 module uim.service.classes.tenants;
 
-public {
+public:
   import uim.service.classes.tenants.controller;
   import uim.service.classes.tenants.middleware;
   import uim.service.classes.tenants.repository;
   import uim.service.classes.tenants.tenant;
-}
+

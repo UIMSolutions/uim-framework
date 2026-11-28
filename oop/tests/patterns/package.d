@@ -1,6 +1,11 @@
+/****************************************************************************************************************
+* Copyright: © 2018-2026 Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*) 
+* License: Subject to the terms of the Apache 2.0 license, as written in the included LICENSE.txt file. 
+* Authors: Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*)
+*****************************************************************************************************************/
 module oop.tests.patterns;
 
-public {
+public:
     import oop.tests.patterns.bridges;
     import oop.tests.patterns.chains;
     import oop.tests.patterns.commands;
@@ -18,4 +23,3 @@ public {
     import oop.tests.patterns.states;
     import oop.tests.patterns.strategies;
     import oop.tests.patterns.visitors;
-}

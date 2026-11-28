@@ -5,6 +5,5 @@
 *****************************************************************************************************************/
 module oop.tests.helpers;
 
-public {
+public:
     import oop.tests.helpers.classes;
-}

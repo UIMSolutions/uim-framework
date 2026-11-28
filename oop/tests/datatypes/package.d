@@ -5,6 +5,6 @@
 *****************************************************************************************************************/
 module oop.tests.datatypes;
 
-public {
+public:
   import oop.tests.datatypes.objects;
-}
+

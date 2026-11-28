@@ -5,8 +5,8 @@
 *****************************************************************************************************************/
 module oop.tests;
 
-public {
+public:
   import oop.tests.helpers;
   import oop.tests.datatypes;
   import oop.tests.patterns;
-}
+

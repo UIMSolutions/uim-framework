@@ -5,6 +5,6 @@
 *****************************************************************************************************************/
 module uim.service.application.services;
 
-public {
+public:
   import uim.service.application.services.documents;
-}
+
