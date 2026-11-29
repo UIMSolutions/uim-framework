@@ -13,7 +13,7 @@ mixin(ShowModule!());
 @safe:
 
 // Registry for Services
-class ServiceRegistry : UIMRegistry!(string, IService) {
+class ServiceRegistry : Registry!(string, IService) {
   this() {
     super();
   }

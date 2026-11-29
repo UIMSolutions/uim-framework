@@ -74,18 +74,60 @@ class SingletonRegistry(K, V) : IRegistry!(K, V) {
   size_t count() {
     return _instances.length;
   }
+
+  /// Returns true if the registry is empty
+  bool isEmpty() {
+    return _instances.length == 0 && _factories.length == 0;
+  }
+
+  /// Returns true if the registry contains the specified key either in the instances or in the factories.
+  bool containsKey(K key) {
+    return (key in _instances) !is null || (key in _factories) !is null;
+  }
+  
+  /// Returns true if the registry contains the specified value in the instances.
+  bool containsValue(V value) {
+    return false; // TODO: _instances.values.any!(v => v == value);
+  }
+
+  /// Returns the value associated with the specified key, or throws an exception if the key does not exist
+  V getOrThrow(K key) {
+    if (key in _instances) {
+      return _instances[key];
+    }
+    if (key in _factories) {
+      auto instance = _factories[key]();
+      _instances[key] = instance;
+      return instance;
+    }
+    throw new Exception("Item not found in singleton registry: " ~ key.to!string);
+  }
+
+  /// Returns the value associated with the specified key, or the default value if the key does not exist
+  V getOrDefault(K key, V defaultValue) {
+    if (key in _instances) {
+      return _instances[key];
+    }
+    if (key in _factories) {
+      auto instance = _factories[key]();
+      _instances[key] = instance;
+      return instance;
+    }
+    return defaultValue;
+  }
+
 }
 ///
 unittest {
   mixin(ShowTest!"Testing SingletonRegistry class...");
   
-  class Service {
+  class TestService {
     int value;
     this() { value = 42; }
   }
   
-  auto registry = new SingletonRegistry!(string, Service);
-  registry.register("service", () => new Service());
+  auto registry = new SingletonRegistry!(string, TestService);
+  registry.register("service", () => new TestService());
   
   auto instance1 = registry.get("service");
   auto instance2 = registry.get("service");

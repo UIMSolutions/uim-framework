@@ -12,7 +12,7 @@ mixin(ShowModule!());
 @safe:
 
 // Registry for Commands
-class CommandRegistry : UIMRegistry!(string, ICommand) {
+class CommandRegistry : Registry!(string, ICommand) {
   this() {
     super();
   }

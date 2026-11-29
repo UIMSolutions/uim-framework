@@ -25,7 +25,7 @@ mixin(ShowModule!());
   * assert(child.get("local") == 200); // Local item
   * assert(child.get("global") == 100); // Inherited from parent
   */
-class HierarchicalRegistry(K, V) : IRegistry!(K, V) {
+class HierarchicalRegistry(K, V) : IRegistry!(K, V) {///
   private V[K] _items;
   private HierarchicalRegistry!(K, V) _parent;
 
@@ -95,10 +95,55 @@ class HierarchicalRegistry(K, V) : IRegistry!(K, V) {
   HierarchicalRegistry!(K, V) createChild() {
     return new HierarchicalRegistry!(K, V)(this);
   }
+
+  /// Returns true if the registry is empty
+  bool isEmpty() {
+    return _items.length == 0;
+  }
+
+  /// Returns true if the registry contains the specified key
+  bool containsKey(K key) {
+    return (key in _items) !is null || (_parent !is null && _parent.containsKey(key));
+  }
+  
+  /// Returns true if the registry contains the specified value
+  bool containsValue(V value) {
+    if (_items.values.any!(v => v == value)) {
+      return true;
+    }
+    if (_parent !is null) {
+      return _parent.containsValue(value);
+    }
+    return false;
+  }
+
+  /// Returns the value associated with the specified key, or the default value if the key does not exist
+  V getOrDefault(K key, V defaultValue) {
+    if (auto item = key in _items) {
+      return *item;
+    }
+    if (_parent !is null) {
+      return _parent.getOrDefault(key, defaultValue);
+    }
+    return defaultValue;
+  }
+  
+  /// Returns the value associated with the specified key, or throws an exception if the key does not exist
+  V getOrThrow(K key) {
+    if (key in _items) {
+      return _items[key];
+    }
+    if (_parent !is null) {
+      return _parent.getOrThrow(key);
+    }
+    throw new Exception("Item not found in hierarchical registry: " ~ key.to!string);
+  }
+
 }
 ///
 unittest {
-  // Test hierarchical registry
+  mixin(ShowTest!"Test hierarchical registry");
+
   auto parent = new HierarchicalRegistry!(string, int);
   parent.register("global", 100);
   

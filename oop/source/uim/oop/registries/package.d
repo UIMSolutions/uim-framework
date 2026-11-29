@@ -11,7 +11,7 @@ public:
   import uim.oop.registries.registry;
   import uim.oop.registries.interfaces;
   import uim.oop.registries.hierarchical;
-  import uim.oop.registries.lazy_;
+  import uim.oop.registries.cached;
   import uim.oop.registries.singleton;
   import uim.oop.registries.threadsafe;
   import uim.oop.registries.typed;

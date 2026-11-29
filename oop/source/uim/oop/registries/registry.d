@@ -11,41 +11,43 @@ mixin(ShowModule!());
 
 @safe:
 
-/**
- * Basic registry implementation
- */
-class UIMRegistry(K, V) : IRegistry!(K, V) {
+
+/// Basic registry implementation
+class Registry(K, V) : IRegistry!(K, V) {
   this() {
   }
 
-  private static UIMRegistry!(K, V) _instance;
-  static UIMRegistry!(K, V) instance() {
+  private static Registry!(K, V) _instance;
+  static Registry!(K, V) instance() {
     if (_instance is null) {
-      _instance = new UIMRegistry!(K, V)();
+      _instance = new Registry!(K, V)();
     }
     return _instance;
   }
 
   protected V[K] _items;
 
+  /// Registers a key-value pair in the registry
   IRegistry!(K, V) register(K key, V value) {
     _items[key] = value;
     return this;
   }
 
+  /// Retrieves the value associated with the specified key
   V get(K key) {
-    if (auto item = key in _items) {
-      return *item;
+    if (has(key)) {
+      return _items[key];
     }
     throw new Exception("Item not found in registry: " ~ key.to!string);
   }
 
+  /// Retrieves the value associated with the specified key, or the default value if the key does not exist
   V get(K key, V defaultValue) {
-    return (key in _items) ? _items[key] : defaultValue;
+    return (has(key)) ? _items[key] : defaultValue;
   }
 
   bool has(K key) {
-    return (key in _items) !is null;
+    return (key in _items) ? true : false;
   }
 
   IRegistry!(K, V) unregister(K key) {
@@ -79,10 +81,38 @@ class UIMRegistry(K, V) : IRegistry!(K, V) {
     }
     return result;
   }
+
+  /// Returns true if the registry is empty
+  bool isEmpty() {
+    return _items.length == 0;
+  }
+
+  /// Returns true if the registry contains the specified key
+  bool containsKey(K key) {
+    return has(key);
+  }
+  
+  /// Returns true if the registry contains the specified value
+  bool containsValue(V value) {
+    return _items.values.any!(v => v == value);
+  }
+
+  /// Returns the value associated with the specified key, or the default value if the key does not exist
+  V getOrDefault(K key, V defaultValue) {
+    return (has(key)) ? _items[key] : defaultValue;
+  }
+
+  /// Returns the value associated with the specified key, or throws an exception if the key does not exist
+  V getOrThrow(K key) {
+    if (has(key)) {
+      return _items[key];
+    }
+    throw new Exception("Item not found in registry: " ~ key.to!string);
+  }
 }
 ///
 unittest {
-  auto registry = UIMRegistry!(string, int).instance();
+  auto registry = Registry!(string, int).instance();
   registry.register("one", 1);
   registry.register("two", 2);
 
