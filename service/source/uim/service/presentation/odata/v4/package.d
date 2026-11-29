@@ -5,10 +5,10 @@
 *****************************************************************************************************************/
 module uim.service.presentation.odata.v4;
 
-public {
+public:
   import uim.service.presentation.odata.v4.edm;
   import uim.service.presentation.odata.v4.enumerations;
   import uim.service.presentation.odata.v4.payload;
   import uim.service.presentation.odata.v4.service;
   import uim.service.presentation.odata.v4.uri;
-}
+

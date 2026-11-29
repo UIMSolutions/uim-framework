@@ -5,10 +5,10 @@
 *****************************************************************************************************************/
 module uim.web.js;
 
-public {
+public:
   import uim.web.js.dom;
   import uim.web.js.fetch;
   import uim.web.js.functions;
   import uim.web.js.script;
   import uim.web.js.values;
-}
+

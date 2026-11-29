@@ -5,7 +5,7 @@
 *****************************************************************************************************************/
 module uim.web.html;
 
-public {
+public:
   import uim.web.html.attributes;
   import uim.web.html.document;
   import uim.web.html.element;
@@ -16,4 +16,4 @@ public {
   import uim.web.html.semantic;
   import uim.web.html.tables;
   import uim.web.html.text;
-}
+

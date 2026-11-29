@@ -5,10 +5,10 @@
 *****************************************************************************************************************/
 module uim.web.http;
 
-public {
+public:
   import uim.web.http.cookies;
   import uim.web.http.headers;
   import uim.web.http.methods;
   import uim.web.http.mimetypes;
   import uim.web.http.status;
-}
+

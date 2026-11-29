@@ -12,9 +12,9 @@
 /// ---
 module uim.service.presentation.cli;
 
-public {
+public:
   import uim.service.presentation.cli.args;
   import uim.service.presentation.cli.table;
   import uim.service.presentation.cli.app;
   import uim.service.presentation.cli.entities;
-}
+

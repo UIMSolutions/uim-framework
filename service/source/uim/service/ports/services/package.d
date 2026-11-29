@@ -6,7 +6,7 @@
 /// Driving ports used by the generic presentation adapters.
 module uim.service.ports.services;
 
-public {
+public:
   import uim.service.ports.services.context;
   import uim.service.ports.services.entitysets;
-}
+

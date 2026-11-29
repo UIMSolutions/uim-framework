@@ -5,6 +5,6 @@
 *****************************************************************************************************************/
 module uim.oop.formatters.tests;
 
-public { // Modules
+public
+  // Modules
   import uim.oop.formatters.tests.test;
-}

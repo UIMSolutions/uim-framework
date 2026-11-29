@@ -5,7 +5,7 @@
 *****************************************************************************************************************/
 module uim.web.css;
 
-public {
+public:
   import uim.web.css.colors;
   import uim.web.css.declaration;
   import uim.web.css.functions;
@@ -17,4 +17,3 @@ public {
   import uim.web.css.stylesheet;
   import uim.web.css.units;
   import uim.web.css.variables;
-}

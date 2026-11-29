@@ -5,9 +5,9 @@
 *****************************************************************************************************************/
 module uim.web.url;
 
-public {
+public:
   import uim.web.url.encoding;
   import uim.web.url.query;
   import uim.web.url.slug;
   import uim.web.url.url;
-}
+

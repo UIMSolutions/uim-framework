@@ -12,7 +12,7 @@
 ///   import uim.service.presentation.gui;    // GtkD desktop GUI
 module uim.service;
 
-public {
+public:
   import uim.core;
   import uim.oop;
   import uim.errors;
@@ -34,4 +34,4 @@ public {
   import uim.service.tests;
   import uim.service.udas;
   import uim.service.vibeservice;
-}
+

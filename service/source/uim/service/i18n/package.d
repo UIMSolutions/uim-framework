@@ -5,7 +5,6 @@
 *****************************************************************************************************************/
 module uim.service.i18n;
 
-public {
+public:
     import uim.service.i18n.interfaces;
     import uim.service.i18n.translator;
-}

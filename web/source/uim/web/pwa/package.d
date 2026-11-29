@@ -5,9 +5,9 @@
 *****************************************************************************************************************/
 module uim.web.pwa;
 
-public {
+public:
   import uim.web.pwa.enumerations;
   import uim.web.pwa.manifest;
   import uim.web.pwa.registration;
   import uim.web.pwa.serviceworker;
-}
+

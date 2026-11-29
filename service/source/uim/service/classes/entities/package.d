@@ -5,7 +5,7 @@
 *****************************************************************************************************************/
 module uim.service.classes.entities;
 
-public {
+public:
   import uim.service.classes.entities.entity;
   import uim.service.classes.entities.tenant;
-}
+

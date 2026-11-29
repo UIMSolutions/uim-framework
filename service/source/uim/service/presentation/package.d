@@ -8,8 +8,8 @@ module uim.service.presentation;
 import uim.service.mixins.imports;
 
 // cli, gui and odata are opt-in (see uim.service)
-public {
+public:
     mixin(GenerateImports!("uim.service.presentation", ["http", "web"]));
     import uim.service.presentation.tcp;
     import uim.service.presentation.unix;
-}
+

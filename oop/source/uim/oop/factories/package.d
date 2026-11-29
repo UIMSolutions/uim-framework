@@ -5,12 +5,10 @@
 *****************************************************************************************************************/
 module uim.oop.factories;
 
-public { // Packages
+public: // Packages
   import uim.oop.factories.interfaces;
   import uim.oop.factories.helpers;
-}
 
-public { // Modules
+
   import uim.oop.factories.factory;
-}
 

@@ -6,7 +6,7 @@
 module uim.service.all;
 
 // Phobos libraries
-public {
+public:
   import std.array;
   import std.conv;
   import std.datetime;
@@ -15,9 +15,8 @@ public {
   import std.stdio;
   import std.string;
   import std.uuid;
-}
+
 
 // UIM libraries
-public import uim.core;
+  import uim.core;
 
-public:

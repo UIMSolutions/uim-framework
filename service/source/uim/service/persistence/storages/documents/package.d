@@ -5,7 +5,6 @@
 *****************************************************************************************************************/
 module uim.service.persistence.storages.documents;
 
-public {
+public:
   import uim.service.persistence.storages.documents.memory;
   import uim.service.persistence.storages.documents.file;
-}

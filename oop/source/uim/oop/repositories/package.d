@@ -5,15 +5,12 @@
 *****************************************************************************************************************/
 module uim.oop.repositories;
 
-public {
+public:
     import uim.oop.repositories.engines;
     import uim.oop.repositories.helpers;
-}
 
-public {
     import uim.oop.repositories.interfaces;
     import uim.oop.repositories.memory;
     import uim.oop.repositories.repository;
     import uim.oop.repositories.specification;
     import uim.oop.repositories.unitofwork;
-}

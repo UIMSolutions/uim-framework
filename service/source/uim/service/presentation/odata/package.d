@@ -12,7 +12,7 @@
 /// ---
 module uim.service.presentation.odata;
 
-public {
+public:
   import uim.service.presentation.odata.v2;
   import uim.service.presentation.odata.v4;
 
@@ -24,4 +24,3 @@ public {
   import uim.service.presentation.odata.engine;
   import uim.service.presentation.odata.values;
   import uim.service.presentation.odata.controller;
-}

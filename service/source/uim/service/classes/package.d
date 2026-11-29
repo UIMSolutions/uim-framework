@@ -5,16 +5,16 @@
 *****************************************************************************************************************/
 module uim.service.classes;
 
-public { // Packages
+public: 
+  // Packages
   import uim.service.classes.entities;
   import uim.service.classes.stores;
   import uim.service.classes.tenants;
-}
 
-public { // Modules
+  // Modules
   import uim.service.interfaces;
   import uim.service.classes.config;
   import uim.service.classes.configuration;
   import uim.service.classes.server;
   import uim.service.classes.service;
-}
+

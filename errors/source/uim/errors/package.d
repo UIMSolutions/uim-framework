@@ -5,11 +5,12 @@
 *****************************************************************************************************************/
 module uim.errors;
 
-public { // uim libraries
+public:
+  // uim libraries
   import uim.oop;
-}
 
-public { // uim.filesystem libraries
+
+  // uim.filesystem libraries
   import uim.errors.classes;
   import uim.errors.enumerations;
   // import uim.errors.exceptions;
@@ -19,5 +20,5 @@ public { // uim.filesystem libraries
   import uim.errors.mixins;
   // import uim.errors.registries;
   // import uim.errors.tests;
-}
+
 

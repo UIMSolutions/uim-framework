@@ -5,7 +5,7 @@
 *****************************************************************************************************************/
 module uim.service.helpers;
 
-public {
+public:
   import uim.service.helpers.contains;
   import uim.service.helpers.convert;
   import uim.service.helpers.factory;
@@ -24,4 +24,3 @@ public {
   import uim.service.helpers.tenant;
   import uim.service.helpers.time;
   import uim.service.helpers.validate;
-}

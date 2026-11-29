@@ -5,7 +5,7 @@
 *****************************************************************************************************************/
 module uim.service.mixins;
 
-public {
+public:
   import uim.service.mixins.config;
   import uim.service.mixins.domain;
   import uim.service.mixins.entities;
@@ -18,4 +18,4 @@ public {
   import uim.service.mixins.server;
   import uim.service.mixins.service;
   import uim.service.mixins.store;
-}
+

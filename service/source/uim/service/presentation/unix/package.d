@@ -5,9 +5,9 @@
 *****************************************************************************************************************/
 module uim.service.presentation.unix;
 
-public {
+public:
   import uim.service.presentation.unix.controller;
   import uim.service.presentation.unix.interfaces;
   import uim.service.presentation.unix.message;
   import uim.service.presentation.unix.server;
-}
+
