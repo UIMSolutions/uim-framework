@@ -37,18 +37,18 @@ mixin template IdTemplate(TId) {
         return Json(this.value);
     }
 
-    static TId fromJson(Json json) {
-        return TId(json.get!string);
-    }
+//    static TId fromJson(Json json) {
+//        return TId(json.get!string);
+//    }
 }
 
 ///
 unittest {
-    // mixin(ShowTest!"Testing IdDefinition mixin...");
+    mixin(ShowTest!"Testing IdDefinition mixin...");
     // // writeln("IdDefinition for 'Test':");
-    // struct TestId {
-    //     mixin IdTemplate!TestId;
-    // }
+    struct TestId {
+        mixin IdTemplate!TestId;
+    }
 
     // auto id = TestId("test-id");
     // assert(id.toString() == "test-id");

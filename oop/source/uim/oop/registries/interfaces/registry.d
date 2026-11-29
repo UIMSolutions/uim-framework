@@ -42,9 +42,6 @@ interface IRegistry(K, V) {
   /// Returns true if the registry contains the specified key
   bool containsKey(K key);
 
-  /// Returns true if the registry contains the specified value
-  bool containsValue(V value);
-
   /// Returns the value associated with the specified key, or null if the key does not exist
   V getOrDefault(K key, V defaultValue);
 

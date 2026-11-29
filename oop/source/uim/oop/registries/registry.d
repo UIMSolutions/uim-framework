@@ -92,11 +92,6 @@ class Registry(K, V) : IRegistry!(K, V) {
     return has(key);
   }
   
-  /// Returns true if the registry contains the specified value
-  bool containsValue(V value) {
-    return _items.values.any!(v => v == value);
-  }
-
   /// Returns the value associated with the specified key, or the default value if the key does not exist
   V getOrDefault(K key, V defaultValue) {
     return (has(key)) ? _items[key] : defaultValue;

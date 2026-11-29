@@ -16,14 +16,14 @@ mixin template TenantEntity(TId) {
   TId id; // unique identifier for the entity
   
   UserId createdBy; // user who created the entity
-  long createdAt; // timestamp of when the entity was created
+  SysTime createdAt; // timestamp of when the entity was created
   UserId updatedBy; // user who last updated the entity
-  long updatedAt; // timestamp of when the entity was last updated
+  SysTime updatedAt;; // timestamp of when the entity was last updated
 
   this(TenantId tenantId) {
     this.tenantId = tenantId;
     this.id = TId(generateId);
-    this.createdAt = Clock.currStdTime();
+    this.createdAt = currentTime();
     this.updatedAt = createdAt;
   }
 
@@ -45,14 +45,14 @@ mixin template TenantEntity(TId) {
 
   // void initEntity() {
   //   this.id = randomUUID().toString;
-  //   this.createdAt = Clock.currStdTime();
+  //   this.createdAt = currentTime();
   //   this.updatedAt = createdAt;
   // }
 
   // void initEntity(TenantId tenantId) {
   //   this.id = randomUUID().toString;
   //   this.tenantId = tenantId;
-  //   this.createdAt = Clock.currStdTime();
+  //   this.createdAt = currentTime();
   //   this.updatedAt = createdAt;
   // }
 
@@ -71,17 +71,17 @@ mixin template TenantEntity(TId) {
   void createEntity(TenantId tenantId) {
     id = randomUUID().toString;
     this.tenantId = tenantId;
-    createdAt = Clock.currStdTime();
+    createdAt = currentTime();
     updatedAt = createdAt;
   }
 
   // Call this method when updating an existing entity to update timestamps
   void update() {
-    updatedAt = Clock.currStdTime();
+    updatedAt = currentTime();
   }
 
   void update(UserId updateUser) {
-    updatedAt = Clock.currStdTime();
+    updatedAt = currentTime();
     updatedBy = updateUser;
   }
 
@@ -96,17 +96,17 @@ mixin template TenantEntity(TId) {
       .set("updatedAt", updatedAt);
   }
 
-  Json entityFromJson(Json src) {
-    if (!src.isObject) {
+  Json entityFromJson(Json json) {
+    if (!json.isObject) {
       throw new JSONException("Expected JSON object for TenantEntity");
     }
-    id = src.getString("id");
-    tenantId = TenantId(src.getString("tenantId"));
-    createdBy = UserId(src.getString("createdBy"));
-    createdAt = src.getLong("createdAt");
-    updatedBy = UserId(src.getString("updatedBy"));
-    updatedAt = src.getLong("updatedAt");
-    return src;
+    id = json.getString("id");
+    tenantId = TenantId(json.getString("tenantId"));
+    createdBy = UserId(json.getString("createdBy"));
+    createdAt = SysTime.fromISOExtString(json.getString("createdAt"));
+    updatedBy = UserId(json.getString("updatedBy"));
+    updatedAt = SysTime.fromISOExtString(json.getString("updatedAt"));
+    return json;
   }
 
   // bool opEquals(ref const TId) const {
@@ -146,6 +146,9 @@ unittest {
   entity.name = "Test Entity";
   entity.description = "This is a test entity.";
 
+  auto createdAt = entity.createdAt;
+  auto updatedAt = entity.updatedAt;
+
   assert(entity.id.value == "entity1");
   assert(entity.tenantId == tenantId);
   assert(entity.createdBy.value == "user1");
@@ -157,7 +160,7 @@ unittest {
   assert(json.getString("id") == "entity1");
   assert(json.getString("tenantId") == "tenant1");
   assert(json.getString("createdBy") == "user1");
-  assert(json.getLong("createdAt") > 0);
+  assert(json.getString("createdAt") == createdAt.toUTC().toISOExtString());
   assert(json.getString("updatedBy") == "user1");
-  assert(json.getLong("updatedAt") > 0);
+  assert(json.getString("updatedAt") == updatedAt.toUTC().toISOExtString());
 }

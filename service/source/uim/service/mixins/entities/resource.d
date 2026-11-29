@@ -10,9 +10,9 @@ mixin template ResourceEntity(TId) {
     ResourceGroupId resourceGroupId; // required for multi-tenancy support
     TId id; // unique identifier for the entity
     UserId createdBy; // user who created the entity
-    long createdAt; // timestamp of when the entity was created
+    SysTime createdAt; // timestamp of when the entity was created
     UserId updatedBy; // user who last updated the entity
-    long updatedAt; // timestamp of when the entity was last updated
+    SysTime updatedAt;; // timestamp of when the entity was last updated
 
     // Helper method to check if the entity is new (i.e. has no ID assigned yet)
     bool isNull() const {
@@ -22,14 +22,14 @@ mixin template ResourceEntity(TId) {
     void initEntity(ResourceGroupId resourceGroupId) {
         this.id = randomUUID();
         this.resourceGroupId = resourceGroupId;
-        this.createdAt = Clock.currStdTime();
+        this.createdAt = currentTime();
         this.updatedAt = createdAt;
     }
 
     void initEntity(ResourceGroupId resourceGroupId, UserId userId) {
         this.id = randomUUID();
         this.resourceGroupId = resourceGroupId;
-        this.createdAt = Clock.currStdTime();
+        this.createdAt = currentTime();
         this.createdBy = userId;
         this.updatedAt = this.createdAt;
         this.updatedBy = this.createdBy;
@@ -39,7 +39,7 @@ mixin template ResourceEntity(TId) {
     void createEntity(ResourceGroupId resourceGroupId) {
         id = randomUUID();
         this.resourceGroupId = resourceGroupId;
-        createdAt = Clock.currStdTime();
+        createdAt = currentTime();
         updatedAt = createdAt;
     }
 
@@ -47,7 +47,7 @@ mixin template ResourceEntity(TId) {
     void updateEntity(ResourceGroupId newResourceGroupId, TId newId) {
         id = newId;
         resourceGroupId = newResourceGroupId;
-        updatedAt = Clock.currStdTime();
+        updatedAt = currentTime();
     }
 
     // Convert the entity to a JSON object, excluding internal fields like createdBy/createdAt

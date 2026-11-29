@@ -99,6 +99,16 @@ unittest {
   assert(toJson(3.14) == Json(3.14));
 }
 
+Json toJson(T:SysTime)(T value) {
+  return value.toUTC().toISOExtString().toJson;
+}
+/// 
+unittest {
+  auto now = currentTime();
+  auto json = toJson(now);
+  assert(json == now.toTimestamp.toJson);
+}
+
 /// Convert string to Json
 Json toJson(T:string)(T value) {
   return Json(value);

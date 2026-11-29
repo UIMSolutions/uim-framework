@@ -6,6 +6,7 @@
 module uim.service.domain.entities.tenant;
 
 import uim.service;
+import uim.jsons.ld.builder;
 
 mixin(ShowModule!());
 
@@ -19,8 +20,8 @@ struct Tenant {
   AuthMethod[] allowedAuthMethods;
   bool mfaEnforced;
   string[] trustedIdpIds;
-  long createdAt;
-  long updatedAt;
+
+  mixin EntityMixin;
 
   Json toJson() const {
     return Json.emptyObject
@@ -33,7 +34,25 @@ struct Tenant {
       .set("mfaEnforced", mfaEnforced)
       .set("trustedIdpIds", trustedIdpIds.toJson)
       .set("createdAt", createdAt)
-      .set("updatedAt", updatedAt);
+      .set("createdBy", createdBy)
+      .set("updatedAt", updatedAt)
+      .set("updatedBy", updatedBy);
+  }
+
+  static Tenant fromJson(Json json) {
+    Tenant tenant = Tenant();
+    tenant.id = TenantId(json.getString("id"));
+    tenant.name = json.getString("name");
+    tenant.subdomain = json.getString("subdomain");
+    tenant.defaultSsoProtocol = json.getString("defaultSsoProtocol").toSsoProtocol;
+    tenant.allowedAuthMethods = json.getArray("allowedAuthMethods").map!(a => a.getString.toAuthMethod).array;
+    tenant.mfaEnforced = json.getBoolean("mfaEnforced");
+    tenant.trustedIdpIds = json.getArray("trustedIdpIds").map!(a => a.getString).array;
+    tenant.createdAt = SysTime.fromISOExtString(json.getString("createdAt"));
+    tenant.createdBy = UserId(json.getString("createdBy"));
+    tenant.updatedAt = SysTime.fromISOExtString(json.getString("updatedAt"));
+    tenant.updatedBy = UserId(json.getString("updatedBy"));
+    return tenant;
   }
 }
 ///
@@ -41,7 +60,7 @@ unittest {
   import uim.service.ports.repositories.tenant;
   import uim.service.domain.entities.tenant;
 
-  Tenant tenant;
+  Tenant tenant = Tenant();
   tenant.id = TenantId("tenant-123");
   tenant.name = "Example Tenant";
   tenant.subdomain = "example";
@@ -49,8 +68,10 @@ unittest {
   tenant.allowedAuthMethods = [AuthMethod.spnego, AuthMethod.form];
   tenant.mfaEnforced = true;
   tenant.trustedIdpIds = ["idp-1", "idp-2"];
-  tenant.createdAt = 1620000000;
-  tenant.updatedAt = 1625000000;
+  tenant.createdAt = currentTime;
+  tenant.createdBy = UserId("user-123");
+  tenant.updatedAt = currentTime;
+  tenant.updatedBy = UserId("user-123");
 
   Json json = tenant.toJson();
   assert(json["id"] == "tenant-123".toJson);
@@ -62,6 +83,24 @@ unittest {
   assert(json["mfaEnforced"] == true.toJson);
   assert(json["trustedIdpIds"].toArray[0] == "idp-1".toJson);
   assert(json["trustedIdpIds"].toArray[1] == "idp-2".toJson);
-  assert(json["createdAt"] == 1620000000.toJson);
-  assert(json["updatedAt"] == 1625000000.toJson);
+
+  // writeln("tenant.createdAt: ", tenant.createdAt, " (ISO: ", tenant.createdAt.toUTC.toISOExtString, ")", json["createdAt"]);
+  // writeln("tenant.updatedAt: ", tenant.updatedAt, " (ISO: ", tenant.updatedAt.toUTC.toISOExtString, ")", json["updatedAt"]);
+  assert(json["createdAt"] == tenant.createdAt.toJson);
+  assert(json["createdBy"] == tenant.createdBy.toJson);
+  assert(json["updatedAt"] == tenant.updatedAt.toJson);
+  assert(json["updatedBy"] == tenant.updatedBy.toJson);
+
+  Tenant tenantFromJson = Tenant.fromJson(json);
+  assert(tenantFromJson.id == tenant.id);
+  assert(tenantFromJson.name == tenant.name);
+  assert(tenantFromJson.subdomain == tenant.subdomain);
+  assert(tenantFromJson.defaultSsoProtocol == tenant.defaultSsoProtocol);
+  assert(tenantFromJson.allowedAuthMethods == tenant.allowedAuthMethods);
+  assert(tenantFromJson.mfaEnforced == tenant.mfaEnforced);
+  assert(tenantFromJson.trustedIdpIds == tenant.trustedIdpIds);
+  assert(tenantFromJson.createdAt == tenant.createdAt);
+  assert(tenantFromJson.createdBy == tenant.createdBy);
+  assert(tenantFromJson.updatedAt == tenant.updatedAt);
+  assert(tenantFromJson.updatedBy == tenant.updatedBy);
 }

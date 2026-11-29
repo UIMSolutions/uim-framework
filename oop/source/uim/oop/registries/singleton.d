@@ -15,29 +15,36 @@ mixin(ShowModule!());
  * Singleton registry - ensures single instance per key
  */
 class SingletonRegistry(K, V) : IRegistry!(K, V) {
-  private V[K] _instances;
-  private V delegate() @safe[K] _factories;
+  static IRegistry!(K, V) _instance;
 
-  IRegistry!(K, V) register(K key, V delegate() @safe factory) {
-    _factories[key] = factory;
-    return this;
+  this() {
+    if (_instance is null) {
+      _instance = new Registry!(K, V)();
+    }
+  }
+
+
+  static auto instance() {
+    if (_instance is null) {
+      _instance = new Registry!(K, V)();
+    }
+    return _instance;
   }
 
   IRegistry!(K, V) register(K key, V value) {
-    _instances[key] = value;
+    _instance.register(key, value);
     return this;
   }
 
   V get(K key) {
     // Return existing instance if available
-    if (key in _instances) {
-      return _instances[key];
+    if (_instance.has(key)) {
+      return _instance.get(key);
     }
 
     // Create new instance using factory
-    if (key in _factories) {
-      auto instance = _factories[key]();
-      _instances[key] = instance;
+    if (_instance.has(key)) {
+      auto instance = _instance.get(key);
       return instance;
     }
 
@@ -45,44 +52,42 @@ class SingletonRegistry(K, V) : IRegistry!(K, V) {
   }
 
   bool has(K key) {
-    return (key in _instances) !is null || (key in _factories) !is null;
+    return _instance.has(key);
   }
 
   IRegistry!(K, V)  unregister(K key) {
-    _instances.remove(key);
-    _factories.remove(key);
+    _instance.unregister(key);
     return this;
   }
 
   IRegistry!(K, V) clear() {
-    _instances = null;
-    _factories = null;
+    _instance.clear();
     return this;
   }
 
   K[] keys() {
     import std.algorithm : sort, uniq;
     import std.array : array;
-    auto allKeys = _instances.keys ~ _factories.keys;
+    auto allKeys = _instance.keys;
     return allKeys.sort.uniq.array;
   }
 
   V[] values() {
-    return _instances.values;
+    return _instance.values;
   }
 
   size_t count() {
-    return _instances.length;
+    return _instance.count;
   }
 
   /// Returns true if the registry is empty
   bool isEmpty() {
-    return _instances.length == 0 && _factories.length == 0;
+    return _instance.isEmpty;
   }
 
   /// Returns true if the registry contains the specified key either in the instances or in the factories.
   bool containsKey(K key) {
-    return (key in _instances) !is null || (key in _factories) !is null;
+    return _instance.has(key);
   }
   
   /// Returns true if the registry contains the specified value in the instances.
@@ -92,50 +97,54 @@ class SingletonRegistry(K, V) : IRegistry!(K, V) {
 
   /// Returns the value associated with the specified key, or throws an exception if the key does not exist
   V getOrThrow(K key) {
-    if (key in _instances) {
-      return _instances[key];
-    }
-    if (key in _factories) {
-      auto instance = _factories[key]();
-      _instances[key] = instance;
-      return instance;
-    }
-    throw new Exception("Item not found in singleton registry: " ~ key.to!string);
+    return _instance.getOrThrow(key);
   }
 
   /// Returns the value associated with the specified key, or the default value if the key does not exist
   V getOrDefault(K key, V defaultValue) {
-    if (key in _instances) {
-      return _instances[key];
-    }
-    if (key in _factories) {
-      auto instance = _factories[key]();
-      _instances[key] = instance;
-      return instance;
-    }
-    return defaultValue;
+    return _instance.getOrDefault(key, defaultValue);
   }
 
 }
 ///
 unittest {
   mixin(ShowTest!"Testing SingletonRegistry class...");
-  
+
   class TestService {
     int value;
     this() { value = 42; }
   }
   
-  auto registry = new SingletonRegistry!(string, TestService);
-  registry.register("service", () => new TestService());
-  
-  auto instance1 = registry.get("service");
-  auto instance2 = registry.get("service");
-  
-  assert(instance1 is instance2); // Same instance
-  assert(instance1.value == 42);
-
+  auto instance = SingletonRegistry!(string, TestService).instance();
+  instance.register("service", new TestService());
+  auto serviceInstance = instance.get("service");
+  assert(serviceInstance.value == 42);
   // Test has method
-  assert(registry.has("service") == true);
-  assert(registry.has("nonexistent") == false);
+  assert(instance.has("service") == true);
+  assert(instance.has("nonexistent") == false);
+
+  // Test getOrThrow method
+  auto serviceInstance2 = instance.getOrThrow("service");
+  assert(serviceInstance2 is serviceInstance);
+
+  bool exceptionThrown = false;
+  try {
+    instance.getOrThrow("nonexistent");
+  } catch (Exception e) {
+    exceptionThrown = true;
+  }
+  assert(exceptionThrown);
+
+  // Test getOrDefault method
+  auto serviceInstance3 = instance.getOrDefault("service", new TestService());
+  assert(serviceInstance3 is serviceInstance);
+  auto serviceInstance4 = instance.getOrDefault("nonexistent", new TestService());
+  assert(serviceInstance4.value == 42);
+
+  // Test isEmpty method
+  assert(instance.isEmpty() == false);
+
+  // Test count method
+  assert(instance.count() == 1);
+
 }

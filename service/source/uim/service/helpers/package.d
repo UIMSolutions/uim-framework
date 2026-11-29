@@ -17,7 +17,6 @@ public:
   import uim.service.helpers.network;
   import uim.service.helpers.optional;
   import uim.service.helpers.read;
-  import uim.service.helpers.registry;
   import uim.service.helpers.request;
   import uim.service.helpers.required;
   import uim.service.helpers.set;

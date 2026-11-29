@@ -10,6 +10,7 @@ public:
   import uim.service.classes.entities;
   import uim.service.classes.stores;
   import uim.service.classes.tenants;
+  import uim.service.classes.registry;
 
   // Modules
   import uim.service.interfaces;
