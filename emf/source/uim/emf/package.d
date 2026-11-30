@@ -6,7 +6,7 @@
 module uim.emf;
 
 public:
-    import uim.framework;
+    import uim.oop;
 
     import uim.emf.core;
     import uim.emf.enumerations;

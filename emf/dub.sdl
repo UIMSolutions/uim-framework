@@ -4,7 +4,9 @@ homepage "https://www.....de/uim/emf"
 authors "Ozan Nurettin Süel"
 copyright "Copyright © 2018 - 2026, ONS"
 license "Apache-2.0"
-dependency "uim-framework" version="~>26.8.3"
+
+// Dependencies
+dependency "uim-framework:oop" path=".."
 
 targetType "library"
 targetName "uim-platform-emf"
