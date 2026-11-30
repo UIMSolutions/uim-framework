@@ -18,7 +18,7 @@ mixin template TenantEntity(TId) {
   UserId createdBy; // user who created the entity
   SysTime createdAt; // timestamp of when the entity was created
   UserId updatedBy; // user who last updated the entity
-  SysTime updatedAt;; // timestamp of when the entity was last updated
+  SysTime updatedAt; // timestamp of when the entity was last updated
 
   this(TenantId tenantId) {
     this.tenantId = tenantId;

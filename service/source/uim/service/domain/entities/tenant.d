@@ -13,7 +13,8 @@ mixin(ShowModule!());
 @safe:
 /// Represents a tenant in the system, which is an organizational unit that can have multiple users and resources.
 struct Tenant {
-  TenantId id;
+  mixin EntityMixin!TenantId;
+
   string name;
   string subdomain;
   SsoProtocol defaultSsoProtocol = SsoProtocol.oidc;
@@ -21,10 +22,8 @@ struct Tenant {
   bool mfaEnforced;
   string[] trustedIdpIds;
 
-  mixin EntityMixin;
-
   Json toJson() const {
-    return Json.emptyObject
+    return entityToJson()
       .set("id", id)
       .set("name", name)
       .set("subdomain", subdomain)
@@ -32,15 +31,11 @@ struct Tenant {
       .set("allowedAuthMethods", allowedAuthMethods.map!(a => a.to!string)
           .array.toJson)
       .set("mfaEnforced", mfaEnforced)
-      .set("trustedIdpIds", trustedIdpIds.toJson)
-      .set("createdAt", createdAt)
-      .set("createdBy", createdBy)
-      .set("updatedAt", updatedAt)
-      .set("updatedBy", updatedBy);
+      .set("trustedIdpIds", trustedIdpIds.toJson);
   }
 
   static Tenant fromJson(Json json) {
-    Tenant tenant = Tenant();
+    Tenant tenant = Tenant().entityFromJson(json);
     tenant.id = TenantId(json.getString("id"));
     tenant.name = json.getString("name");
     tenant.subdomain = json.getString("subdomain");
@@ -48,10 +43,6 @@ struct Tenant {
     tenant.allowedAuthMethods = json.getArray("allowedAuthMethods").map!(a => a.getString.toAuthMethod).array;
     tenant.mfaEnforced = json.getBoolean("mfaEnforced");
     tenant.trustedIdpIds = json.getArray("trustedIdpIds").map!(a => a.getString).array;
-    tenant.createdAt = SysTime.fromISOExtString(json.getString("createdAt"));
-    tenant.createdBy = UserId(json.getString("createdBy"));
-    tenant.updatedAt = SysTime.fromISOExtString(json.getString("updatedAt"));
-    tenant.updatedBy = UserId(json.getString("updatedBy"));
     return tenant;
   }
 }
@@ -103,4 +94,7 @@ unittest {
   assert(tenantFromJson.createdBy == tenant.createdBy);
   assert(tenantFromJson.updatedAt == tenant.updatedAt);
   assert(tenantFromJson.updatedBy == tenant.updatedBy);
+
+  writeln("tenant: ", tenant);
+  writeln("tenant: ", tenant.toJson());
 }
