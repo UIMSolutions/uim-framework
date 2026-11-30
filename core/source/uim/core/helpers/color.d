@@ -6,25 +6,25 @@ mixin(ShowModule!());
 
 @safe:
 
- enum bool isColorFloat(T) = isFloatingPoint!T;
+ enum bool isColorFloat(T) = isFloatingPoint!(Unqual!T);
 
- bool inUnitRange(T)(T value) pure nothrow if (isColorFloat!T) {
+ bool inUnitRange(T)(const T value) pure nothrow if (isColorFloat!T) {
 	return value >= cast(T) 0 && value <= cast(T) 1;
 }
 
- T clamp01(T)(T value) pure nothrow if (isColorFloat!T) {
+ T clamp01(T)(const T value) pure nothrow if (isColorFloat!T) {
 	return clamp(value, cast(T) 0, cast(T) 1);
 }
 
- bool almostEqual(T)(T left, T right) pure nothrow if (isColorFloat!T) {
+ bool almostEqual(T)(const T left, const T right) pure nothrow if (isColorFloat!T) {
 	return abs(left - right) <= cast(T) 1e-6;
 }
 
- T max3(T)(T a, T b, T c) pure nothrow if (isColorFloat!T) {
+ T max3(T)(const T a, const T b, const T c) pure nothrow if (isColorFloat!T) {
 	return a >= b ? (a >= c ? a : c) : (b >= c ? b : c);
 }
 
- T min3(T)(T a, T b, T c) pure nothrow if (isColorFloat!T) {
+ T min3(T)(const T a, const T b, const T c) pure nothrow if (isColorFloat!T) {
 	return a <= b ? (a <= c ? a : c) : (b <= c ? b : c);
 }
 

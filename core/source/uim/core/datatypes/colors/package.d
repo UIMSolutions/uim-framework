@@ -9,3 +9,4 @@ public:
     import uim.core.datatypes.colors.hsva;
     import uim.core.datatypes.colors.rgba;
     import uim.core.datatypes.colors.rgba8;
+    import uim.core.datatypes.colors.tests;
