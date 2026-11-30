@@ -765,3 +765,6 @@ service/build/api-docs/uim/service/tests/repositories.html
 frame-docs.zip
 .yamlink/
 oop/build/oop-test-default
+uim-framework-test-library
+.yamlink/health-snapshots.ndjson
+i18n/build/i18n-test-default

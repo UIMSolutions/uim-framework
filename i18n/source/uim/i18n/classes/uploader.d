@@ -3,9 +3,10 @@
 * License: Subject to the terms of the Apache 2.0 license, as written in the included LICENSE.txt file.
 * Authors: Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*)
 *****************************************************************************************************************/
-module uim.i18n.uploader;
+module uim.i18n.classes.uploader;
 
 import uim.i18n;
+import uim.i18n.enumerations.uploader;
 
 import std.conv : to;
 import std.string : format;
@@ -15,16 +16,6 @@ import vibe.core.file : getFileInfo, readFile;
 mixin(ShowModule!());
 
 @safe:
-
-/// Why an upload was rejected
-enum I18nUploadProblem {
-  /// The content or the locale is invalid
-  invalid,
-  /// The file is larger than allowed
-  tooLarge,
-  /// The file is no supported language file
-  unsupported
-}
 
 /// Thrown when an upload is rejected. No language has changed in this case.
 class I18nUploadException : I18nException {

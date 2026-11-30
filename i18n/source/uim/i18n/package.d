@@ -12,8 +12,12 @@ public:
     import uim.i18n.locales;
     import uim.i18n.plurals;
     import uim.i18n.messages;
-    import uim.i18n.catalog;
     import uim.i18n.formats;
     import uim.i18n.connectors;
     import uim.i18n.manager;
-    import uim.i18n.uploader;
+    import uim.i18n.enumerations;
+    import uim.i18n.classes;
+    import uim.i18n.exceptions;
+    import uim.i18n.connectors;
+    import uim.i18n.entities;
+    import uim.i18n.helpers;
