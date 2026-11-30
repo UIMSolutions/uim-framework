@@ -1,3 +1,6 @@
 {
-    "betterFolding.showOnlyRegionsDescriptions": false
+    "betterFolding.showOnlyRegionsDescriptions": false,
+    "editor.defaultFoldingRangeProvider": "webfreak.code-d",
+    "editor.folding": false,
+    "java.foldingRange.enabled": false
 }
