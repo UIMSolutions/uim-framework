@@ -11,30 +11,6 @@ mixin(ShowModule!());
 
 @safe:
 
-private SysTime epochTime() nothrow @trusted {
-  static bool initialized;
-  static SysTime cached;
-  if (!initialized) {
-    try cached = SysTime.fromISOExtString("1970-01-01T00:00:00Z"); catch (Exception) {}
-    initialized = true;
-  }
-  return cached;
-}
-
-SysTime parseTime(string value) {
-  try
-  {
-    return SysTime.fromISOExtString(value);
-  }
-  catch (Exception) {
-    return epochTime;
-  }
-}
-
-SysTime readTime(Json item, string key) {
-  return !(key in item) || !item[key].isString
-    ? epochTime : parseTime(item[key].get!string);
-}
 
 string[] readStringArray(Json data, string key) {
   if (!(key in data) || data[key].isNull)

@@ -105,8 +105,8 @@ Json toJson(T:SysTime)(T value) {
 /// 
 unittest {
   auto now = currentTime();
-  auto json = toJson(now);
-  assert(json == now.toTimestamp.toJson);
+  auto json = now.toJson;
+  assert(json.getString == now.toUTC().toISOExtString());
 }
 
 /// Convert string to Json
