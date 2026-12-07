@@ -21,6 +21,10 @@ mixin template EntityMixin(Tid) {
     }
 
     Json entityToJson(Json json) const {
+        if (!json.isObject) {
+            throw new JSONException("Expected JSON object for TenantEntity");
+        }
+
         json["id"] = id.toJson;
         json["createdAt"] = createdAt.toJson;
         json["createdBy"] = createdBy.toJson;
