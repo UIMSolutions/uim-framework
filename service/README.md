@@ -2,7 +2,7 @@
 
 Updated on 1. February 2026
 
-[![uim-services](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-services.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-services.yml) [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![uim-services](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-service.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-service.yml) [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 ## Overview
 
@@ -21,7 +21,7 @@ The package now provides:
 From repository root:
 
 ```bash
-dub build :services
+dub build :service
 ```
 
 ## Run the `vibe.d` Service API
@@ -29,7 +29,7 @@ dub build :services
 From repository root:
 
 ```bash
-dub run :services -c service
+dub run :service -c service
 ```
 
 Environment variables:
@@ -55,7 +55,7 @@ Endpoints:
 From repository root:
 
 ```bash
-podman build -f services/Containerfile -t uim-services:latest .
+podman build -f service/Containerfile -t uim-services:latest .
 ```
 
 Run locally:
@@ -73,7 +73,7 @@ podman run --rm -p 8080:8080 \
 Apply manifests:
 
 ```bash
-kubectl apply -f services/k8s/uim-services.yaml
+kubectl apply -f service/k8s/uim-services.yaml
 ```
 
 Check rollout:
