@@ -1,19 +1,28 @@
-# uim-framework
+# UIM Framework
 
-Updated on 1. December 2026
+Modular D libraries for application development. Licensed under [Apache-2.0](LICENSE).
 
-![DUB Version](https://img.shields.io/dub/v/uim-framework) [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) ![DUB Downloads](https://img.shields.io/dub/dm/uim-framework) ![DUB Score](https://img.shields.io/dub/score/uim-framework)
+## Packages
 
-A collection of libraries built up over eight years of experience with the D language.
+| DUB subpackage | Purpose | Proposed status |
+| --- | --- | --- |
+| [`uim-framework:core`](core/README.md) | Foundation utilities, data types, containers and compile-time helpers. | Stable candidate |
+| [`uim-framework:oop`](oop/README.md) | Object-oriented utilities, containers, repositories and UDAs. | Stable candidate |
+| [`uim-framework:errors`](errors/README.md) | Structured errors, renderers, factories and middleware. | Stable candidate |
+| [`uim-framework:emf`](emf/README.md) | Entity management and model infrastructure. | Preview |
+| [`uim-framework:jsons`](jsons/README.md) | JSON utilities, schema, RPC, JSON-LD and geographic data. | Stable candidate |
+| [`uim-framework:service`](service/README.md) | Service scaffolding, application ports, persistence and HTTP adapters. | Stable candidate |
+| [`uim-framework:xml`](xml/README.md) | XML construction, parsing and XPath-related utilities. | Stable candidate |
+| [`uim-framework:ui5`](ui5/README.md) | UI5-related application, view, control and model utilities. | Preview |
+| [`uim-framework:web`](web/README.md) | Web utilities for HTML, CSS, JavaScript, HTTP, URLs and PWA. | Preview |
+| [`uim-framework:yaml`](yaml/README.md) | YAML utilities built on dyaml. | Stable candidate |
+| [`uim-framework:i18n`](i18n/README.md) | Internationalization, translation formats and connectors. | Preview |
 
-Stable libraries
+## Build and test
 
-| Library                                                                                                                       | Status                                                                                                                                                                                         | Description                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [uim-core](https://github.com/UIMSolutions/uim-framework/blob/92d79145ea1d5d78e36c898ea5629e2fbe1b3be2/core/README.md)         | [![uim-core](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-core.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-core.yml)             | Foundational library of the UIM framework, providing essential utilities and building blocks |
-| [uim-errors](https://github.com/UIMSolutions/uim-framework/blob/92d79145ea1d5d78e36c898ea5629e2fbe1b3be2/errors/README.md)     | [![uim-errors](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-errors.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-errors.yml)       | Errors module for error handling system.                                                     |
-| [uim-jsons](https://github.com/UIMSolutions/uim-framework/blob/92d79145ea1d5d78e36c898ea5629e2fbe1b3be2/jsons/README.md)       | [![uim-jsons](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-jsons.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-jsons.yml)          | Json handling                                                                                |
-| [uim-oop](https://github.com/UIMSolutions/uim-framework/blob/92d79145ea1d5d78e36c898ea5629e2fbe1b3be2/oop/README.md)           | [![uim-oop](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-oop.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-oop.yml)                | OOP functionalities and patterns                                                             |
-| [uim-service](https://github.com/UIMSolutions/uim-framework/blob/92d79145ea1d5d78e36c898ea5629e2fbe1b3be2/service/README.md) | [![uim-services](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-service.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-service.yml) | Library for services                                                               |                                                               |
-| [uim-xml](https://github.com/UIMSolutions/uim-framework/blob/92d79145ea1d5d78e36c898ea5629e2fbe1b3be2/xml/README.md) | [![uim-xml](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-xml.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-xml.yml) | Library for xml management                                                               |
-| [uim-yaml](https://github.com/UIMSolutions/uim-framework/blob/92d79145ea1d5d78e36c898ea5629e2fbe1b3be2/yaml/README.md) | [![uim-yaml](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-yaml.yml/badge.svg)](https://github.com/UIMSolutions/uim-framework/actions/workflows/uim-yaml.yml) | Library for yaml management                                                               |
+```sh
+dub build --compiler=ldc2
+dub test --compiler=ldc2
+```
+
+Use individual subpackages where possible. See [documentation standard](DOCUMENTATION.md) and [CI workflows](.github/workflows/). Stability labels are proposed, not certification. [Service-Neko design notes](service-neko/README.md) are not a registered package.

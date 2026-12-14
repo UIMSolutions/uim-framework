@@ -1,4 +1,47 @@
-# Library 📚 uim-service
+# uim-service
+
+## Purpose and status
+
+Service scaffolding, application ports, persistence and HTTP adapters.
+
+**Status:** Stable candidate (previously listed as stable; API guarantees not yet established). This classification is a documentation proposal, not a release certification.
+
+## Installation and dependencies
+
+DUB package identifier: `uim-framework:service`.
+
+```sdl
+dependency "uim-framework:service" version="*"
+```
+
+The wildcard is illustrative; pin an available tested release in production.
+
+Direct dependencies (from the package manifest): uim-framework:errors, uim-framework:core, uim-framework:oop.
+
+## Public entry point and structure
+
+```d
+import uim.service;
+```
+
+Source areas: domain, application, ports, persistence, infrastructure, presentation. See [source](source/) for the implementation; directory presence does not guarantee public API exposure.
+
+## Build and tests
+
+From the repository root:
+
+```sh
+dub build :service --compiler=ldc2
+dub test :service --compiler=ldc2
+```
+
+These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
+
+## Known limitations
+
+Administrative routes require security review before production deployment. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.
+
+## Detailed reference and examples
 
 Updated on 1. February 2026
 
@@ -89,3 +132,7 @@ If needed, set your own image before apply:
 ```bash
 kubectl set image deploy/uim-services uim-services=<your-registry>/uim-services:latest
 ```
+
+## License
+
+[Apache-2.0](../LICENSE).

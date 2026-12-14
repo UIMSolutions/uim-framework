@@ -1,4 +1,47 @@
-# Library 📚 uim-oop
+# uim-oop
+
+## Purpose and status
+
+Object-oriented utilities, containers, repositories and UDAs.
+
+**Status:** Stable candidate (previously listed as stable; API guarantees not yet established). This classification is a documentation proposal, not a release certification.
+
+## Installation and dependencies
+
+DUB package identifier: `uim-framework:oop`.
+
+```sdl
+dependency "uim-framework:oop" version="*"
+```
+
+The wildcard is illustrative; pin an available tested release in production.
+
+Direct dependencies (from the package manifest): uim-framework:core.
+
+## Public entry point and structure
+
+```d
+import uim.oop;
+```
+
+Source areas: containers, datatypes, factories, registries, repositories, UDAs. See [source](source/) for the implementation; directory presence does not guarantee public API exposure.
+
+## Build and tests
+
+From the repository root:
+
+```sh
+dub build :oop --compiler=ldc2
+dub test :oop --compiler=ldc2
+```
+
+These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
+
+## Known limitations
+
+The backlog contains experimental patterns; their availability is not guaranteed. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.
+
+## Detailed reference and examples
 
 Updated on 1. February 2026
 
@@ -94,7 +137,7 @@ Add `uim-oop` as a dependency to your `dub.json` or `dub.sdl`:
 
 ### dub.sdl
 ```sdl
-dependency "uim-oop" version="*"
+dependency "uim-framework:oop" version="*"
 ```
 
 ## Usage
@@ -149,7 +192,7 @@ The OOP package includes Spring-inspired UDAs (annotations) in a dedicated modul
 import uim.oop.udas;
 ```
 
-Note: `uim.oop.udas` is imported explicitly to avoid naming collisions with existing MVC symbols (for example `Controller`).
+Prefer explicit UDA imports to reduce name collisions; the current package also re-exports UDAs.
 
 ```d
 import std.traits : hasUDA;
@@ -285,3 +328,7 @@ Copyright © 2018-2026 Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*)
 ## Author
 
 Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*)
+
+## License
+
+[Apache-2.0](../LICENSE).

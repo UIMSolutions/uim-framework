@@ -1,4 +1,47 @@
-# Library 📚 uim-web
+# uim-web
+
+## Purpose and status
+
+Web utilities for HTML, CSS, JavaScript, HTTP, URLs and PWA.
+
+**Status:** Preview (proposed classification). This classification is a documentation proposal, not a release certification.
+
+## Installation and dependencies
+
+DUB package identifier: `uim-framework:web`.
+
+```sdl
+dependency "uim-framework:web" version="*"
+```
+
+The wildcard is illustrative; pin an available tested release in production.
+
+Direct dependencies (from the package manifest): uim-framework:core, uim-framework:oop.
+
+## Public entry point and structure
+
+```d
+import uim.web;
+```
+
+Source areas: css, html, http, js, pwa, url. See [source](source/) for the implementation; directory presence does not guarantee public API exposure.
+
+## Build and tests
+
+From the repository root:
+
+```sh
+dub build :web --compiler=ldc2
+dub test :web --compiler=ldc2
+```
+
+These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
+
+## Known limitations
+
+Browser and HTTP interoperability require application-level tests. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.
+
+## Detailed reference and examples
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
@@ -134,3 +177,7 @@ pwaSetup(manifest).serviceWorker("/sw.js").applyTo(doc);
 ## License
 
 Apache-2.0 — see [LICENSE](../LICENSE)
+
+## License
+
+[Apache-2.0](../LICENSE).

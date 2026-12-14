@@ -1,4 +1,47 @@
-# UIM Errors Module
+# uim-errors
+
+## Purpose and status
+
+Structured errors, renderers, factories and middleware.
+
+**Status:** Stable candidate (previously listed as stable; API guarantees not yet established). This classification is a documentation proposal, not a release certification.
+
+## Installation and dependencies
+
+DUB package identifier: `uim-framework:errors`.
+
+```sdl
+dependency "uim-framework:errors" version="*"
+```
+
+The wildcard is illustrative; pin an available tested release in production.
+
+Direct dependencies (from the package manifest): uim-framework:oop, uim-framework:jsons.
+
+## Public entry point and structure
+
+```d
+import uim.errors;
+```
+
+Source areas: classes, enumerations, factories, interfaces, mixins. See [source](source/) for the implementation; directory presence does not guarantee public API exposure.
+
+## Build and tests
+
+From the repository root:
+
+```sh
+dub build :errors --compiler=ldc2
+dub test :errors --compiler=ldc2
+```
+
+These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
+
+## Known limitations
+
+Review error rendering and disclosure policies before production use. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.
+
+## Detailed reference and examples
 
 Updated on 1. February 2026
 
@@ -210,3 +253,7 @@ Subject to the terms of the Apache 2.0 license, as written in the included LICEN
 ## Authors
 
 Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*)
+
+## License
+
+[Apache-2.0](../LICENSE).
