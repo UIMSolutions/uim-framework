@@ -1,13 +1,14 @@
-# neko-platform-service
+# neko-platform-service — architecture proposal
+
+> **Status: design documentation only.** This directory is not a DUB package and contains no implementation. The examples below describe proposed or historical interfaces; they are not a verified build or API contract. The active UIM service package is [service](../service/README.md).
 
 Shared library for all UIM platform services: hexagonal scaffolding (entities,
 repositories, use cases) plus **opt-in adapters that give a service an OData v4
 endpoint for SAP Fiori, a command line interface and a GtkD desktop GUI from one
 EDM model**.
 
-See also [UML.md](UML.md) and [nafv4-architecture.md](nafv4-architecture.md).
-A complete reference app (backend, Fiori frontend, approuter, `mta.yaml`) lives
-in [examples/catalog](examples/catalog/README.md).
+See also [UML](uml.md) and [NAF v4 architecture](nafv4.md).
+The reference application described below is not present in this directory.
 
 ## Layout
 
