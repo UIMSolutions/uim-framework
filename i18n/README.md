@@ -1,4 +1,47 @@
-# Library 📚 uim-i18n
+# uim-i18n
+
+## Purpose and status
+
+Internationalization, translation formats and connectors.
+
+**Status:** Preview (proposed classification). This classification is a documentation proposal, not a release certification.
+
+## Installation and dependencies
+
+DUB package identifier: `uim-framework:i18n`.
+
+```sdl
+dependency "uim-framework:i18n" version="*"
+```
+
+The wildcard is illustrative; pin an available tested release in production.
+
+Direct dependencies (from the package manifest): uim-framework:oop.
+
+## Public entry point and structure
+
+```d
+import uim.i18n;
+```
+
+Source areas: classes, connectors, entities, formats, helpers. See [source](source/) for the implementation; directory presence does not guarantee public API exposure.
+
+## Build and tests
+
+From the repository root:
+
+```sh
+dub build :i18n --compiler=ldc2
+dub test :i18n --compiler=ldc2
+```
+
+These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
+
+## Known limitations
+
+External connector and format support should be verified before use. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.
+
+## Detailed reference and examples
 
 Manage the languages of an application, translate its texts, and bring translations in from files and external systems.
 
@@ -133,3 +176,7 @@ class MyConnector : I18nConnector {
 dub build :i18n --compiler=dmd
 cd i18n && dub test --temp-build --compiler=dmd
 ```
+
+## License
+
+[Apache-2.0](../LICENSE).

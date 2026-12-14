@@ -1,4 +1,47 @@
-# Library 📚 uim-core
+# uim-core
+
+## Purpose and status
+
+Foundation utilities, data types, containers and compile-time helpers.
+
+**Status:** Stable candidate (previously listed as stable; API guarantees not yet established). This classification is a documentation proposal, not a release certification.
+
+## Installation and dependencies
+
+DUB package identifier: `uim-framework:core`.
+
+```sdl
+dependency "uim-framework:core" version="*"
+```
+
+The wildcard is illustrative; pin an available tested release in production.
+
+Direct dependencies (from the package manifest): vibe-d, colored, console-colors.
+
+## Public entry point and structure
+
+```d
+import uim.core;
+```
+
+Source areas: core/constants, containers, datatypes, helpers, mixins, logging. See [source](source/) for the implementation; directory presence does not guarantee public API exposure.
+
+## Build and tests
+
+From the repository root:
+
+```sh
+dub build :core --compiler=ldc2
+dub test :core --compiler=ldc2
+```
+
+These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
+
+## Known limitations
+
+Currently re-exports vibe.d and Phobos; not transport-neutral. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.
+
+## Detailed reference and examples
 
 Updated on 1. February 2026
 
@@ -71,7 +114,7 @@ Add `uim-core` as a dependency to your `dub.json` or `dub.sdl`:
 ### dub.sdl
 
 ```sdl
-dependency "uim-core" version="*"
+dependency "uim-framework:core" version="*"
 ```
 
 ## Usage
@@ -159,3 +202,7 @@ Copyright © 2018-2026 Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*)
 ## Author
 
 Ozan Nurettin Süel (aka UI-Manufaktur UG *R.I.P*)
+
+## License
+
+[Apache-2.0](../LICENSE).
