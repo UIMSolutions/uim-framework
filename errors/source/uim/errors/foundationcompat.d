@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module uim.errors.foundationcompat;
 
-import uim.errors.interfaces.errors.error : IError;
-import uim.errors.classes.errors.error : UIMError;
+import uim.errors : IError, UIMError;
 
 public import uim.foundation.core : ErrorCode, ErrorCategory, ErrorInfo,
     ErrorContext, Result, Outcome, ValidationResult, ValidationIssue,
