@@ -6,6 +6,8 @@
 module uim.core.datatypes.strings.camelize;
 
 import uim.core;
+import uim.foundation.strings : NameStyle;
+import uim.core.datatypes.strings.foundationcompat : tryLegacyName;
 
 mixin(ShowModule!());
 
@@ -43,6 +45,10 @@ unittest {
   *   The camelized text.
   */
 string camelize(string text, string delimiter = "_") {
+  string formatted;
+  if (tryLegacyName(text, NameStyle.camel, formatted))
+    return formatted;
+
   // Handle empty string case
   if (text.length == 0) { 
     return "";
@@ -68,4 +74,11 @@ unittest {
   assert(camelize("hello_world", "_") == "helloWorld");
   assert(camelize("foo-bar", "-") == "fooBar");
   assert(camelize("multiple delimiters here", " ") == "multipleDelimitersHere");
+}
+
+@safe unittest {
+  assert(camelize("HTTPServerID") == "httpserverid");
+  assert(camelize("foo.bar", ".") == "foo.bar");
+  assert(camelize("Größe") == "größe");
+  assert(camelize(["hello_world", "foo-bar"]) == ["helloWorld", "fooBar"]);
 }
