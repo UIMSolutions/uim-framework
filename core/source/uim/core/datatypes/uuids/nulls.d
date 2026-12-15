@@ -6,6 +6,7 @@
 module uim.core.datatypes.uuids.nulls;
 
 import uim.core;
+import uim.foundation.core : isUuidText, isNilUuid;
 
 mixin(ShowModule!());
 
@@ -13,7 +14,7 @@ mixin(ShowModule!());
 
 /// Checks if the given UUID is a null UUID (all zeros).
 bool isNullUUID(UUID uuid) {
-  return uuid == UUID();
+  return isNilUuid(uuid);
 }
 ///
 unittest {
@@ -31,66 +32,11 @@ V Null(V : UUID)() {
 }
 
 bool isNull(UUID id) {
-  return (NULLUUID == id);
+  return isNilUuid(id);
 }
 
 bool isUUID(string uuid, bool stripInput = true) {
-  import std.meta;
-
-  alias skipSeq = AliasSeq!(8, 13, 18, 23);
-  alias byteSeq = AliasSeq!(0, 2, 4, 6, 9, 11, 14, 16, 19, 21, 24, 26, 28, 30, 32, 34);
-  import std.conv : to, parse;
-
-  auto u = uuid;
-  if (stripInput)
-    u = u.strip;
-  if (u.length < 36) {
-    return false;
-  } // "Insufficient Input"
-  if (u.length > 36) {
-    return false;
-  } // "Input is too long, need exactly 36 characters";
-
-  static immutable skipInd = [skipSeq];
-  foreach (pos; skipInd)
-    if (u[pos] != '-') {
-      return false;
-    } // Expected '-'
-
-  foreach (i, p; byteSeq) {
-    enum uint s = 'a' - 10 - '0';
-    uint h = u[p];
-    uint l = u[p + 1];
-    if (h < '0') {
-      return false;
-    }
-    if (l < '0') {
-      return false;
-    }
-    if (h > '9') {
-      h |= 0x20; //poorman's tolower
-      if (h < 'a') {
-        return false;
-      }
-      if (h > 'f') {
-        return false;
-      }
-      h -= s;
-    }
-    if (l > '9') {
-      l |= 0x20; //poorman's tolower
-      if (l < 'a') {
-        return false;
-      }
-      if (l > 'f') {
-        return false;
-      }
-      l -= s;
-    }
-    h -= '0';
-    l -= '0';
-  }
-  return true;
+  return isUuidText(stripInput ? uuid.strip : uuid);
 }
 
 unittest {
@@ -98,3 +44,11 @@ unittest {
   assert(!isUUID(randomUUID.toString[0 .. 4]));
 }
 
+
+unittest {
+  assert(isUUID(" 00000000-0000-0000-0000-000000000000 "));
+  assert(!isUUID(" 00000000-0000-0000-0000-000000000000 ", false));
+  assert(isUUID("ABCDEF12-3456-7890-ABCD-EF1234567890", false));
+  assert(!isUUID("abcdef12_3456-7890-abcd-ef1234567890"));
+  assert(isNull(NULLUUID) && isNullUUID(NULLUUID));
+}
