@@ -8,6 +8,8 @@ module uim.core.datatypes.doubles.fuzzy;
 import uim.core;
 
 import std.math : isNaN;
+import uim.foundation.numerics : tryMapRange, isMembership, tryComplement,
+  tryTriangularMembership, tryTrapezoidalMembership;
 import std.traits : isFloatingPoint, isIntegral, isNumeric;
 
 mixin(ShowModule!());
@@ -41,6 +43,13 @@ do {
   }
   if (fuzzyValue >= maxFuzzy) {
     return maxValue;
+  }
+
+  // Double-only mapping: retain legacy precision and rounding for other types.
+  static if (is(T == double)) {
+    double mapped;
+    if (tryMapRange(fuzzyValue, minFuzzy, maxFuzzy, minValue, maxValue, mapped))
+      return mapped;
   }
 
   const pos = (fuzzyValue - minFuzzy) / (maxFuzzy - minFuzzy);
@@ -98,6 +107,12 @@ do {
     return cast(F)maxFuzzy;
   }
 
+  static if (is(T == double)) {
+    double mapped;
+    if (tryMapRange(value, minValue, maxValue, minFuzzy, maxFuzzy, mapped))
+      return mapped;
+  }
+
   const pos = (cast(F)value - minValue) / (cast(F)maxValue - minValue);
   return cast(F)(minFuzzy + pos * (maxFuzzy - minFuzzy));
 }
@@ -139,7 +154,10 @@ unittest {
 
 /// Check whether a value is a valid fuzzy degree in [0, 1].
 bool isFuzzy(T)(T degree) pure nothrow @nogc if (isNumeric!T) {
-  return degree >= 0 && degree <= 1;
+  static if (is(T == double))
+    return isMembership(degree);
+  else
+    return degree >= 0 && degree <= 1;
 }
 ///
 unittest {
@@ -185,6 +203,10 @@ unittest {
 
 /// Fuzzy NOT (complement: 1 - degree).
 T fuzzyNot(T)(T degree) pure nothrow @nogc if (isFloatingPoint!T) {
+  static if (is(T == double)) {
+    double result;
+    if (tryComplement(degree, result)) return result;
+  }
   return 1 - degree;
 }
 ///
@@ -206,6 +228,11 @@ in {
   assert(left <= peak && peak <= right, "triangularMembership(): requires left <= peak <= right");
 }
 do {
+  double result;
+  if (tryTriangularMembership(value, left, peak, right, result))
+    return result;
+
+  // Preserve legacy point supports and nonfinite-input behavior.
   if (value == peak)
     return 1;
   if (value <= left || value >= right)
@@ -236,6 +263,10 @@ in {
     "trapezoidalMembership(): requires left <= leftTop <= rightTop <= right");
 }
 do {
+  double result;
+  if (tryTrapezoidalMembership(value, left, leftTop, rightTop, right, result))
+    return result;
+
   if (value >= leftTop && value <= rightTop)
     return 1;
   if (value <= left || value >= right)
@@ -257,3 +288,34 @@ unittest {
   assert(trapezoidalMembership(0, 0, 0, 8, 10) == 1); // left shoulder
 }
 // #endregion membership functions
+
+@safe unittest {
+  import std.math : isNaN;
+  // Foundation mapping avoids overflow for opposite extreme finite bounds.
+  assert(fuzzy(0.5, -double.max, double.max) == 0);
+  assert(toFuzzy(0.0, -double.max, double.max) == 0.5);
+  assert(fuzzy(0.25, 10.0, 20.0) == 12.5);
+  assert(toFuzzy(15.0, 10.0, 20.0, 0, 100) == 50);
+  assert(fuzzy(double.infinity, 10.0, 20.0) == 20);
+  assert(toFuzzy(-double.infinity, 10.0, 20.0) == 0);
+  assert(isNaN(fuzzy(double.nan, 10.0, 20.0)));
+  assert(isNaN(toFuzzy(double.nan, 10.0, 20.0)));
+  assert(fuzzy(0.5, -10, -5) == -7);
+  assert(fuzzy(0.5, ubyte(0), ubyte(255)) == 128);
+  static assert(is(typeof(fuzzy(0.5, 0.0f, 1.0f)) == float));
+  static assert(is(typeof(toFuzzy(0.5L, 0.0L, 1.0L)) == real));
+  assert(fuzzy(0.5, 0.0L, 1.0L) == 0.5L);
+  assert(!isFuzzy(double.infinity) && !isFuzzy(double.nan));
+  assert(fuzzyNot(1.25) == -0.25);
+  assert(isNaN(fuzzyNot(double.nan)));
+  assert(clampFuzzy(double.nan) == 0);
+  assert(triangularMembership(2, 2, 2, 2) == 1);
+  assert(triangularMembership(3, 2, 2, 2) == 0);
+  assert(trapezoidalMembership(2, 2, 2, 2, 2) == 1);
+  assert(trapezoidalMembership(3, 2, 2, 2, 2) == 0);
+  assert(triangularMembership(double.infinity, 0, 5, 10) == 0);
+  assert(trapezoidalMembership(double.infinity, 0, 2, 8, 10) == 0);
+  assert(isNaN(triangularMembership(double.nan, 0, 5, 10)));
+  assert(triangularMembership(0, -double.max, double.max, double.max) == 0.5);
+  assert(trapezoidalMembership(0, -double.max, double.max, double.max, double.max) == 0.5);
+}
