@@ -7,3 +7,4 @@ module uim.core.enumerations;
 
 public:
   import uim.core.enumerations.enumerations;
+  import uim.core.enumerations.foundationcompat;

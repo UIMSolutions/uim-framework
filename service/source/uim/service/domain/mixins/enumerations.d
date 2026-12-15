@@ -7,20 +7,9 @@ mixin(ShowModule!());
 @safe:
 
 string EnumSwitch(string enumType, string defaultvalue, bool ignoreCase = true) {
-    return `
-    switch (`
-        ~ (ignoreCase ? "value.toLower()" : "value") ~ `) {
-        static foreach (member; __traits(allMembers, `
-        ~ enumType ~ `)) {
-    case `
-        ~ (ignoreCase ? "member.toLower()" : "member") ~ `:
-            return __traits(getMember, `
-        ~ enumType ~ `, member);
-        }
-    default:
-        return `
-        ~ enumType ~ `.` ~ defaultvalue ~ `;
-    }`;
+    return "import uim.core.enumerations.foundationcompat : parseLegacyEnumName; return parseLegacyEnumName!("
+        ~ enumType ~ ")(value, " ~ enumType ~ "." ~ defaultvalue
+        ~ ", " ~ (ignoreCase ? "true" : "false") ~ ");";
 }
 ///
 unittest {
@@ -51,4 +40,16 @@ unittest {
         assert(toTestEnum("TWO") == TestEnum.one);
         assert(toTestEnum("FOUR") == TestEnum.one);
     }
+}
+
+@safe unittest {
+    enum Status : string { pending = "P", ready = "R", version_ = "V" }
+    Status parse(string value) {
+        mixin(EnumSwitch("Status", "pending"));
+    }
+    assert(parse("READY") == Status.ready);
+    assert(parse(" ready ") == Status.pending);
+    assert(parse("R") == Status.pending);
+    assert(parse("version_") == Status.version_);
+    assert(parse("version") == Status.pending);
 }

@@ -53,3 +53,14 @@ Baseline main b1dd50023b690899eed99dcc84a34e5d00fe7776: all 13 workflows includi
 - delimit remains a literal replacement operation, preserving case, repeated separators and arbitrary replacement text; not equivalent to technical name normalization. classify and tableize retain their morphology and indirectly use migrated helpers. Custom delimiter argument in camelize/pascalize remains historically ignored; changing it requires a separate explicit compatibility decision.
 - Non-ASCII, punctuation, digits, acronyms, repeated and edge separators use legacy behavior; no claim that legacy Unicode implementation is fully correct. New code needing normalized technical names should call Foundation tryFormatName directly.
 - Tests cover guard rejection, array overloads, Unicode fallback, case and acronym retention, suffix stripping and custom delimiter legacy behavior. No public signature changes, deprecations, dependency changes or downstream application verification.
+
+
+## Phase 2.7.5 — Enumerations compatibility
+
+Baseline main 75f1add7dd41380f0e0184b9fd9c6127e424d337: all 13 workflows including Pages passed. Foundation pin unchanged.
+
+- Core re-exports Foundation enum metadata, declared-value checks, canonical names, checked name parsing and exact string wire-value operations through the existing enumerations package. No duplicate implementations of these APIs.
+- The active service EnumSwitch mixin keeps its signature, generated return semantics, explicit fallback, optional case sensitivity, Unicode lowercase comparison and lack of whitespace trimming. Its implementation now delegates to the shared parseLegacyEnumName helper in Core. This helper deliberately does not use Foundation's whitespace-trimming ASCII name parser, because that would change the existing contract. It chooses the first declared matching name if case-insensitive names collide (the previous generated switch could reject duplicate case labels).
+- SORTORDERS numeric values, service domain enums, EMF EEnum runtime model and persisted wire values remain unchanged. No general enumText conversion or suffix stripping is introduced; version_ remains a declared name. No numeric wire-value parsing is added.
+- Foundation name parsing and wire parsing are distinct APIs; failed checked parsing resets the output to the enum init value, so callers must check the boolean.
+- Regression tests cover alias metadata, canonical names, sparse invalid values, exact string wire values, whitespace, case-sensitive and insensitive legacy parsing, Unicode names and trailing underscores. Existing service mixin tests retained. No full downstream consumer audit or local compiler execution.
