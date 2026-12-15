@@ -6,6 +6,8 @@
 module uim.core.datatypes.strings.humanize;
 
 import uim.core;
+import uim.foundation.strings : NameStyle;
+import uim.core.datatypes.strings.foundationcompat : tryLegacyName;
 
 mixin(ShowModule!());
 
@@ -47,6 +49,10 @@ string humanize(string text) {
   if (text.empty)
     return "";
 
+  string formatted;
+  if (!text.endsWith("_id") && !text.endsWith("-id") && tryLegacyName(text, NameStyle.label, formatted))
+    return formatted;
+
   // 1. Remove '_id' or '-id' suffixes
   if (text.endsWith("_id"))
     text = text[0 .. $ - 3];
@@ -85,4 +91,11 @@ unittest {
   assert("multipleDelimitersHere".humanize == "Multiple delimiters here");
   assert("user_id".humanize == "User");
   assert("account-id".humanize == "Account");
+}
+
+@safe unittest {
+  assert(humanize("user_id") == "User");
+  assert(humanize("account-id") == "Account");
+  assert(humanize("HTTPServerID") == "Httpserver id");
+  assert(humanize(["hello_world", "foo-bar"]) == ["Hello world", "Foo bar"]);
 }
