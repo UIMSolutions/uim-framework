@@ -6,6 +6,8 @@
 module uim.core.containers.sequential.arrays.duplicates;
 
 import uim.core;
+import uim.foundation.collections : duplicateCounts;
+import std.traits : isIntegral;
 
 mixin(ShowModule!());
 @safe:
@@ -27,6 +29,9 @@ mixin(ShowModule!());
   * ```
   */
 size_t[T] duplicates(T)(T[] someValues) {
+  static if ((is(T == string) || is(T == wstring) || is(T == dstring) || isIntegral!T || is(T == bool))) {
+    return duplicateCounts(someValues);
+  } else {
   size_t[T] results;
   if (someValues.length < 2) {
     return results; // No duplicates possible in arrays with less than 2 elements
@@ -37,6 +42,7 @@ size_t[T] duplicates(T)(T[] someValues) {
     .each!(value => results[value] = duplicates(someValues, value));
 
   return results;
+  }
 }
 /// 
 unittest {
@@ -137,4 +143,13 @@ unittest {
   assert(duplicates([1.1, 2.2, 1.1, 3.3, 2.2], 1.1) == 1);
   assert(duplicates([1.1, 2.2, 1.1, 3.3, 2.2], 2.2) == 1);
   assert(duplicates([1.1, 2.2, 1.1, 3.3, 2.2], 3.3) == 0);
+}
+
+@safe unittest {
+  auto input = [3, 1, 3, 3, 1, 2];
+  assert(duplicates(input) == duplicateCounts(input));
+  assert(duplicates(input, 3) == 2);
+  assert(duplicates(input, 9) == 0);
+  assert(duplicates(["b", "a", "b"]) == ["b": size_t(1)]);
+  assert(duplicates([double.nan, double.nan]).length == 0);
 }

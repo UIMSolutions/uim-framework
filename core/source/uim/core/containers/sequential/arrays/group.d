@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.group;
 
 import uim.core;
+import uim.foundation.collections : groupCollect;
 
 mixin(ShowModule!());
 
@@ -22,18 +23,8 @@ mixin(ShowModule!());
   *   A associative array where each key maps to an array of elements that share that key.
   */
 V[][K] groupBy(T, K, V)(T[] values, K delegate(T) @safe keyFunc, V delegate(T) @safe valueFunc) {
-  V[][K] results;
-  foreach (item; values) {
-    K key = keyFunc(item);
-    V value = valueFunc(item);
-    if (key !in results) {
-      results[key] = [];
-    }
-    V[] buffer = results[key];
-    buffer ~= value;
-    results[key] = buffer;
-  }
-  return results;
+  // Capture runtime delegates without changing their public signatures.
+  return groupCollect!(item => keyFunc(item), item => valueFunc(item))(values);
 }
 ///
 unittest {
@@ -66,4 +57,19 @@ unittest {
   assert(grouped[25].equal(["Bob", "David"]));
   assert(grouped[30].equal(["Alice", "Charlie"]));
   assert(grouped[35].equal(["Eve"]));
+}
+
+@safe unittest {
+  int keyCalls, valueCalls;
+  int offset = 10;
+  auto result = groupBy!(int, int, int)([1, 2, 3, 4],
+    (int item) { ++keyCalls; return item % 2; },
+    (int item) { ++valueCalls; return item + offset; });
+  assert(result[1] == [11, 13] && result[0] == [12, 14]);
+  assert(keyCalls == 4 && valueCalls == 4);
+  int[] empty;
+  auto none = groupBy!(int, int, int)(empty,
+    (int item) { ++keyCalls; return item; },
+    (int item) { ++valueCalls; return item; });
+  assert(none.length == 0 && keyCalls == 4 && valueCalls == 4);
 }
