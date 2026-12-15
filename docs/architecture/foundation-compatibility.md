@@ -64,3 +64,15 @@ Baseline main 75f1add7dd41380f0e0184b9fd9c6127e424d337: all 13 workflows includi
 - SORTORDERS numeric values, service domain enums, EMF EEnum runtime model and persisted wire values remain unchanged. No general enumText conversion or suffix stripping is introduced; version_ remains a declared name. No numeric wire-value parsing is added.
 - Foundation name parsing and wire parsing are distinct APIs; failed checked parsing resets the output to the enum init value, so callers must check the boolean.
 - Regression tests cover alias metadata, canonical names, sparse invalid values, exact string wire values, whitespace, case-sensitive and insensitive legacy parsing, Unicode names and trailing underscores. Existing service mixin tests retained. No full downstream consumer audit or local compiler execution.
+
+
+## Phase 2.7.6 — Errors compatibility
+
+Baseline main 2e75ad0c35eed44b8ea58b292ad278a9ca440f9b: all 13 workflows including Pages passed. Foundation pin unchanged.
+
+- Foundation owns ErrorCode, ErrorCategory, ErrorInfo, ErrorContext, Result, Outcome and validation types. The errors package re-exports these types.
+- LegacyErrorMapping explicitly associates a validated stable code and semantic category with a legacy int code. No implicit interpretation of ERRORS bit masks, log levels or HTTP statuses.
+- tryFoundationError validates the matching numeric code and snapshots the diagnostic message with caller-supplied context. Null, empty diagnostic and invalid mapping fail. No recursive cause traversal or copying of arbitrary JSON attributes, traces, timestamps, file names.
+- tryLegacyError projects a descriptor to a fresh UIMError with explicit legacy code and severity. Context and structured validation issues are not representable in this projection; retain the original descriptor. No reverse mapping registry, no automatic category-to-severity mapping, no implicit redaction.
+- Existing IError/UIMError signatures, error codes, renderers, logging, filter and transform middleware, and HTTP writeError response contract remain unchanged. LoggingMiddleware currently compares uppercase severity labels exactly, whereas UIMError defaults to lowercase; caller must explicitly select the intended severity. Existing pipeline remove TODO and renderer/factory defects are outside this migration.
+- Tests exercise both directions, invalid mappings, snapshots, validation outcomes, logging callback and filtering through the existing pipeline. Diagnostics may contain sensitive information: adapters do not authorize external disclosure. No new automatic HTTP mapping or logging of validation fields. No downstream audit or local compiler execution.
