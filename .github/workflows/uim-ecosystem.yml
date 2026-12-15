@@ -1,0 +1,93 @@
+name: uim-ecosystem
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  framework-consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
+        with:
+          compiler: ldc-latest
+      - name: Root aggregate
+        run: dub build --compiler="$DC"
+      - name: External consumer fixture
+        working-directory: tests/ecosystem
+        run: dub run --compiler="$DC"
+  platform-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: framework
+      - uses: actions/checkout@v4
+        with:
+          repository: UIMSolutions/neko-platform
+          ref: 4b682e9a6bcb014372c120d6a7d170ad1bc44209
+          path: platform
+      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
+        with:
+          compiler: ldc-latest
+      - name: Use candidate framework locally
+        working-directory: platform
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("dub.sdl")
+          s = p.read_text()
+          for package in ("oop", "service", "jsons"):
+              old = f'dependency "uim-framework:{package}" version="~>26.11.3"'
+              assert s.count(old) == 1, old
+              s = s.replace(old, f'dependency "uim-framework:{package}" path="../framework"')
+          p.write_text(s)
+          Path("dub.selections.json").unlink(missing_ok=True)
+          PY
+      - name: Build and test platform configurations
+        working-directory: platform
+        run: |
+          for config in open restricted confidential secret; do
+            dub build --compiler="$DC" --config="$config"
+            dub test --compiler="$DC" --config="$config"
+          done
+  independent-baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: uim-foundation
+            ref: eadb9d935717bbc8b89f359fdd7f658d7b868d5e
+          - repo: uim-developer
+            ref: a9a9e4588476111c7a54b5b102a0ddc96b1a50ad
+          - repo: neko-erp
+            ref: 9ebb5adf2fd3f83120a1dbb2ed2c75ece01c75bd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: UIMSolutions/${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
+        with:
+          compiler: ldc-latest
+      - name: ERP native dependencies
+        if: matrix.repo == 'neko-erp'
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev libsqlite3-dev libsodium-dev libpq-dev
+      - name: Build and unit tests
+        run: |
+          dub build --compiler="$DC"
+          dub test --compiler="$DC"
+      - name: Developer CLI smoke
+        if: matrix.repo == 'uim-developer'
+        run: |
+          ./bin/uim --help
+          ./bin/uim --version
+          ./bin/uim doctor
