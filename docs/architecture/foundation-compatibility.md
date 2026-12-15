@@ -28,3 +28,16 @@ Baseline main c345fa919c5cf1c22e41aa155f79302b687f94b9: all 12 library workflows
 - positions already delegates to indexPositions.
 - No changes to public signatures or deprecations. Map-selection helpers and countValues require a separate consumer/contract review. No general claim of constant-time hashing or complete compatibility for arbitrary user-defined keys.
 - Regression tests cover order, copies, empty input, strings, structs, NaN, duplicate counts, runtime delegate captures and call counts.
+
+
+## Phase 2.7.3 — Numerics adapters
+
+Baseline main 608b3ca9dac882654d62ded86be67f38a491b2d9: all 13 workflows, including Pages, passed. Foundation pin unchanged (1abb5552932b58af66e43f55b89ac7f1c967498d). Targeted review of core/datatypes/doubles/fuzzy.d and Foundation numerics ranges/fuzzy modules.
+
+- fuzzy and toFuzzy delegate finite double mappings to tryMapRange after legacy endpoint checks; preserve original implementation for float, real, integral types and rejected inputs. Extreme opposite finite double bounds now avoid intermediate overflow. Interior double results can differ by floating-point rounding; no bitwise-equivalence guarantee.
+- isFuzzy delegates double inputs to isMembership. Other types preserve precision and original comparisons.
+- fuzzyNot delegates valid double degrees to tryComplement; out-of-range and nonfinite inputs preserve legacy arithmetic.
+- triangularMembership and trapezoidalMembership delegate valid finite nondegenerate shapes; fallback retains point supports (all equal knots), infinity/NaN behavior, and original contract checks. Descending slope may have different last-bit rounding.
+- clampFuzzy, fuzzyAnd, fuzzyOr remain unchanged (no equivalent Foundation API).
+- Preserve signatures, FuzzyType, pure/nothrow/@nogc/@safe and integral half-up offset rounding. Existing integral overflow/NaN conversion risks for wide integers remain unresolved; do not use these helpers for exact decimal arithmetic. Prefer checked Foundation APIs for new code; no new deprecations or silent change to legacy invalid-input policy.
+- Tests cover extreme finite double bounds, ordinary mappings, infinities, NaN, integer rounding, float/real return types, out-of-range complement and degenerate memberships. Full downstream application compatibility and performance benchmarks are not established by unit tests.
