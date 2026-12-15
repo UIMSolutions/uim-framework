@@ -45,4 +45,16 @@ void main() @safe {
     assert(foundationStrings.camelize("HTTPServerID") == camelize("HTTPServerID"));
     assert(foundationStrings.camelize("foo.bar", ".") == camelize("foo.bar", "."));
     assert(foundationStrings.humanize("user_id") == "User");
+    import uim.foundation.numerics : approximatelyEqual;
+    assert(approximatelyEqual(100, 101, 0, 0.01L));
+    assert(!approximatelyEqual(real.infinity, real.infinity, 1));
+    enum Wire : string { ready = "R" }
+    Wire wire;
+    assert(!foundationCore.tryParseEnumWire("r", wire));
+    assert(foundationCore.tryParseEnumWire("R", wire));
+    enum Keyword { version_ }
+    string canonical;
+    assert(foundationCore.tryEnumName(Keyword.version_, canonical));
+    assert(canonical == "version_");
+    assert(foundationCore.enumText(Keyword.version_) == "version");
 }
