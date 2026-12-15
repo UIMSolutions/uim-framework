@@ -9,6 +9,8 @@ Modular D libraries for application development, licensed under Apache-2.0.
 
 ## Architecture
 
+- [Ecosystem integration](architecture/ecosystem-integration.md)
+
 - [Deprecation policy and migration guide](architecture/deprecation-policy.md)
 - [Foundation compatibility and migration](architecture/foundation-compatibility.md)
 - [Repository and package overview](https://github.com/UIMSolutions/uim-framework#readme)

@@ -1,0 +1,31 @@
+module app;
+import uim.core : isUUID, unique, camelize, tryEnumName;
+import uim.errors : ErrorCode, ErrorCategory, ErrorInfo, ErrorContext,
+    Outcome, ValidationResult, tryValidationError, LegacyErrorMapping,
+    tryLegacyError, tryFoundationError, IError;
+import uim.foundation.core : isUuidText;
+import uim.foundation.collections : distinctStable;
+import uim.foundation.strings : NameStyle, tryFormatName;
+
+void main() @safe {
+    immutable id = "550e8400-e29b-41d4-a716-446655440000";
+    assert(isUUID(id) && isUuidText(id));
+    assert(unique([2, 1, 2]) == distinctStable([2, 1, 2]));
+    string name;
+    assert(tryFormatName("cloud_platform", NameStyle.camel, name));
+    assert(camelize("cloud_platform") == name);
+    enum State : int { pending = 1, ready = 7, aliasReady = 7 }
+    assert(tryEnumName(State.aliasReady, name) && name == "ready");
+    ValidationResult validation;
+    validation.addError("required", "id", "Required");
+    ErrorInfo info;
+    assert(tryValidationError(validation, info, ErrorContext("create", "r1")));
+    auto mapping = LegacyErrorMapping(info.code, info.category, 1001);
+    IError legacy;
+    assert(tryLegacyError(info, mapping, "ERROR", legacy));
+    ErrorInfo snapshot;
+    assert(tryFoundationError(legacy, mapping, snapshot));
+    assert(snapshot.category == ErrorCategory.validation);
+    auto result = Outcome!int.err(info);
+    assert(result.isErr && result.error().issues.length == 1);
+}
