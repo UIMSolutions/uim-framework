@@ -18,9 +18,12 @@
 .dub
 docs.json
 __dummy.html
-docs/
+# Preserve authored Pages documentation; ignore generated output only
+/docs/_site/
+/docs/.jekyll-cache/
+/docs/.jekyll-metadata
+__pycache__/
+*.pyc
 *.lst
 frame-docs.zip
 .yamlink/
-.yamlink/health-snapshots.ndjson
-.yamlink/health-snapshots.ndjson
