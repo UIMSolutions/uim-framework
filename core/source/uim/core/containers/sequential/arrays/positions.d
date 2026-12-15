@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.positions;
 
 import uim.core;
+import uim.foundation.collections : indexPositions;
 
 mixin(ShowModule!());
 
@@ -13,15 +14,7 @@ mixin(ShowModule!());
 // #region positions
 // Creates a associative array with all positions of a value in an array
 size_t[][T] positions(T)(T[] list) {
-  size_t[][T] results;
-  foreach (pos, v; list) {
-    if (v in results) {
-      results[v] ~= pos;
-    } else {
-      results[v] = [pos];
-    }
-  }
-  return results;
+  return indexPositions(list);
 }
 
 unittest {
@@ -29,36 +22,42 @@ unittest {
   assert(positions!int(null) == null);
 
   // Test with a single element array
-  assert(positions([1]) == [1: [0UL]]);
+  assert(positions([1]) == [1: [size_t(0)]]);
 
   // Test with repeated elements
-  assert(positions([1, 1]) == [1: [0UL, 1UL]]);
+  assert(positions([1, 1]) == [1: [size_t(0), size_t(1)]]);
 
   // Test with multiple distinct elements
-  assert(positions([1, 2]) == [1: [0UL], 2: [1UL]]);
+  assert(positions([1, 2]) == [1: [size_t(0)], 2: [size_t(1)]]);
 
   // Test with mixed repeated and distinct elements
-  assert(positions([1, 2, 1, 3, 2]) == [1: [0UL, 2UL], 2: [1UL, 4UL], 3: [3UL]]);
+  assert(positions([1, 2, 1, 3, 2]) == [1: [size_t(0), size_t(2)], 2: [size_t(1), size_t(4)], 3: [size_t(3)]]);
 
   // Test with strings
   assert(positions(["a", "b", "a", "c", "b"]) == [
-      "a": [0UL, 2UL],
-      "b": [1UL, 4UL],
-      "c": [3UL]
+      "a": [size_t(0), size_t(2)],
+      "b": [size_t(1), size_t(4)],
+      "c": [size_t(3)]
     ]);
 
   // Test with an array of characters
   assert(positions(['a', 'b', 'a', 'c', 'b']) == [
-      'a': [0UL, 2UL],
-      'b': [1UL, 4UL],
-      'c': [3UL]
+      'a': [size_t(0), size_t(2)],
+      'b': [size_t(1), size_t(4)],
+      'c': [size_t(3)]
     ]);
 
   // Test with floating-point numbers
   assert(positions([1.1, 2.2, 1.1, 3.3]) == [
-      1.1: [0UL, 2UL],
-      2.2: [1UL],
-      3.3: [3UL]
+      1.1: [size_t(0), size_t(2)],
+      2.2: [size_t(1)],
+      3.3: [size_t(3)]
     ]);
 }
 // #endregion positions
+
+unittest {
+  auto input = [3, 1, 3, 2, 1];
+  assert(positions(input) == indexPositions(input));
+  assert(positions!int(null) == null);
+}
