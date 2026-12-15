@@ -9,6 +9,9 @@ Modular D libraries for application development, licensed under Apache-2.0.
 
 ## Architecture
 
+- [Phase 2.7 completion](architecture/phase-2.7-completion.md)
+- [Foundation update assessment](architecture/phase-2.8.1-foundation-update.md)
+
 - [Ecosystem integration](architecture/ecosystem-integration.md)
 
 - [Deprecation policy and migration guide](architecture/deprecation-policy.md)
