@@ -6,6 +6,7 @@
 module uim.core.datatypes.uuids.convert;
 
 import uim.core;
+import uim.foundation.core : compactUuid;
 
 mixin(ShowModule!());
 
@@ -30,7 +31,7 @@ string[] toStringCompact(UUID[] ids) {
 }
 
 string toStringCompact(UUID id) {
-  return id.toString.replace("_", "");
+  return compactUuid(id);
 }
 
 unittest {
@@ -77,3 +78,9 @@ unittest {
   assert(Json(id.toString).toUUID == id);
 }
 **/ 
+
+unittest {
+  auto id = UUID("abcdef12-3456-7890-abcd-ef1234567890");
+  assert(toStringCompact(id) == "abcdef1234567890abcdef1234567890");
+  assert(toStringCompact([id, UUID()]) == ["abcdef1234567890abcdef1234567890", "00000000000000000000000000000000"]);
+}
