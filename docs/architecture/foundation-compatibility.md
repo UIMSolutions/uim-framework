@@ -41,3 +41,15 @@ Baseline main 608b3ca9dac882654d62ded86be67f38a491b2d9: all 13 workflows, includ
 - clampFuzzy, fuzzyAnd, fuzzyOr remain unchanged (no equivalent Foundation API).
 - Preserve signatures, FuzzyType, pure/nothrow/@nogc/@safe and integral half-up offset rounding. Existing integral overflow/NaN conversion risks for wide integers remain unresolved; do not use these helpers for exact decimal arithmetic. Prefer checked Foundation APIs for new code; no new deprecations or silent change to legacy invalid-input policy.
 - Tests cover extreme finite double bounds, ordinary mappings, infinities, NaN, integer rounding, float/real return types, out-of-range complement and degenerate memberships. Full downstream application compatibility and performance benchmarks are not established by unit tests.
+
+
+## Phase 2.7.4 — Strings adapters
+
+Baseline main b1dd50023b690899eed99dcc84a34e5d00fe7776: all 13 workflows including Pages passed. Foundation pin unchanged.
+
+- Package-private tryLegacyName delegates only lowercase ASCII alphabetic words separated by single underscore, hyphen or space, without leading/trailing separators. This deliberately conservative subset avoids changing persisted identifiers.
+- camelize, pascalize, underscore and humanize use the guard and Foundation NameStyle; otherwise retain their original code. Array overloads already delegate to scalar methods.
+- humanize excludes _id and -id suffixes from delegation because the legacy API removes them. Foundation retains them.
+- delimit remains a literal replacement operation, preserving case, repeated separators and arbitrary replacement text; not equivalent to technical name normalization. classify and tableize retain their morphology and indirectly use migrated helpers. Custom delimiter argument in camelize/pascalize remains historically ignored; changing it requires a separate explicit compatibility decision.
+- Non-ASCII, punctuation, digits, acronyms, repeated and edge separators use legacy behavior; no claim that legacy Unicode implementation is fully correct. New code needing normalized technical names should call Foundation tryFormatName directly.
+- Tests cover guard rejection, array overloads, Unicode fallback, case and acronym retention, suffix stripping and custom delimiter legacy behavior. No public signature changes, deprecations, dependency changes or downstream application verification.

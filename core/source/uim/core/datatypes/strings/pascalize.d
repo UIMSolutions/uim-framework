@@ -6,6 +6,8 @@
 module uim.core.datatypes.strings.pascalize;
 
 import uim.core;
+import uim.foundation.strings : NameStyle;
+import uim.core.datatypes.strings.foundationcompat : tryLegacyName;
 
 mixin(ShowModule!());
 
@@ -43,6 +45,10 @@ unittest {
   *   The pascalized text.
   */
 string pascalize(string text, string delimiter = "_") {
+  string formatted;
+  if (tryLegacyName(text, NameStyle.pascal, formatted))
+    return formatted;
+
   // Handle empty string case
   if (text.length == 0) { 
     return "";
@@ -62,4 +68,11 @@ unittest {
   assert(pascalize("hello_world", "_") == "HelloWorld");
   assert(pascalize("foo-bar", "-") == "FooBar");
   assert(pascalize("multiple delimiters here", " ") == "MultipleDelimitersHere");
+}
+
+@safe unittest {
+  assert(pascalize("HTTPServerID") == std.string.capitalize("HTTPServerID"));
+  assert(pascalize("foo.bar", ".") == std.string.capitalize("foo.bar"));
+  assert(pascalize("größe") == std.string.capitalize("größe"));
+  assert(pascalize(["hello_world", "foo-bar"]) == ["HelloWorld", "FooBar"]);
 }

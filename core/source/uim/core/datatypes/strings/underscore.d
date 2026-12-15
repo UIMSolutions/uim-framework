@@ -6,6 +6,8 @@
 module uim.core.datatypes.strings.underscore;
 
 import uim.core;
+import uim.foundation.strings : NameStyle;
+import uim.core.datatypes.strings.foundationcompat : tryLegacyName;
 
 mixin(ShowModule!());
 
@@ -41,10 +43,21 @@ unittest {
       The converted text with underscores.
   */
 string underscore(string text) {
+  string formatted;
+  if (tryLegacyName(text, NameStyle.snake, formatted))
+    return formatted;
+
   return delimit(std.string.replace(text, "-", "_"), "_");
 }
 ///
 unittest {
   assert(underscore("hello-world") == "hello_world");
   assert(underscore("foo bar") == "foo_bar");
+}
+
+@safe unittest {
+  assert(underscore("HTTPServerID") == "HTTPServerID");
+  assert(underscore("a--b") == "a__b");
+  assert(underscore("Größe Wert") == "Größe_Wert");
+  assert(underscore(["hello-world", "foo bar"]) == ["hello_world", "foo_bar"]);
 }
