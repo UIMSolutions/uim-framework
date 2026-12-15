@@ -1,0 +1,5 @@
+name "uim-ecosystem-smoke"
+targetType "executable"
+sourcePaths "source"
+dependency "uim-framework:core" path="../.."
+dependency "uim-framework:errors" path="../.."
