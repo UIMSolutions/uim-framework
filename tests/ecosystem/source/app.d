@@ -16,6 +16,15 @@ void main() @safe {
     assert(camelize("cloud_platform") == name);
     enum State : int { pending = 1, ready = 7, aliasReady = 7 }
     assert(tryEnumName(State.aliasReady, name) && name == "ready");
+    // Preserve old package import paths after Foundation module relocation.
+    import oldArrays = uim.foundation.collections.arrays;
+    import oldMaps = uim.foundation.collections.maps;
+    import std.uuid : UUID;
+    import uim.foundation.core : isNilUuid, compactUuid;
+    assert(oldArrays.distinctStable([3, 1, 3]) == [3, 1]);
+    assert(oldArrays.indexPositions([3, 1, 3])[3] == [size_t(0), size_t(2)]);
+    assert(oldMaps.selectKeys(["a": 1, "b": 2], ["a"]) == ["a": 1]);
+    assert(isNilUuid(UUID.init) && compactUuid(UUID.init).length == 32);
     ValidationResult validation;
     validation.addError("required", "id", "Required");
     ErrorInfo info;
