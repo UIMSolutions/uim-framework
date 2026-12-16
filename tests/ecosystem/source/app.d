@@ -8,6 +8,7 @@ import uim.foundation.collections : distinctStable;
 import uim.foundation.strings : NameStyle, tryFormatName;
 
 void main() @safe {
+    testFoundationUpgrade();
     immutable id = "550e8400-e29b-41d4-a716-446655440000";
     assert(isUUID(id) && isUuidText(id));
     assert(unique([2, 1, 2]) == distinctStable([2, 1, 2]));
@@ -28,4 +29,32 @@ void main() @safe {
     assert(snapshot.category == ErrorCategory.validation);
     auto result = Outcome!int.err(info);
     assert(result.isErr && result.error().issues.length == 1);
+}
+
+@safe void testFoundationUpgrade() {
+    import std.uuid : UUID;
+    import oldArrays = uim.foundation.collections.arrays;
+    import oldMaps = uim.foundation.collections.maps;
+    import foundationStrings = uim.foundation.strings;
+    import foundationCore = uim.foundation.core;
+    assert(oldArrays.distinctStable([3, 1, 3]) == [3, 1]);
+    assert(oldArrays.indexPositions([3, 1, 3])[3] == [size_t(0), size_t(2)]);
+    assert(oldMaps.selectKeys(["a": 1, "b": 2], ["a"]) == ["a": 1]);
+    assert(foundationCore.isNilUuid(UUID.init));
+    assert(foundationCore.compactUuid(UUID.init).length == 32);
+    assert(foundationStrings.camelize("HTTPServerID") == camelize("HTTPServerID"));
+    assert(foundationStrings.camelize("foo.bar", ".") == camelize("foo.bar", "."));
+    assert(foundationStrings.humanize("user_id") == "User");
+    import uim.foundation.numerics : approximatelyEqual;
+    assert(approximatelyEqual(100, 101, 0, 0.01L));
+    assert(!approximatelyEqual(real.infinity, real.infinity, 1));
+    enum Wire : string { ready = "R" }
+    Wire wire;
+    assert(!foundationCore.tryParseEnumWire("r", wire));
+    assert(foundationCore.tryParseEnumWire("R", wire));
+    enum Keyword { version_ }
+    string canonical;
+    assert(foundationCore.tryEnumName(Keyword.version_, canonical));
+    assert(canonical == "version_");
+    assert(foundationCore.enumText(Keyword.version_) == "version");
 }
