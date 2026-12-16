@@ -1,10 +1,25 @@
 import tempfile
 import unittest
 from pathlib import Path
-from check_architecture import check_graph, check_manifests, generated, PIN, FOUNDATION_URL
+from check_architecture import check_graph, check_manifests, generated, PIN, FOUNDATION_URL, check_foundation_facades, FOUNDATION_FACADES, ROOT
 
 
 class ArchitectureTests(unittest.TestCase):
+    def test_foundation_facades(self):
+        check_foundation_facades(ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with self.assertRaisesRegex(ValueError, "missing Foundation facade"):
+                check_foundation_facades(root)
+            for relative in FOUNDATION_FACADES:
+                path = root / "core/source/uim/core/datatypes" / (relative + ".d")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / path.relative_to(root)).read_bytes())
+            check_foundation_facades(root)
+            path.write_bytes(path.read_bytes() + b"\nint duplicate() { return 0; }\n")
+            with self.assertRaisesRegex(ValueError, "ownership contract"):
+                check_foundation_facades(root)
+
     def test_graph(self):
         check_graph({"core": [], "oop": ["core"], "service": ["oop"]})
         with self.assertRaisesRegex(ValueError, "cycle"):

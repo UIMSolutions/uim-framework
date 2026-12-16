@@ -71,8 +71,31 @@ def generated(path):
             or Path(path).name == ".jekyll-metadata")
 
 
+# Git blob hashes of reviewed compatibility modules. Updating a facade requires
+# explicit review of this ownership baseline (including any test-only edits).
+import hashlib
+
+FOUNDATION_FACADES = {
+    "booleans/toggle": "cd5ad71b1b492efd900917946fc914ed01b6f7e1",
+    "booleans/translate": "617bb1b4e70486b6b90559f0d89ad0c0b0638edd",
+    "uuids/convert": "88f4f5344b4ff8020d8274518b4705eec6e31e27",
+    "uuids/nulls": "bc4e277726eb03e67fb4d3faa206f0dca9c179ea",
+}
+
+def check_foundation_facades(root):
+    for relative, expected in FOUNDATION_FACADES.items():
+        path = root / "core/source/uim/core/datatypes" / (relative + ".d")
+        if not path.is_file():
+            raise ValueError("missing Foundation facade: " + relative)
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        digest = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+        if digest != expected:
+            raise ValueError("Foundation facade changed; review ownership contract: " + relative)
+
+
 def main():
     check_manifests(ROOT)
+    check_foundation_facades(ROOT)
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
     bad = [path for path in tracked if path and generated(path)]
     if bad:
