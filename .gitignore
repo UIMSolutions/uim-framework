@@ -27,8 +27,7 @@ __pycache__/
 *.lst
 frame-docs.zip
 .yamlink/
-**ls/docs/*
-.yamlink/health-snapshots.ndjson
+**/docs/*
 .yamlink/health-snapshots.ndjson
 core/dub.selections.json
 core/dub.selections.json

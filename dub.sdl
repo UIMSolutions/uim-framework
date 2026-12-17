@@ -9,7 +9,6 @@ license "Apache-2.0"
 dependency "colored" version="~>0.0.31"
 dependency "dyaml" version="~>0.10.0"
 dependency "vibe-d" version="~>0.10.7"
-dependency "uim-foundation" version="~>0.1.1"
 
 targetType "library"
 targetName "uim-framework"
