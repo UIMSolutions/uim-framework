@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "ededb0c9518836f70333ca8b211225375367c756"
 FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
+VIBE_D_CONSTRAINT = "~>0.10.7"
 
 
 def declarations(text, keyword):
@@ -42,17 +43,27 @@ def check_manifests(root):
         raise ValueError("root dependency/subpackage declarations differ or duplicate")
     graph = {}
     owners = []
+    vibe_packages = set()
     for package in [""] + packages:
         text = (root / package / "dub.sdl").read_text(encoding="utf-8")
         deps = declarations(text, "dependency")
         if len({name for name, _ in deps}) != len(deps):
             raise ValueError("duplicate dependency in " + (package or "root"))
         for name, attrs in deps:
+            if name == "vibe-d":
+                versions = re.findall(r'\bversion\s*=\s*"([^"]+)"', attrs)
+                if versions != [VIBE_D_CONSTRAINT]:
+                    raise ValueError(
+                        f"vibe-d in {package or 'root'} must use {VIBE_D_CONSTRAINT}"
+                    )
+                vibe_packages.add(package)
             if name == "uim-foundation" or name.startswith("uim-foundation:"):
                 owners.append((package, name, attrs))
         if package:
             graph[package] = [name.split(":", 1)[1] for name, _ in deps
                               if name.startswith("uim-framework:")]
+    if not {"", "core"}.issubset(vibe_packages):
+        raise ValueError("vibe-d must be declared in root and core")
     check_graph(graph)
     if len(owners) != 1:
         raise ValueError("expected exactly one direct Foundation dependency")
