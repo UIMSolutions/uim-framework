@@ -27,5 +27,4 @@ __pycache__/
 *.lst
 frame-docs.zip
 .yamlink/
-**/docs/*
 .yamlink/health-snapshots.ndjson
