@@ -120,18 +120,18 @@ class TestRepository : IdRepository!(TestEntity, TestEntityId) {
 }
 
 unittest {
-  TestEntity entity1 = TestEntity(TestEntityId("1"), "Entity 1");
-  TestEntity entity2 = TestEntity(TestEntityId("2"), "Entity 2");
+  TestEntity entity1 = TestEntity(TestEntityId.fromValue("1"), "Entity 1");
+  TestEntity entity2 = TestEntity(TestEntityId.fromValue("2"), "Entity 2");
 
   auto repo = new TestRepository();
   repo.save(entity1);
   repo.save(entity2);
 
-  assert(repo.existsById(TestEntityId("1")));
-  assert(repo.findById(TestEntityId("1")) == entity1);
+  assert(repo.existsById(TestEntityId.fromValue("1")));
+  assert(repo.findById(TestEntityId.fromValue("1")) == entity1);
   assert(repo.countAll() == 2);
 
-  repo.removeById(TestEntityId("1"));
-  assert(!repo.existsById(TestEntityId("1")));
+  repo.removeById(TestEntityId.fromValue("1"));
+  assert(!repo.existsById(TestEntityId.fromValue("1")));
   assert(repo.countAll() == 1);
 }

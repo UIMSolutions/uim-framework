@@ -160,12 +160,15 @@ unittest {
   
   // Creating test entities for tenant: ", tenantId);
   // writeln("Creating entity1...");
-  auto entity1 = TestEntity(tenantId, TestEntityId("1"), serviceIdFromText!UserId("user1"));
+  auto entity1 = TestEntity(tenantId, TestEntityId.fromValue("1"), serviceIdFromText!UserId("user1"));
   entity1.name = "Entity 1";
 
   // writeln("Creating entity2...");
-  auto entity2 = TestEntity(tenantId, TestEntityId("2"), serviceIdFromText!UserId("user2"));
+  auto entity2 = TestEntity(tenantId, TestEntityId.fromValue("2"), serviceIdFromText!UserId("user2"));
   entity2.name = "Entity 2";
+
+  assert(entity1.id.isAssigned && entity2.id.isAssigned);
+  assert(entity1.id != entity2.id);
 
   // writeln("Saving entities...");
   auto repo = new TestRepository();
