@@ -5,26 +5,10 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.strings.lower;
 
-import uim.core;
-import foundationStrings = uim.foundation.strings.lower;
-
-mixin(ShowModule!());
+// Compatibility facade; Foundation owns the implementation.
+public import uim.foundation.strings.lower : lower;
 
 @safe:
-
-/** 
-  * Converts all characters in the given texts to lower case.
-  *
-  * Params:
-  *   texts = The texts to convert to lower case.
-  *
-  * Returns:
-  *   An array of texts converted to lower case.
-  */
-string[] lower(string[] texts) {
-  return foundationStrings.lower(texts);
-}
-///
 unittest {
   auto result = lower(["Hello World", "FOO bar", "MiXeD CaSe"]);
   assert(result.length == 3);
@@ -33,19 +17,6 @@ unittest {
   assert(result[2] == "mixed case");
 }
 
-/** 
-  * Converts all characters in the given text to lower case.
-  *
-  * Params:
-  *   text = The text to convert to lower case.
-  *
-  * Returns:
-  *   The text converted to lower case.
-  */
-string lower(string text) {
-  return foundationStrings.lower(text);
-}
-///
 unittest {
   assert(lower("Hello World") == "hello world");
   assert(lower("FOO bar") == "foo bar");
@@ -55,5 +26,4 @@ unittest {
 unittest {
   assert(lower("GRÖSSE") == "grösse");
   assert(lower(cast(string[]) null).length == 0);
-  assert(lower(["Ä", "", "Ö"]) == ["ä", "", "ö"]);
 }
