@@ -1,5 +1,6 @@
 module uim.service.persistence.repositories.tenant;
 
+import uim.foundation.core.datatypes.identifiers.typed : StringId;
 import uim.service;
 
 mixin(ShowModule!());
@@ -139,10 +140,7 @@ class TenantRepository(TEntity, TId) : ITenantRepository!(TEntity, TId) {
 }
 ///
 
-struct TestEntityId {
-  mixin(IdStringTemplate);
-}
-
+alias TestEntityId = StringId!"TestEntity";
 struct TestEntity {
   mixin TenantEntity!TestEntityId;
   string name;

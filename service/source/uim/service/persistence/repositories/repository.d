@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.service.persistence.repositories.repository;
 
+import uim.foundation.core.datatypes.identifiers.typed : StringId;
 import uim.service;
 
 mixin(ShowModule!());
@@ -93,9 +94,7 @@ class BaseRepository(TEntity) : IBaseRepository!(TEntity) {
 }
 ///
 
-struct TestEntityId {
-    mixin(IdStringTemplate);
-}
+alias TestEntityId = StringId!"TestEntity";
 
 struct TestEntity {
   TestEntityId id;

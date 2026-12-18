@@ -75,9 +75,7 @@ class MemoryStore(TEntity, TId) : IStore {
 }
 ///
 unittest {
-    struct TestId {
-        string value;
-    }
+    alias TestId = StringId!"Test";
 
     struct TestEntity {
         TestId id;

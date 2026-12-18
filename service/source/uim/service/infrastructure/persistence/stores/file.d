@@ -1,5 +1,6 @@
 module uim.service.infrastructure.persistence.stores.file;
 
+import uim.foundation.core.datatypes.identifiers.typed : StringId;
 import uim.service;
 
 mixin(ShowModule!());
@@ -131,18 +132,7 @@ class FileStore(TEntity, TId) : IStore {
     }
 }
 
-struct TestId {
-    string value;
-    
-    Json toJson() const {
-        return Json(value);
-    }
-
-    static TestId fromJson(Json json) {
-        return TestId(json.get!string);
-    }
-}
-
+alias TestId = StringId!"Test";
 struct TestEntity {
     TestId id;
     string name;

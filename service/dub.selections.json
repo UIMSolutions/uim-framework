@@ -12,7 +12,7 @@
 		"silly": "1.1.1",
 		"stdx-allocator": "2.77.5",
 		"taggedalgebraic": "1.0.1",
-		"uim-foundation": {"version":"ededb0c9518836f70333ca8b211225375367c756","repository":"git+https://github.com/UIMSolutions/uim-foundation.git"},
+		"uim-foundation": {"version":"~main","repository":"git+https://github.com/UIMSolutions/uim-foundation.git"},
 		"uim-framework": {"path":"../"},
 		"unit-threaded": "2.2.6",
 		"vibe-container": "1.7.2",

@@ -1,5 +1,6 @@
 module uim.service.persistence.storages.tenant.memory;
 
+import uim.foundation.core.datatypes.identifiers.typed : StringId;
 import uim.service;
 
 mixin(ShowModule!());
@@ -134,9 +135,7 @@ class TenantStore(TEntity, TId) : ITenantStore!(TEntity, TId) {
     // #endregion remove
 }
 
-struct TestEntityId {
-    mixin(IdStringTemplate);
-}
+alias TestEntityId = StringId!"TestEntity";
 struct TestEntity {
     mixin TenantEntity!TestEntityId;
     string displayName;
