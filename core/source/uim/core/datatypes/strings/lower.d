@@ -6,6 +6,7 @@
 module uim.core.datatypes.strings.lower;
 
 import uim.core;
+import foundationStrings = uim.foundation.strings.lower;
 
 mixin(ShowModule!());
 
@@ -21,9 +22,7 @@ mixin(ShowModule!());
   *   An array of texts converted to lower case.
   */
 string[] lower(string[] texts) {
-  return texts
-    .map!(text => text.toLower)
-    .array;
+  return foundationStrings.lower(texts);
 }
 ///
 unittest {
@@ -44,11 +43,17 @@ unittest {
   *   The text converted to lower case.
   */
 string lower(string text) {
-  return text.toLower;
+  return foundationStrings.lower(text);
 }
 ///
 unittest {
   assert(lower("Hello World") == "hello world");
   assert(lower("FOO bar") == "foo bar");
   assert(lower("MiXeD CaSe") == "mixed case");
+}
+
+unittest {
+  assert(lower("GRÖSSE") == "grösse");
+  assert(lower(cast(string[]) null).length == 0);
+  assert(lower(["Ä", "", "Ö"]) == ["ä", "", "ö"]);
 }
