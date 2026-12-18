@@ -156,15 +156,15 @@ class TestRepository : TenantRepository!(TestEntity, TestEntityId) {
 
 unittest {
   mixin(ShowTest!("Running TenantRepository tests..."));
-  auto tenantId = TenantId("tenant1");
+  auto tenantId = serviceIdFromText!TenantId("tenant1");
   
   // Creating test entities for tenant: ", tenantId);
   // writeln("Creating entity1...");
-  auto entity1 = TestEntity(tenantId, TestEntityId("1"), UserId("user1"));
+  auto entity1 = TestEntity(tenantId, TestEntityId("1"), serviceIdFromText!UserId("user1"));
   entity1.name = "Entity 1";
 
   // writeln("Creating entity2...");
-  auto entity2 = TestEntity(tenantId, TestEntityId("2"), UserId("user2"));
+  auto entity2 = TestEntity(tenantId, TestEntityId("2"), serviceIdFromText!UserId("user2"));
   entity2.name = "Entity 2";
 
   // writeln("Saving entities...");

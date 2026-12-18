@@ -7,6 +7,7 @@ module uim.service.domain.types.ids.globalaccount;
 
 import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
@@ -15,18 +16,15 @@ mixin(ShowModule!());
 /// Represents a global account identifier.
 alias GlobalAccountId = StringId!"GlobalAccount";
 
-Json toJson(GlobalAccountId id)
-    => Json(id.value);
-    
 GlobalAccountId[] toGlobalAccountId(string[] ids) 
-    => ids.map!GlobalAccountId.array;
+    => ids.map!(text => serviceIdFromText!GlobalAccountId(text)).array;
 
 string[] toString(GlobalAccountId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 
 ///
 unittest {
-    auto id = GlobalAccountId("XXX");
+    auto id = serviceIdFromText!GlobalAccountId("XXX");
     assert(id.value == "XXX");
     assert(toGlobalAccountId(["XXX"])[0] == id);
     assert(toString([id])[0] == "XXX");

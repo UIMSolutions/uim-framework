@@ -17,7 +17,7 @@ mixin template EntityMixin(Tid) {
 
     Json entityToJson() const {
         return entityToJson(Json.emptyObject)
-            .set("id", id.value);
+            .set("id", id);
     }
 
     Json entityToJson(Json json) const {
@@ -25,7 +25,7 @@ mixin template EntityMixin(Tid) {
             throw new JSONException("Expected JSON object for TenantEntity");
         }
 
-        json["id"] = id.value.toJson;
+        json["id"] = id.toJson;
         json["createdAt"] = createdAt.toJson;
         json["createdBy"] = createdBy.toJson;
         json["updatedAt"] = updatedAt.toJson;
@@ -35,10 +35,14 @@ mixin template EntityMixin(Tid) {
 }
 
 auto entityFromJson(T)(T entity, Json json) {
-    entity.id = json.getString("id");
+    alias IdType = typeof(entity.id);
+    static if (is(IdType.Representation == string))
+        entity.id = serviceIdFromText!IdType(json.getString("id"));
+    else
+        entity.id = json.getString("id");
     entity.createdAt = SysTime.fromISOExtString(json.getString("createdAt"));
-    entity.createdBy = UserId(json.getString("createdBy"));
+    entity.createdBy = serviceIdFromText!UserId(json.getString("createdBy"));
     entity.updatedAt = SysTime.fromISOExtString(json.getString("updatedAt"));
-    entity.updatedBy = UserId(json.getString("updatedBy"));
+    entity.updatedBy = serviceIdFromText!UserId(json.getString("updatedBy"));
     return entity;
 }

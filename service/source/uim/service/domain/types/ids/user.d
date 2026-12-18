@@ -7,6 +7,7 @@ module uim.service.domain.types.ids.user;
 
 import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
@@ -15,20 +16,17 @@ mixin(ShowModule!());
 /// Represents a user identifier.
 alias UserId = StringId!"User";
 
-Json toJson(UserId id)
-    => Json(id.value);
-    
 UserId[] toUserId(string[] ids) 
-    => ids.map!UserId.array;
+    => ids.map!(text => serviceIdFromText!UserId(text)).array;
 
 string[] toString(UserId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 
 ///
 unittest {
     UserId[] userIds = toUserId(["1", "2", "3"]);
-    assert(hasId(userIds, UserId("1")));
-    assert(!hasId(userIds, UserId("4")));
-    assert(hasId(["1", "2", "3"], UserId("2")));
-    assert(!hasId(["1", "2", "3"], UserId("4")));
+    assert(hasId(userIds, serviceIdFromText!UserId("1")));
+    assert(!hasId(userIds, serviceIdFromText!UserId("4")));
+    assert(hasId(["1", "2", "3"], serviceIdFromText!UserId("2")));
+    assert(!hasId(["1", "2", "3"], serviceIdFromText!UserId("4")));
 }

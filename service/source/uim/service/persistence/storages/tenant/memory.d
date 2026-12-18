@@ -144,7 +144,7 @@ struct TestEntity {
 unittest {
     auto store = new TenantStore!(TestEntity, TestEntityId)();
 
-    auto tenantId = TenantId("tenant1");
+    auto tenantId = serviceIdFromText!TenantId("tenant1");
     auto entity1 = TestEntity(tenantId, TestEntityId("entity1"));
     entity1.displayName = "Entity 1";
     auto entity2 = TestEntity(tenantId, TestEntityId("entity2"));

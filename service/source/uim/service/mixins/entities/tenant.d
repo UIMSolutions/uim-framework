@@ -22,7 +22,10 @@ mixin template TenantEntity(TId) {
 
   this(TenantId tenantId) {
     this.tenantId = tenantId;
-    this.id = TId(generateId);
+    static if (is(TId.Representation == string))
+      this.id = serviceIdFromText!TId(generateId);
+    else
+      this.id = TId(generateId);
     this.createdAt = currentTime();
     this.updatedAt = createdAt;
   }
@@ -40,7 +43,10 @@ mixin template TenantEntity(TId) {
 
   // Helper method to check if the entity is new (i.e. has no ID assigned yet)
   bool isNull() const {
-    return id.value.length == 0;
+    static if (__traits(hasMember, TId, "isAssigned"))
+      return !id.isAssigned;
+    else
+      return id.value.length == 0;
   }
 
   // void initEntity() {
@@ -69,7 +75,10 @@ mixin template TenantEntity(TId) {
 
   // Call this method when creating a new entity to initialize ID, tenantId, and timestamps
   void createEntity(TenantId tenantId) {
-    id = randomUUID().toString;
+    static if (is(TId.Representation == string))
+      id = serviceIdFromText!TId(randomUUID().toString);
+    else
+      id = randomUUID().toString;
     this.tenantId = tenantId;
     createdAt = currentTime();
     updatedAt = createdAt;
@@ -100,11 +109,14 @@ mixin template TenantEntity(TId) {
     if (!json.isObject) {
       throw new JSONException("Expected JSON object for TenantEntity");
     }
-    id = json.getString("id");
-    tenantId = TenantId(json.getString("tenantId"));
-    createdBy = UserId(json.getString("createdBy"));
+    static if (is(TId.Representation == string))
+      id = serviceIdFromText!TId(json.getString("id"));
+    else
+      id = json.getString("id");
+    tenantId = serviceIdFromText!TenantId(json.getString("tenantId"));
+    createdBy = serviceIdFromText!UserId(json.getString("createdBy"));
     createdAt = SysTime.fromISOExtString(json.getString("createdAt"));
-    updatedBy = UserId(json.getString("updatedBy"));
+    updatedBy = serviceIdFromText!UserId(json.getString("updatedBy"));
     updatedAt = SysTime.fromISOExtString(json.getString("updatedAt"));
     return json;
   }
@@ -138,11 +150,11 @@ unittest {
     // }
   }
 
-  auto tenantId = TenantId("tenant1");
+  auto tenantId = serviceIdFromText!TenantId("tenant1");
   auto entity = TestEntity(tenantId);
   entity.id = TestId("entity1");
-  entity.createdBy = UserId("user1");
-  entity.updatedBy = UserId("user1");
+  entity.createdBy = serviceIdFromText!UserId("user1");
+  entity.updatedBy = serviceIdFromText!UserId("user1");
   entity.name = "Test Entity";
   entity.description = "This is a test entity.";
 

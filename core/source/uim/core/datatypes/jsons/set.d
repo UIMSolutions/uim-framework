@@ -146,7 +146,7 @@ Json set(string tag, T)(Json json, string key, const TypedIdentifier!(tag, T) va
   if (!json.isObject)
     return json;
 
-  json[key] = value.value.toJson;
+  json[key] = value.toJson;
   return json;
 }
 
