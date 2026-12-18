@@ -4,55 +4,43 @@ homepage "https://www.sueel.de/uim/services"
 authors "Ozan Nurettin Süel"
 copyright "Copyright © 2018 - 2026, ONS"
 license "Apache-2.0"
-
-// target
-targetName "uim-service"
-targetType "library"
-targetPath "build"
-
-// Source and import paths
-sourcePaths "source"
-importPaths "source"
-
-// dependencies
-dependency "uim-framework:errors" path=".."
 dependency "uim-framework:core" path=".."
 dependency "uim-framework:oop" path=".."
+dependency "uim-framework:errors" path=".."
+dependency "uim-foundation" repository="git+https://github.com/UIMSolutions/uim-foundation.git" version="~main"
 
-// configurations
+targetType "library"
+targetPath "build"
+targetName "uim-service"
+sourcePaths "source"
+importPaths "source"
 configuration "default" {
 	targetType "library"
 }
-
 configuration "modules" {
 	targetType "library"
 	versions "show_module"
 }
-
 configuration "tests" {
 	targetType "library"
 	versions "show_module" "show_test"
 }
-
 configuration "inits" {
 	targetType "library"
 	versions "show_module" "show_init"
 }
-
 configuration "calls" {
 	targetType "library"
 	versions "show_module" "show_test" "show_function"
 }
-
 configuration "verbose" {
 	targetType "library"
 	versions "show_module" "show_test" "show_init" "show_function"
 }
-
 configuration "service" {
 	targetType "executable"
+	targetPath "bin"
 	targetName "uim-services-api"
 	mainSourceFile "source/app.d"
-	targetPath "bin"
 	versions "show_module"
 }

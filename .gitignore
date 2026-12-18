@@ -55,3 +55,17 @@ dub.selections.json
 **/dub.selections.json
 dub.selections.json
 service/backlog/*
+core/dub.selections.json
+emf/dub.selections.json
+errors/dub.selections.json
+i18n/dub.selections.json
+jsons/dub.selections.json
+oop/dub.selections.json
+service/dub.selections.json
+ui5/dub.selections.json
+web/dub.selections.json
+xml/dub.selections.json
+yaml/dub.selections.json
+dub.selections.json
+service/dub.sdl
+service/backlog/servic-neko/source/uim/service/mixins/domain.d
