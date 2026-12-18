@@ -6,6 +6,11 @@
 module uim.core.datatypes.jsons.convert;
 
 import uim.foundation.core.datatypes.identifiers.typed : TypedIdentifier;
+import std.bigint : BigInt;
+import std.traits : isIntegral, isInstanceOf;
+import std.exception : enforce;
+import vibe.data.json : JsonSerializer;
+import vibe.data.serialization : serializeWithPolicy, deserializeWithPolicy;
 import uim.core;
 
 mixin(ShowModule!());
@@ -134,7 +139,62 @@ Json toJson(string tag, T)(const TypedIdentifier!(tag, T) value) {
   static if (is(T == string)) {
     if (!value.isAssigned) return Json("");
   }
-  return value.value.toJson;
+  // vibe's signed Json integer representation must not wrap large unsigned IDs.
+  static if (is(T == ulong)) {
+    auto raw = value.value;
+    return raw <= long.max ? Json(cast(long)raw) : Json(BigInt(raw));
+  } else static if (isIntegral!T) {
+    return Json(cast(long)value.value);
+  } else static if (is(T == string) || is(T == UUID)) {
+    return value.value.toJson;
+  } else {
+    static assert(0, "Composite identifiers require an explicit JSON schema");
+  }
+}
+
+/// Parse the scalar wire representation without coercing strings or floats to numbers.
+/// Empty text retains the existing legacy unassigned StringId representation;
+/// numeric zero is an assigned identifier. Numeric and UUID IDs must be assigned.
+Id fromIdentifierJson(Id)(Json input) if (isInstanceOf!(TypedIdentifier, Id)) {
+  alias R = Id.Representation;
+  static if (is(R == string) || is(R == UUID)) {
+    enforce(input.type == Json.Type.string, "Expected a JSON string identifier");
+    auto raw = input.get!string;
+    static if (is(R == string)) {
+      if (raw.length == 0) return Id.init;
+    }
+    return Id.parse(raw);
+  } else static if (isIntegral!R) {
+    enforce(input.type == Json.Type.int_ || input.type == Json.Type.bigInt,
+      "Expected a JSON integer identifier");
+    // Parse the exact integer token, also for ulong above long.max.
+    // Foundation's checked parser rejects overflow and negative unsigned keys.
+    return Id.parse(input.toString());
+  } else {
+    static assert(0, "Composite identifiers require an explicit JSON schema");
+  }
+}
+
+/// Apply only at JSON boundaries. All other fields and standard vibe UDAs keep
+/// the normal serializer behaviour; nested scalar typed identifiers use this policy.
+template IdentifierJsonPolicy(Id) {
+  static if (isInstanceOf!(TypedIdentifier, Id)) {
+    static Json toRepresentation(const Id value) {
+      return toJson(value);
+    }
+
+    static Id fromRepresentation(Json value) {
+      return fromIdentifierJson!Id(value);
+    }
+  }
+}
+
+Json serializeIdentifierJson(T)(auto ref T value) {
+  return serializeWithPolicy!(JsonSerializer, IdentifierJsonPolicy)(value);
+}
+
+T deserializeIdentifierJson(T)(Json value) {
+  return deserializeWithPolicy!(JsonSerializer, IdentifierJsonPolicy, T)(value);
 }
 
 unittest {
@@ -144,6 +204,56 @@ unittest {
   assert(toJson(IntId!"Record".fromValue(0)) == Json(0));
 }
 
+unittest {
+  import std.exception : assertThrown;
+  import uim.foundation.core.datatypes.identifiers.typed :
+    StringId, IntId, LongId, ULongId, UuidId;
+
+  alias Text = StringId!"Material";
+  alias Number = IntId!"Record";
+  alias Big = ULongId!"Counter";
+  alias Event = UuidId!"Event";
+
+  auto text = Text.parse("000123");
+  assert(fromIdentifierJson!Text(toJson(text)) == text);
+  assert(!fromIdentifierJson!Text(Json("")).isAssigned);
+  assert(fromIdentifierJson!Number(Json(0)).isAssigned);
+  assert(fromIdentifierJson!Number(Json(-42)).value == -42);
+  assert(fromIdentifierJson!(LongId!"Long")(Json(long.min)).value == long.min);
+  auto big = Big.fromValue(ulong.max);
+  assert(toJson(big).toString() == "18446744073709551615");
+  assert(fromIdentifierJson!Big(parseJsonString(toJson(big).toString())) == big);
+
+  auto event = Event.parse("12345678-1234-1234-1234-123456789abc");
+  assert(fromIdentifierJson!Event(toJson(event)) == event);
+  assertThrown(fromIdentifierJson!Number(Json("42")));
+  assertThrown(fromIdentifierJson!Number(Json(42.0)));
+  assertThrown(fromIdentifierJson!Number(Json(long.max)));
+  assertThrown(fromIdentifierJson!Big(Json(-1)));
+  assertThrown(fromIdentifierJson!Big(parseJsonString("18446744073709551616")));
+  assertThrown(fromIdentifierJson!Text(Json(123)));
+  assertThrown(fromIdentifierJson!Event(Json("00000000-0000-0000-0000-000000000000")));
+  assertThrown(toJson(Number.init));
+
+  static struct Record {
+    Text id;
+    Number[] related;
+    Big counter;
+    Event event;
+    string name;
+  }
+  auto record = Record(text, [Number.fromValue(0), Number.fromValue(-1)],
+    big, event, "example");
+  auto json = serializeIdentifierJson(record);
+  assert(json["id"] == Json("000123"));
+  assert(json["related"][0] == Json(0));
+  assert(deserializeIdentifierJson!Record(parseJsonString(json.toString())) == record);
+
+  static struct Plain { int id; string name; }
+  auto plain = Plain(42, "legacy");
+  assert(serializeIdentifierJson(plain) == serializeToJson(plain));
+  assert(deserializeIdentifierJson!Plain(serializeToJson(plain)) == plain);
+}
 
 Json toJson(T:Json)(T value) {
   return value;
