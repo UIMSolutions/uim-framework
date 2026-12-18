@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.chunks;
 
 import uim.core;
+import foundation = uim.foundation.collections.arrays.chunks;
 
 mixin(ShowModule!());
 
@@ -23,14 +24,7 @@ mixin(ShowModule!());
   * ```
   */
 auto chunks(T)(T[] arr, size_t chunkSize) {
-  T[][] results;
-  if (chunkSize == 0) {
-    return results; // Return empty array if chunkSize is 0
-  }
-  for (size_t i = 0; i < arr.length; i += chunkSize) {
-    results ~= arr[i .. (i + chunkSize > arr.length ? arr.length : i + chunkSize)];
-  }
-  return results;
+  return foundation.chunks(arr, chunkSize);
 }
 ///
 unittest {
@@ -56,4 +50,13 @@ unittest {
   auto result4 = chunks(testArray, 15);
   assert(result4.length == 1);
   assert(result4[0] == testArray);
+}
+
+@safe unittest {
+  auto data = [1, 2, 3];
+  auto parts = chunks(data, size_t.max);
+  assert(parts == [data]);
+  parts[0][0] = 9;
+  assert(data[0] == 9);
+  assert(chunks(cast(int[]) null, 2).length == 0);
 }

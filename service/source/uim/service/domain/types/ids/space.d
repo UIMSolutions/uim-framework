@@ -7,18 +7,16 @@ module uim.service.domain.types.ids.space;
 
 import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
 @safe:
 alias SpaceId = StringId!"Space";
 
-Json toJson(SpaceId id)
-    => Json(id.value);
-    
 SpaceId[] toSpaceId(string[] ids)
-    => ids.map!SpaceId.array;
+    => ids.map!(text => serviceIdFromText!SpaceId(text)).array;
 
 string[] toString(SpaceId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 

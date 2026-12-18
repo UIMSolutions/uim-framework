@@ -7,6 +7,7 @@ module uim.service.domain.types.ids.serviceinstance;
 
 import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
@@ -14,25 +15,22 @@ mixin(ShowModule!());
 
 alias ServiceInstanceId = StringId!"ServiceInstance";
 
-Json toJson(ServiceInstanceId id)
-    => Json(id.value);
-
 ServiceInstanceId[] toServiceInstanceId(string[] ids)
-    => ids.map!ServiceInstanceId.array;
+    => ids.map!(text => serviceIdFromText!ServiceInstanceId(text)).array;
 
 string[] toString(ServiceInstanceId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 
 ///
 unittest {
     mixin(ShowTest!"Testing ServiceInstanceId...");
 
-    auto id = ServiceInstanceId("test-id");
+    auto id = serviceIdFromText!ServiceInstanceId("test-id");
     assert(id.toString() == "test-id");
     assert(!id.isNull());
     assert(id.toJson().getString() == "test-id");
 
-    ServiceInstanceId id2 = ServiceInstanceId("test-id");
+    ServiceInstanceId id2 = serviceIdFromText!ServiceInstanceId("test-id");
     assert(id2.toString() == "test-id");
     assert(!id2.isNull());
     assert(id2.toJson().getString() == "test-id");

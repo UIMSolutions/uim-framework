@@ -9,6 +9,7 @@ import uim.foundation.strings : NameStyle, tryFormatName;
 
 void main() @safe {
     testFoundationUpgrade();
+    testOwnershipAdapters();
     immutable id = "550e8400-e29b-41d4-a716-446655440000";
     assert(isUUID(id) && isUuidText(id));
     assert(unique([2, 1, 2]) == distinctStable([2, 1, 2]));
@@ -57,4 +58,17 @@ void main() @safe {
     assert(foundationCore.tryEnumName(Keyword.version_, canonical));
     assert(canonical == "version_");
     assert(foundationCore.enumText(Keyword.version_) == "version");
+}
+
+@safe void testOwnershipAdapters() {
+    import uim.core.datatypes.strings.upper : upper;
+    import uim.core.datatypes.strings.striptext : stripText;
+    import uim.core.containers.sequential.arrays.chunks : chunks;
+    import uim.core.containers.associative.maps.set : setValue;
+    import fs = uim.foundation.strings;
+    assert(upper("ä") == fs.upper("ä"));
+    assert(stripText("  x ") == fs.stripText("  x "));
+    assert(chunks([1, 2, 3], 2) == [[1, 2], [3]]);
+    auto items = ["a": 1];
+    assert(setValue(items, "a", 2)["a"] == 2 && items["a"] == 1);
 }

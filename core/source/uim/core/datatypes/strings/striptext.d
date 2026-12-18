@@ -6,6 +6,7 @@
 module uim.core.datatypes.strings.striptext;
 
 import uim.core;
+import foundation = uim.foundation.strings.striptext;
 
 mixin(ShowModule!());
 
@@ -21,9 +22,7 @@ mixin(ShowModule!());
       The converted text(s) with underscores.
   */
 string[] stripText(string[] texts, string[] stripchars = null) {
-  return texts
-    .map!(text => stripText(text, stripchars))
-    .array;
+  return foundation.stripText(texts, stripchars);
 }
 ///
 unittest {
@@ -45,19 +44,7 @@ unittest {
   *   The stripped text.
   */
 string stripText(string text, string[] stripchars = null) {
-  if (text.length == 0) {
-    return text;
-  }
-
-  if (stripchars.length == 0) {
-    return text.strip;
-  }
-
-  foreach (c; stripchars) {
-    text = text.strip(c);
-  }
-
-  return text;
+  return foundation.stripText(text, stripchars);
 }
 ///
 unittest {
@@ -78,9 +65,7 @@ unittest {
   *   An array of stripped texts.
   */
 string[] stripTextLeft(string[] texts, string[] stripchars = null) {
-  return texts
-    .map!(text => stripTextLeft(text, stripchars))
-    .array;
+  return foundation.stripTextLeft(texts, stripchars);
 }
 ///
 unittest {
@@ -102,16 +87,7 @@ unittest {
   *   The stripped text.
   */
 string stripTextLeft(string text, string[] stripchars = null) {
-  if (text.isEmpty) {
-    return null;
-  }
-  if (stripchars.isEmpty) {
-    return stripLeft(text);
-  }
-  foreach (c; stripchars) {
-    text = stripLeft(text, c);
-  }
-  return text;
+  return foundation.stripTextLeft(text, stripchars);
 }
 ///
 unittest {
@@ -132,9 +108,7 @@ unittest {
   *   An array of stripped texts.
   */
 string[] stripTextRight(string[] texts, string[] stripchars = null) {
-  return texts
-    .map!(text => stripTextRight(text, stripchars))
-    .array;
+  return foundation.stripTextRight(texts, stripchars);
 }
 ///
 unittest {
@@ -156,16 +130,7 @@ unittest {
   *   The stripped text.
   */
 string stripTextRight(string text, string[] stripchars = null) {
-  if (text.isEmpty) {
-    return null;
-  }
-  if (stripchars.isEmpty) {
-    return stripRight(text);
-  }
-  foreach (c; stripchars) {
-    text = stripRight(text, c);
-  }
-  return text;
+  return foundation.stripTextRight(text, stripchars);
 }
 ///
 unittest {
@@ -173,4 +138,10 @@ unittest {
   assert("--hello--".stripTextRight(["-"]) == "--hello");
   assert("..hello..".stripTextRight(["."]) == "..hello");
   assert("..--hello--..".stripTextRight([".", "-"]) == "..--hello");
+}
+
+@safe unittest {
+  assert(stripText("-..word..-", [".", "-"]) == "..word..");
+  assert(stripTextLeft("  ä  ") == "ä  ");
+  assert(stripTextRight("  ä  ") == "  ä");
 }

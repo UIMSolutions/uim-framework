@@ -6,13 +6,19 @@
 module uim.core.containers.associative.maps.set;
 
 import uim.core;
+import foundation = uim.foundation.collections.maps.set;
 
 mixin(ShowModule!());
 
 @safe:
 
 V[K] setValue(K, V)(V[K] map, K key, V value) {
-  V[K] results = map.dup;
-  results[key] = value;
-  return results;
+  return foundation.setValue(map, key, value);
+}
+
+@safe unittest {
+  auto original = ["a": 1];
+  auto changed = setValue(original, "a", 0);
+  assert(original["a"] == 1 && changed["a"] == 0);
+  assert(setValue(cast(int[string]) null, "new", 1) == ["new": 1]);
 }

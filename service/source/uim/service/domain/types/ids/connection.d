@@ -7,6 +7,7 @@ module uim.service.domain.types.ids.connection;
 
 import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
@@ -14,24 +15,21 @@ mixin(ShowModule!());
 
 alias ConnectionId = StringId!"Connection";
 
-Json toJson(ConnectionId id)
-    => Json(id.value);
-    
 ConnectionId[] toConnectionId(string[] ids)
-    => ids.map!ConnectionId.array;
+    => ids.map!(text => serviceIdFromText!ConnectionId(text)).array;
 
 string[] toString(ConnectionId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 
 ///
 unittest {
     ConnectionId[] ids = toConnectionId(["1", "2", "3"]);
-    assert(hasId(ids, ConnectionId("1")));
-    assert(!hasId(ids, ConnectionId("4")));
-    assert(ids.hasId(ConnectionId("1")));
-    assert(!ids.hasId(ConnectionId("4")));
-    assert(hasId(["1", "2", "3"], ConnectionId("2")));
-    assert(!hasId(["1", "2", "3"], ConnectionId("4")));
-    assert(["1", "2", "3"].hasId(ConnectionId("2")));
-    assert(!["1", "2", "3"].hasId(ConnectionId("4")));
+    assert(hasId(ids, serviceIdFromText!ConnectionId("1")));
+    assert(!hasId(ids, serviceIdFromText!ConnectionId("4")));
+    assert(ids.hasId(serviceIdFromText!ConnectionId("1")));
+    assert(!ids.hasId(serviceIdFromText!ConnectionId("4")));
+    assert(hasId(["1", "2", "3"], serviceIdFromText!ConnectionId("2")));
+    assert(!hasId(["1", "2", "3"], serviceIdFromText!ConnectionId("4")));
+    assert(["1", "2", "3"].hasId(serviceIdFromText!ConnectionId("2")));
+    assert(!["1", "2", "3"].hasId(serviceIdFromText!ConnectionId("4")));
 }

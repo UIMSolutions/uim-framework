@@ -6,6 +6,7 @@
 module uim.core.containers.associative.maps.pairs;
 
 import uim.core;
+import foundation = uim.foundation.collections.maps.pairs;
 
 mixin(ShowModule!());
 
@@ -26,11 +27,7 @@ mixin(ShowModule!());
   *   If the input map is empty, returns an empty array.
   */
 auto pairs(K, V)(V[K] map) {
-  V[K][] results;
-  foreach (k, v; map) {
-    results = results ~ [k: v];
-  }
-  return results;
+  return foundation.pairs(map);
 }
 /// 
 unittest {
@@ -70,9 +67,7 @@ unittest {
   *   If the input array is empty, returns null.
   */
 auto pairsMany(K, V)(V[K][] maps) {
-  V[K][] results;
-  maps.each!(map => results ~= pairs(map));
-  return results;
+  return foundation.pairsMany(maps);
 }
 /// 
 unittest {
@@ -120,9 +115,7 @@ unittest {
   *   If the input array is empty, returns an empty array.
   */
 auto pairKeys(K, V)(V[K][] maps) {
-  K[] results;
-  maps.each!(map => results ~= map.keys.array);
-  return results;
+  return foundation.pairKeys(maps);
 }
 ///
 unittest {
@@ -168,9 +161,7 @@ unittest {
   *   If the input array is empty, returns an empty array.
   */
 auto pairValues(K, V)(V[K][] maps) {
-  V[] results;
-  maps.each!(map => results ~= map.values.array);
-  return results;
+  return foundation.pairValues(maps);
 }
 ///
 unittest {

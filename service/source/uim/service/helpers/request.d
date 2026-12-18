@@ -6,5 +6,5 @@ mixin(ShowModule!());
 
 @safe:
 TenantId tenantFromRequest(scope HTTPServerRequest req) {
-    return TenantId("default");
+    return serviceIdFromText!TenantId("default");
 }
