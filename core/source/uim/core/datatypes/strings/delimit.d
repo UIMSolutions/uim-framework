@@ -6,6 +6,7 @@
 module uim.core.datatypes.strings.delimit;
 
 import uim.core;
+import foundationStrings = uim.foundation.strings.delimit;
 
 mixin(ShowModule!());
 
@@ -22,7 +23,7 @@ mixin(ShowModule!());
       The converted text(s) with the specified delimiter.
   */
 string[] delimit(string[] texts, string delimiter = "_") pure {
-  return texts.map!(text => text.delimit(delimiter)).array;
+  return foundationStrings.delimit(texts, delimiter);
 }
 ///
 unittest {
@@ -43,12 +44,17 @@ unittest {
       The converted text with the specified delimiter.
   */
 string delimit(string text, string delimiter = "_") pure {
-  string result = std.string.replace(text, "-", delimiter);
-  result = std.string.replace(result, " ", delimiter);
-  return result;
+  return foundationStrings.delimit(text, delimiter);
 }
 ///
 unittest {
   assert(delimit("hello-world", "_") == "hello_world");
   assert(delimit("foo bar", "-") == "foo-bar");
+}
+
+@safe unittest {
+  assert(delimit("A-- B", "::") == "A::::::B");
+  assert(delimit("A-B", " ") == "A B");
+  assert(delimit(cast(string[]) null).length == 0);
+  assert(delimit("", "_") == "");
 }

@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "ef2debd9915ac5094a03e9930c3c44f637f25996"
 FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
+VIBE_D_CONSTRAINT = "~>0.10.7"
 
 
 def declarations(text, keyword):
@@ -43,17 +44,25 @@ def check_manifests(root):
         raise ValueError("root dependency/subpackage declarations differ or duplicate")
     graph = {}
     owners = []
+    vibe_packages = set()
     for package in [""] + packages:
         text = (root / package / "dub.sdl").read_text(encoding="utf-8")
         deps = declarations(text, "dependency")
         if len({name for name, _ in deps}) != len(deps):
             raise ValueError("duplicate dependency in " + (package or "root"))
         for name, attrs in deps:
+            if name == "vibe-d":
+                versions = re.findall(r'\bversion\s*=\s*"([^"]+)"', attrs)
+                if versions != [VIBE_D_CONSTRAINT]:
+                    raise ValueError(f"vibe-d in {package or 'root'} must use {VIBE_D_CONSTRAINT}")
+                vibe_packages.add(package)
             if name == "uim-foundation" or name.startswith("uim-foundation:"):
                 owners.append((package, name, attrs))
         if package:
             graph[package] = [name.split(":", 1)[1] for name, _ in deps
                               if name.startswith("uim-framework:")]
+    if not {"", "core"}.issubset(vibe_packages):
+        raise ValueError("vibe-d must be declared in root and core")
     check_graph(graph)
     # DUB can prefer an old saved selection to the manifest pin.
     for package in [""] + packages:
@@ -89,6 +98,10 @@ FOUNDATION_FACADES = {
     "booleans/translate": "617bb1b4e70486b6b90559f0d89ad0c0b0638edd",
     "uuids/convert": "88f4f5344b4ff8020d8274518b4705eec6e31e27",
     "uuids/nulls": "bc4e277726eb03e67fb4d3faa206f0dca9c179ea",
+    "nulls": "af504b0bb7236535d20e5e46550bcead5562f07c",
+    "strings/capitalize": "da4f1d9397f5f2bf0ff292e1e58f9a4db4bc528d",
+    "strings/delimit": "e3029dd202191fb55d4fde87086a1dbe7e3b95f7",
+    "strings/lower": "8a7c727f06d8d3c17189447b89d05e541d6aa543",
 }
 
 def check_foundation_facades(root):

@@ -6,6 +6,7 @@
 module uim.core.datatypes.strings.capitalize;
 
 import uim.core;
+import foundationStrings = uim.foundation.strings.capitalize;
 
 mixin(ShowModule!());
 
@@ -21,9 +22,7 @@ mixin(ShowModule!());
   *   An array of texts with the first character capitalized.
   */
 string[] capitalize(string[] texts) {
-  return texts
-    .map!(text => std.string.capitalize(text))
-    .array;
+  return foundationStrings.capitalize(texts);
 }
 ///
 unittest {
@@ -32,4 +31,9 @@ unittest {
   assert(result[0] == "Hello");
   assert(result[1] == "World");
   assert(result[2] == "Uim");
+}
+
+unittest {
+  assert(capitalize(cast(string[]) null).length == 0);
+  assert(capitalize(["", "alpha"]) == ["", "Alpha"]);
 }
