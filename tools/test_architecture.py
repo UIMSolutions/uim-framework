@@ -49,6 +49,12 @@ class ArchitectureTests(unittest.TestCase):
             core.write_text(pin, encoding="utf-8")
             oop.write_text('dependency "uim-framework:core" path=".."\n', encoding="utf-8")
             check_manifests(root)
+            lock = root / "oop/dub.selections.json"
+            lock.write_text('{"versions":{"uim-foundation":{"version":"~main","repository":"' + FOUNDATION_URL + '"}}}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "stale Foundation selection"):
+                check_manifests(root)
+            lock.write_text(lock.read_text().replace("~main", PIN), encoding="utf-8")
+            check_manifests(root)
             core.write_text(pin.replace(PIN, "main"), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "pinned"):
                 check_manifests(root)

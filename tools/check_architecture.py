@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check repository-level architecture contracts without resolving DUB."""
 import re
+import json
 import subprocess
 from pathlib import Path
 
@@ -54,6 +55,14 @@ def check_manifests(root):
             graph[package] = [name.split(":", 1)[1] for name, _ in deps
                               if name.startswith("uim-framework:")]
     check_graph(graph)
+    # DUB can prefer an old saved selection to the manifest pin.
+    for package in [""] + packages:
+        lock = root / package / "dub.selections.json"
+        if lock.is_file():
+            selected = json.loads(lock.read_text(encoding="utf-8")).get("versions", {}).get("uim-foundation")
+            if selected is not None and (not isinstance(selected, dict) or
+                    selected.get("version") != PIN or selected.get("repository") != FOUNDATION_URL):
+                raise ValueError("stale Foundation selection: " + str(lock.relative_to(root)))
     if len(owners) != 1:
         raise ValueError("expected exactly one direct Foundation dependency")
     package, name, attrs = owners[0]
