@@ -53,3 +53,5 @@ yaml/dub.selections.json
 yaml/dub.selections.json
 dub.selections.json
 **/dub.selections.json
+dub.selections.json
+service/backlog/*
