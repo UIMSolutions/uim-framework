@@ -5,16 +5,19 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.subaccount;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct SubaccountId {
-    mixin IdTemplate!SubaccountId;
-}
 
+alias SubaccountId = StringId!"Subaccount";
+
+Json toJson(SubaccountId id)
+    => Json(id.value);
+    
 SubaccountId[] toSubaccountId(string[] ids)
     => ids.map!SubaccountId.array;
 

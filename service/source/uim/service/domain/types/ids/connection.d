@@ -5,15 +5,18 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.connection;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct ConnectionId {
-    mixin IdTemplate!ConnectionId;
-}
+alias ConnectionId = StringId!"Connection";
+
+Json toJson(ConnectionId id)
+    => Json(id.value);
+    
 ConnectionId[] toConnectionId(string[] ids)
     => ids.map!ConnectionId.array;
 

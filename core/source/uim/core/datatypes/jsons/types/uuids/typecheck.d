@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.jsons.types.uuids.typecheck;
 
+import uim.foundation.core.datatypes.uuids.nulls : isUUID;
 import uim.core;
 
 mixin(ShowModule!());
@@ -156,14 +157,14 @@ bool isUUID(Json json, string key) {
 
 // #region base
 bool isUUID(Json json) {
-  import uim.core.datatypes.uuids.nulls;
+  import uim.foundation.core.datatypes.uuids.nulls;
 
   if (!json.isString) {
     return false;
   }
 
   auto uuid = json.getString;
-  if (!uim.core.datatypes.uuids.nulls.isUUID(uuid)) {
+  if (!isUUID(uuid)) {
     return false;
   }
   

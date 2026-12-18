@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.globalaccount;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
@@ -12,9 +13,11 @@ mixin(ShowModule!());
 @safe:
 
 /// Represents a global account identifier.
-struct GlobalAccountId {
-    mixin IdTemplate!GlobalAccountId;
-}
+alias GlobalAccountId = StringId!"GlobalAccount";
+
+Json toJson(GlobalAccountId id)
+    => Json(id.value);
+    
 GlobalAccountId[] toGlobalAccountId(string[] ids) 
     => ids.map!GlobalAccountId.array;
 

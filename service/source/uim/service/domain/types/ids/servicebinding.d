@@ -5,15 +5,18 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.servicebinding;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct ServiceBindingId {
-    mixin IdTemplate!ServiceBindingId;
-}
+alias ServiceBindingId = StringId!"ServiceBinding";
+
+Json toJson(ServiceBindingId id)
+    => Json(id.value);
+    
 ServiceBindingId[] toServiceBindingId(string[] ids)
     => ids.map!ServiceBindingId.array;
 

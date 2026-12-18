@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.jsons.types.uuids.get;
 
+import uim.foundation.core.datatypes.uuids.nulls;
 import uim.core;
 
 mixin(ShowModule!());

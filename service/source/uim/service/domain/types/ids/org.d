@@ -5,15 +5,19 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.org;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct OrgId {
-    mixin IdTemplate!OrgId;
-}
+
+alias OrgId = StringId!"Org";
+
+Json toJson(OrgId id)
+    => Json(id.value);
+    
 OrgId[] toOrgId(string[] ids)
     => ids.map!(id => OrgId(id)).array;
 

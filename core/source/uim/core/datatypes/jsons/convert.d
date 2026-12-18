@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.jsons.convert;
 
+import uim.foundation.core.datatypes.identifiers.typed : TypedIdentifier;
 import uim.core;
 
 mixin(ShowModule!());
@@ -126,6 +127,11 @@ unittest {
   auto id = randomUUID;
   assert(toJson(id) == Json(id.toString));
 }
+
+Json toJson(T:Json)(T value) if (isInstanceOf!(TypedIdentifier, Unqual!T)){
+  return Json(value.toString);
+}
+
 
 Json toJson(T:Json)(T value) {
   return value;

@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.user;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
@@ -12,9 +13,11 @@ mixin(ShowModule!());
 @safe:
 
 /// Represents a user identifier.
-struct UserId {
-    mixin IdTemplate!UserId;
-}
+alias UserId = StringId!"User";
+
+Json toJson(UserId id)
+    => Json(id.value);
+    
 UserId[] toUserId(string[] ids) 
     => ids.map!UserId.array;
 

@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.jsons.set;
 
+import uim.foundation.core.datatypes.identifiers.typed : TypedIdentifier;
 import uim.core;
 
 mixin(ShowModule!());
@@ -141,7 +142,16 @@ unittest {
   assert(json["name"] == Json("example"));
 }
 
-Json set(T)(Json json, string key, T value) {
+Json set(string tag, T)(Json json, string key, const TypedIdentifier!(tag, T) value) {
+  if (!json.isObject)
+    return json;
+
+  json[key] = value.value.toJson;
+  return json;
+}
+
+Json set(T)(Json json, string key, T value)
+if (!isInstanceOf!(TypedIdentifier, T)) {
   if (!json.isObject)
     return json;
 

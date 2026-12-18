@@ -5,15 +5,18 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.application;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct ApplicationId {
-    mixin IdTemplate!ApplicationId;
-}
+alias ApplicationId = StringId!"Application";
+
+Json toJson(ApplicationId id)
+    => Json(id.value);
+    
 ApplicationId[] toApplicationId(string[] ids)
     => ids.map!ApplicationId.array;
 

@@ -5,19 +5,35 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.serviceinstance;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct ServiceInstanceId {
-    mixin IdTemplate!ServiceInstanceId;
-}
-ServiceInstanceId[] toServiceInstanceId(string[] ids) {
-    return ids.map!ServiceInstanceId.array;
-}
-string[] toString(ServiceInstanceId[] ids) {
-    return ids.map!"a.value".array;
-}
+alias ServiceInstanceId = StringId!"ServiceInstance";
 
+Json toJson(ServiceInstanceId id)
+    => Json(id.value);
+
+ServiceInstanceId[] toServiceInstanceId(string[] ids)
+    => ids.map!ServiceInstanceId.array;
+
+string[] toString(ServiceInstanceId[] ids)
+    => ids.map!"a.value".array;
+
+///
+unittest {
+    mixin(ShowTest!"Testing ServiceInstanceId...");
+
+    auto id = ServiceInstanceId("test-id");
+    assert(id.toString() == "test-id");
+    assert(!id.isNull());
+    assert(id.toJson().getString() == "test-id");
+
+    ServiceInstanceId id2 = ServiceInstanceId("test-id");
+    assert(id2.toString() == "test-id");
+    assert(!id2.isNull());
+    assert(id2.toJson().getString() == "test-id");
+}

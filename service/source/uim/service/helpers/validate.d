@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.service.helpers.validate;
 
+import uim.foundation.core.datatypes.uuids.nulls : NULLUUID;
 import uim.service;
 
 mixin(ShowModule!());
@@ -12,7 +13,7 @@ mixin(ShowModule!());
 @safe:
 
 bool validateTenant(TenantId tenantId) {
-  if (tenantId.isEmpty) {
+  if (tenantId.isNull) {
     throw new UIMValidationException("Tenant ID cannot be empty");
   }
 

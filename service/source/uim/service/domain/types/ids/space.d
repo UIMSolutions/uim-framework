@@ -5,14 +5,17 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.space;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
 
 mixin(ShowModule!());
 
 @safe:
-struct SpaceId {
-    mixin IdTemplate!SpaceId;
-}
+alias SpaceId = StringId!"Space";
+
+Json toJson(SpaceId id)
+    => Json(id.value);
+    
 SpaceId[] toSpaceId(string[] ids)
     => ids.map!SpaceId.array;
 
