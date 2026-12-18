@@ -44,6 +44,7 @@ unittest {
   mixin(ShowTest!"Testing IdDefinition mixin...");
   // writeln("IdDefinition for 'Test':");
 
+  import uim.foundation.core.datatypes.identifiers.typed : StringId;
   alias TestId = StringId!"Test";
   auto id = TestId("test-id");
   assert(id.toString() == "test-id");

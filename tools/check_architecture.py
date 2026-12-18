@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "ededb0c9518836f70333ca8b211225375367c756"
+PIN = "ef2debd9915ac5094a03e9930c3c44f637f25996"
 FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
 
 

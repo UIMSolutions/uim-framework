@@ -75,7 +75,8 @@ class MemoryStore(TEntity, TId) : IStore {
 }
 ///
 unittest {
-    alias TestId = StringId!"Test";
+    import uim.foundation.core.datatypes.identifiers.typed : StringId;
+  alias TestId = StringId!"Test";
 
     struct TestEntity {
         TestId id;

@@ -128,8 +128,15 @@ unittest {
   assert(toJson(id) == Json(id.toString));
 }
 
-Json toJson(T:Json)(T value) if (isInstanceOf!(TypedIdentifier, Unqual!T)){
-  return Json(value.toString);
+/// Serialize the canonical identifier's representation, not a second ID model.
+Json toJson(string tag, T)(const TypedIdentifier!(tag, T) value) {
+  return value.value.toJson;
+}
+
+unittest {
+  import uim.foundation.core.datatypes.identifiers.typed : StringId, IntId;
+  assert(toJson(StringId!"Text".fromValue("000123")) == Json("000123"));
+  assert(toJson(IntId!"Record".fromValue(0)) == Json(0));
 }
 
 
