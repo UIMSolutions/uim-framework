@@ -43,9 +43,8 @@ string IdTemplate() {
 unittest {
   mixin(ShowTest!"Testing IdDefinition mixin...");
   // writeln("IdDefinition for 'Test':");
-  struct TestId {
-    mixin(IdTemplate);
-  }
+  
+  alias TestId = StringId!"Test";
 
   auto id = TestId("test-id");
   assert(id.toString() == "test-id");

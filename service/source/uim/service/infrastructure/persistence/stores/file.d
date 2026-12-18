@@ -1,6 +1,10 @@
 module uim.service.infrastructure.persistence.stores.file;
 
+import uim.foundation.core.datatypes.identifiers.typed : StringId;
 import uim.service;
+import std.algorithm.searching : canFind;
+import std.conv : to;
+import std.exception : enforce;
 
 mixin(ShowModule!());
 
@@ -15,7 +19,7 @@ class FileStore(TEntity, TId) : IStore {
 
     this(string path) {
         this.initialize(Json.emptyObject
-            .set("path", "./data/test_store"));
+            .set("path", path));
     }
 
     this(Json initData) {
@@ -32,11 +36,22 @@ class FileStore(TEntity, TId) : IStore {
     }
 
     bool exists(TEntity entity) {
-        return std.file.exists(buildPath(this.path, entity.id.value));
+        return this.exists(entity.id);
+    }
+
+    // A logical identifier is one filename, not a path. Numeric IDs use their
+    // decimal representation; text retains leading zeros.
+    private string storageFile(TId id) {
+        enforce(this.path.length != 0, "FileStore is not initialized");
+        auto key = to!string(id.value);
+        enforce(key.length && key != "." && key != ".." &&
+            !key.canFind('/') && !key.canFind('\\') && !key.canFind(':') &&
+            !key.canFind('\0'), "Identifier is not a single filename component");
+        return buildPath(this.path, key);
     }
 
     bool exists(TId id) {
-        return std.file.exists(buildPath(this.path, id.value));
+        return std.file.exists(storageFile(id));
     }
 
     size_t count() {
@@ -54,21 +69,15 @@ class FileStore(TEntity, TId) : IStore {
     }
 
     TEntity entity(string data) {
-        writeln("text -> ", data);
-        Json jsonObject = parseJsonString(data);
-        writeln("json -> ", jsonObject.toString);
-        return deserializeJson!(TEntity)(jsonObject);
+        return deserializeIdentifierJson!TEntity(parseJsonString(data));
     }
 
     TEntity entity(TId id) {
-        string fileName = buildPath(this.path, id.value);
+        string fileName = storageFile(id);
         if (!std.file.exists(fileName))
             return TEntity.init;
 
-        writeln("text -> ", readText(fileName));
-        Json jsonObject = parseJsonString(readText(fileName));
-        writeln("json -> ", jsonObject.toString);
-        return deserializeJson!TEntity(jsonObject);
+        return entity(readText(fileName));
     }
 
     TEntity[] entities() {
@@ -90,8 +99,8 @@ class FileStore(TEntity, TId) : IStore {
         if (!this.exists(entity))
             return StoreResult(false, "Entity does not exist.");
 
-        Json jsonObject = serializeToJson(entity);
-        string fileName = buildPath(this.path, entity.id.value);
+        Json jsonObject = serializeIdentifierJson(entity);
+        string fileName = storageFile(entity.id);
 
         // std.file.write speichert den String direkt in die Datei
         std.file.write(fileName, jsonObject.toPrettyString());
@@ -102,8 +111,8 @@ class FileStore(TEntity, TId) : IStore {
         if (this.exists(entity))
             return StoreResult(false, "Entity already exists.");
 
-        Json jsonObject = serializeToJson(entity);
-        string fileName = buildPath(this.path, entity.id.value);
+        Json jsonObject = serializeIdentifierJson(entity);
+        string fileName = storageFile(entity.id);
 
         // std.file.write speichert den String direkt in die Datei
         std.file.write(fileName, jsonObject.toPrettyString());
@@ -114,7 +123,7 @@ class FileStore(TEntity, TId) : IStore {
         if (!this.exists(entity))
             return StoreResult(false, "Entity does not exist.");
 
-        string fileName = buildPath(this.path, entity.id.value);
+        string fileName = storageFile(entity.id);
         if (std.file.exists(fileName))
             std.file.remove(fileName);
         return StoreResult(true, "Entity removed successfully.");
@@ -124,39 +133,56 @@ class FileStore(TEntity, TId) : IStore {
         if (!this.exists(id))
             return StoreResult(false, "Entity does not exist.");
 
-        string fileName = buildPath(this.path, id.value);
+        string fileName = storageFile(id);
         if (std.file.exists(fileName))
             std.file.remove(fileName);
         return StoreResult(true, "Entity removed successfully.");
     }
 }
 
-struct TestId {
-    string value;
-    
-    Json toJson() const {
-        return Json(value);
-    }
-
-    static TestId fromJson(Json json) {
-        return TestId(json.get!string);
-    }
-}
-
+alias TestId = StringId!"Test";
 struct TestEntity {
     TestId id;
     string name;
 }
 
 unittest {
+    import std.exception : assertThrown;
+    import std.file : tempDir, rmdirRecurse;
+    import uim.foundation.core.datatypes.identifiers.typed : IntId;
 
-    auto store = new FileStore!(TestEntity, TestId)();
-    assert(store.initialize(Json.emptyObject
-            .set("path", "./data/test_store")));
+    auto directory = buildPath(tempDir(), "uim-file-store-" ~ randomUUID().toString());
+    auto store = new FileStore!(TestEntity, TestId)(directory);
+    scope(exit) { if (std.file.exists(directory)) rmdirRecurse(directory); }
 
-    auto entity1 = TestEntity(TestId("1"), "Entity 1");
-    auto entity2 = TestEntity(TestId("2"), "Entity 2");
+    auto first = TestEntity(TestId.fromValue("000123"), "Entity 1");
+    auto second = TestEntity(TestId.fromValue("123"), "Entity 2");
 
-    // testStore(store, [entity1, entity2]);
     assert(store.count == 0);
+    assert(store.save(first).success);
+    assert(store.save(second).success);
+    assert(!store.save(first).success);
+    assert(std.file.exists(buildPath(directory, "000123")));
+    assert(store.count == 2);
+    assert(store.entity(first.id) == first);
+    assert(store.entity(second.id) == second);
+    assert(store.entities().canFind(first));
+    first.name = "Updated";
+    assert(store.update(first).success);
+    assert(store.entity(first.id) == first);
+    assertThrown(store.exists(TestId.fromValue("../escape")));
+    assertThrown(store.exists(TestId.fromValue("..")));
+    assertThrown(store.exists(TestId.init));
+    assert(store.removeById(first.id).success);
+    assert(!store.exists(first.id));
+    assert(store.remove(second).success);
+    assert(store.count == 0);
+
+    alias NumberId = IntId!"Record";
+    static struct NumericEntity { NumberId id; string name; }
+    auto numbers = new FileStore!(NumericEntity, NumberId)(directory);
+    auto zero = NumericEntity(NumberId.fromValue(0), "zero");
+    assert(numbers.save(zero).success);
+    assert(numbers.entity(zero.id) == zero);
+    assert(numbers.removeById(zero.id).success);
 }

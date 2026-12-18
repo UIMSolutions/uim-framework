@@ -43,17 +43,16 @@ string IdStringTemplate() {
 unittest {
   mixin(ShowTest!"Testing IdDefinition mixin...");
   // writeln("IdDefinition for 'Test':");
-  struct TestId {
-    mixin(IdStringTemplate);
-  }
 
+  struct TestId { mixin(IdStringTemplate); }
   auto id = TestId("test-id");
   assert(id.toString() == "test-id");
   assert(!id.isNull());
   assert(!id.isEmpty());
   assert(id.toJson().getString() == "test-id");
 
-  TestId id2 = "test-id";
+  TestId id2;
+  id2 = "test-id";
   assert(id2.toString() == "test-id");
   assert(!id2.isNull());
   assert(!id2.isEmpty());
@@ -67,4 +66,14 @@ unittest {
   id = "";
   assert(id.isNull());
   assert(id.isEmpty());
+}
+
+/// Canonical typed IDs keep explicit assignment state, distinct from legacy mixins.
+@safe unittest {
+  import uim.foundation.core.datatypes.identifiers.typed : StringId, IntId;
+  alias CanonicalId = StringId!"Test";
+  auto id = CanonicalId.fromValue("test-id");
+  assert(id.isAssigned && id.value == "test-id");
+  assert(!CanonicalId.init.isAssigned);
+  assert(IntId!"Record".fromValue(0).isAssigned);
 }

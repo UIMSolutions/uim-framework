@@ -6,13 +6,14 @@
 module uim.core.containers.associative.maps.check;
 
 import uim.core;
+import foundation = uim.foundation.collections.maps.check;
 
 mixin(ShowModule!());
 
 @safe:
 
 bool isNull(K, V)(V[K] map) {
-  return map is null;
+  return foundation.isNull(map);
 }
 ///
 unittest {
@@ -26,7 +27,7 @@ unittest {
 }
 
 bool isEmpty(K, V)(V[K] map) {
-  return map.length == 0;
+  return foundation.isEmpty(map);
 }
 ///
 unittest {
@@ -40,7 +41,7 @@ unittest {
 }
 
 bool isSingle(K, V)(V[K] map) {
-  return map.length == 1;
+  return foundation.isSingle(map);
 }
 ///
 unittest {
@@ -54,7 +55,7 @@ unittest {
 }
 
 bool isMulti(K, V)(V[K] map) {
-  return map.length > 1;
+  return foundation.isMulti(map);
 }
 ///
 unittest {

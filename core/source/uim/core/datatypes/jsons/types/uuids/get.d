@@ -5,6 +5,7 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.jsons.types.uuids.get;
 
+import foundationUuid = uim.foundation.core.datatypes.uuids.nulls;
 import uim.core;
 
 mixin(ShowModule!());
@@ -404,7 +405,7 @@ unittest {
 UUID getUUID(Json json) {
   mixin(ShowFunction!());
 
-  return json.getString.isUUID ? UUID(json.getString) : NULLUUID;
+  return foundationUuid.isUUID(json.getString) ? UUID(json.getString) : NULLUUID;
 }
 /// 
 unittest {

@@ -5,17 +5,18 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.space;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
 @safe:
-struct SpaceId {
-    mixin IdTemplate!SpaceId;
-}
+alias SpaceId = StringId!"Space";
+
 SpaceId[] toSpaceId(string[] ids)
-    => ids.map!SpaceId.array;
+    => ids.map!(text => serviceIdFromText!SpaceId(text)).array;
 
 string[] toString(SpaceId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 

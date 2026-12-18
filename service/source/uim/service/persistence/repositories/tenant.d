@@ -1,5 +1,6 @@
 module uim.service.persistence.repositories.tenant;
 
+import uim.foundation.core.datatypes.identifiers.typed : StringId;
 import uim.service;
 
 mixin(ShowModule!());
@@ -139,10 +140,7 @@ class TenantRepository(TEntity, TId) : ITenantRepository!(TEntity, TId) {
 }
 ///
 
-struct TestEntityId {
-  mixin(IdStringTemplate);
-}
-
+alias TestEntityId = StringId!"TestEntity";
 struct TestEntity {
   mixin TenantEntity!TestEntityId;
   string name;
@@ -158,16 +156,19 @@ class TestRepository : TenantRepository!(TestEntity, TestEntityId) {
 
 unittest {
   mixin(ShowTest!("Running TenantRepository tests..."));
-  auto tenantId = TenantId("tenant1");
+  auto tenantId = serviceIdFromText!TenantId("tenant1");
   
   // Creating test entities for tenant: ", tenantId);
   // writeln("Creating entity1...");
-  auto entity1 = TestEntity(tenantId, TestEntityId("1"), UserId("user1"));
+  auto entity1 = TestEntity(tenantId, TestEntityId.fromValue("1"), serviceIdFromText!UserId("user1"));
   entity1.name = "Entity 1";
 
   // writeln("Creating entity2...");
-  auto entity2 = TestEntity(tenantId, TestEntityId("2"), UserId("user2"));
+  auto entity2 = TestEntity(tenantId, TestEntityId.fromValue("2"), serviceIdFromText!UserId("user2"));
   entity2.name = "Entity 2";
+
+  assert(entity1.id.isAssigned && entity2.id.isAssigned);
+  assert(entity1.id != entity2.id);
 
   // writeln("Saving entities...");
   auto repo = new TestRepository();

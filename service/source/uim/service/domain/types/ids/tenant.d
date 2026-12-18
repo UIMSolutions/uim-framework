@@ -5,18 +5,18 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.tenant;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
 @safe:
 
+alias TenantId = StringId!"Tenant";
 
-struct TenantId {
-    mixin IdTemplate!TenantId;
-}
 TenantId[] toTenantId(string[] ids)
-    => ids.map!TenantId.array;
+    => ids.map!(text => serviceIdFromText!TenantId(text)).array;
 
 string[] toString(TenantId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;

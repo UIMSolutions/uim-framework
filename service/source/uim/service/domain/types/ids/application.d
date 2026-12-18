@@ -5,30 +5,31 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.application;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct ApplicationId {
-    mixin IdTemplate!ApplicationId;
-}
+alias ApplicationId = StringId!"Application";
+
 ApplicationId[] toApplicationId(string[] ids)
-    => ids.map!ApplicationId.array;
+    => ids.map!(text => serviceIdFromText!ApplicationId(text)).array;
 
 string[] toString(ApplicationId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 
 ///
 unittest {
     ApplicationId[] appIds = toApplicationId(["1", "2", "3"]);
-    assert(hasId(appIds, ApplicationId("1")));
-    assert(!hasId(appIds, ApplicationId("4")));
-    assert(appIds.hasId(ApplicationId("1")));
-    assert(!appIds.hasId(ApplicationId("4")));
-    assert(hasId(["1", "2", "3"], ApplicationId("2")));
-    assert(!hasId(["1", "2", "3"], ApplicationId("4")));
-    assert(["1", "2", "3"].hasId(ApplicationId("2")));
-    assert(!["1", "2", "3"].hasId(ApplicationId("4")));
+    assert(hasId(appIds, serviceIdFromText!ApplicationId("1")));
+    assert(!hasId(appIds, serviceIdFromText!ApplicationId("4")));
+    assert(appIds.hasId(serviceIdFromText!ApplicationId("1")));
+    assert(!appIds.hasId(serviceIdFromText!ApplicationId("4")));
+    assert(hasId(["1", "2", "3"], serviceIdFromText!ApplicationId("2")));
+    assert(!hasId(["1", "2", "3"], serviceIdFromText!ApplicationId("4")));
+    assert(["1", "2", "3"].hasId(serviceIdFromText!ApplicationId("2")));
+    assert(!["1", "2", "3"].hasId(serviceIdFromText!ApplicationId("4")));
 }

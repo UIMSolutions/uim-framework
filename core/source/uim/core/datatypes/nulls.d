@@ -6,6 +6,7 @@
 module uim.core.datatypes.nulls;
 
 import uim.core;
+import foundationNull = uim.foundation.core.datatypes.nulls;
 
 mixin(ShowModule!());
 
@@ -29,7 +30,7 @@ auto Null(T)() {
 auto Null(T : bool)() {
   mixin(ShowFunction!());
 
-  return false;
+  return foundationNull.Null!bool();
 }
 /// 
 unittest {
@@ -44,49 +45,49 @@ unittest {
 auto Null(T : ubyte)() {
   mixin(ShowFunction!());
 
-  return 0;
+  return foundationNull.Null!int();
 }
 
 auto Null(T : ushort)() {
   mixin(ShowFunction!());
   
-  return 0;
+  return foundationNull.Null!int();
 }
 
 auto Null(T : uint)() {
   mixin(ShowFunction!());
 
-  return 0;
+  return foundationNull.Null!int();
 }
 
 auto Null(T : ulong)() {
   mixin(ShowFunction!());
   
-  return 0;
+  return foundationNull.Null!int();
 }
 
 auto Null(T : byte)() {
   mixin(ShowFunction!());
 
-  return 0;
+  return foundationNull.Null!int();
 }
 
 auto Null(T : short)() {
   mixin(ShowFunction!());
 
-  return 0;
+  return foundationNull.Null!int();
 }
 
 auto Null(T : int)() {
   mixin(ShowFunction!());
 
-  return 0;
+  return foundationNull.Null!int();
 }
 
 auto Null(T : long)() {
   mixin(ShowFunction!());
 
-  return 0;
+  return foundationNull.Null!int();
 }
 
 unittest {
@@ -108,19 +109,19 @@ auto Null(T : Object)() {
 T Null(T : float)() {
   mixin(ShowFunction!());
 
-  return 0.0;
+  return foundationNull.Null!float();
 }
 
 T Null(T : double)() {
   mixin(ShowFunction!());
 
-  return 0.0;
+  return foundationNull.Null!double();
 }
 
 T Null(T : real)() {
   mixin(ShowFunction!());
 
-  return 0.0;
+  return foundationNull.Null!real();
 }
 // #endregion floating
 
@@ -131,7 +132,7 @@ T Null(T : string)() {
 // #endregion string
 
 T Null(T : UUID)() {
-  return UUID();
+  return foundationNull.Null!UUID();
 }
 
 T Null(T : Json)() if (is(T == Json)) {
@@ -157,3 +158,32 @@ T Null(T : Object)() {
 T Null(T)() if (isArray!T) {
   return null;
 }
+
+// Regression tests: legacy integer return type and floating zero semantics.
+@safe unittest {
+  import legacy = uim.core.datatypes.nulls;
+  static assert(is(typeof(legacy.Null!ubyte()) == int));
+  static assert(is(typeof(legacy.Null!long()) == int));
+  static assert(is(typeof(legacy.Null!float()) == float));
+  static assert(is(typeof(legacy.Null!double()) == double));
+  static assert(is(typeof(legacy.Null!real()) == real));
+  assert(legacy.Null!ubyte() == 0);
+  assert(legacy.Null!long() == 0);
+  assert(legacy.Null!float() == 0);
+  assert(legacy.Null!double() == 0);
+  assert(legacy.Null!real() == 0);
+  assert(legacy.Null!bool() == false);
+  assert(legacy.Null!UUID() == UUID.init);
+  assert(legacy.Null!Json() == Json(null));
+}
+
+// Returning a scalar default must never be treated as evidence of assignment.
+@safe unittest {
+  import uim.foundation.core.datatypes.identifiers.typed : IntId, StringId;
+  alias RecordId = IntId!"Record";
+  alias MaterialId = StringId!"Material";
+  assert(!Null!RecordId().isAssigned);
+  assert(!Null!MaterialId().isAssigned);
+  assert(RecordId.fromValue(0).isAssigned);
+}
+

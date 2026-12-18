@@ -50,8 +50,8 @@ struct UsecaseResult {
   /// Returns a JSON representation of the UsecaseResult.
   Json toJson() const {
     return Json.emptyObject
-      .set("success", success)
-      .set("id", id)
+      .set("success", success.toJson)
+      .set("id", id.toJson)
       .set("message", message)
       .set("code", code)
       .set("data", data);

@@ -6,7 +6,7 @@ copyright "Copyright © 2018 - 2026, ONS"
 license "Apache-2.0"
 dependency "gtk-d" version="~>3.11.0"
 
-dependency "uim-framework" version="~>26.11.1"
+dependency "uim-framework" version="~>26.12.1"
 
 targetType "library"
 targetName "uim-service"

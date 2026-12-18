@@ -1,10 +1,25 @@
 import tempfile
 import unittest
 from pathlib import Path
-from check_architecture import check_graph, check_manifests, generated, PIN, FOUNDATION_URL
+from check_architecture import check_graph, check_manifests, generated, PIN, FOUNDATION_URL, check_foundation_facades, FOUNDATION_FACADES, ROOT, VIBE_D_CONSTRAINT
 
 
 class ArchitectureTests(unittest.TestCase):
+    def test_foundation_facades(self):
+        check_foundation_facades(ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with self.assertRaisesRegex(ValueError, "missing Foundation facade"):
+                check_foundation_facades(root)
+            for relative in FOUNDATION_FACADES:
+                path = root / "core/source/uim/core/datatypes" / (relative + ".d")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / path.relative_to(root)).read_bytes())
+            check_foundation_facades(root)
+            path.write_bytes(path.read_bytes() + b"\nint duplicate() { return 0; }\n")
+            with self.assertRaisesRegex(ValueError, "ownership contract"):
+                check_foundation_facades(root)
+
     def test_graph(self):
         check_graph({"core": [], "oop": ["core"], "service": ["oop"]})
         with self.assertRaisesRegex(ValueError, "cycle"):
@@ -20,19 +35,31 @@ class ArchitectureTests(unittest.TestCase):
                      ".vscode/settings.json", "docs/architecture/build.md"]:
             self.assertFalse(generated(path), path)
 
+    def write_manifest_fixture(self, root):
+        (root / "core").mkdir()
+        (root / "oop").mkdir()
+        vibe = f'dependency "vibe-d" version="{VIBE_D_CONSTRAINT}"\n'
+        (root / "dub.sdl").write_text(
+            'subPackage "core"\nsubPackage "oop"\ndependency ":core" version="*"\n'
+            'dependency ":oop" version="*"\n' + vibe, encoding="utf-8")
+        core = root / "core/dub.sdl"
+        oop = root / "oop/dub.sdl"
+        pin = f'dependency "uim-foundation" repository="{FOUNDATION_URL}" version="{PIN}"\n'
+        core.write_text(pin + vibe, encoding="utf-8")
+        oop.write_text('dependency "uim-framework:core" path=".."\n', encoding="utf-8")
+        return core, oop
+
     def test_manifests(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "core").mkdir()
-            (root / "oop").mkdir()
-            (root / "dub.sdl").write_text(
-                'subPackage "core"\nsubPackage "oop"\ndependency ":core" version="*"\n'
-                'dependency ":oop" version="*"\n', encoding="utf-8")
-            core = root / "core/dub.sdl"
-            oop = root / "oop/dub.sdl"
-            pin = f'dependency "uim-foundation" repository="{FOUNDATION_URL}" version="{PIN}"\n'
-            core.write_text(pin, encoding="utf-8")
-            oop.write_text('dependency "uim-framework:core" path=".."\n', encoding="utf-8")
+            core, oop = self.write_manifest_fixture(root)
+            pin = core.read_text(encoding="utf-8")
+            check_manifests(root)
+            lock = root / "oop/dub.selections.json"
+            lock.write_text('{"versions":{"uim-foundation":{"version":"~main","repository":"' + FOUNDATION_URL + '"}}}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "stale Foundation selection"):
+                check_manifests(root)
+            lock.write_text(lock.read_text().replace("~main", PIN), encoding="utf-8")
             check_manifests(root)
             core.write_text(pin.replace(PIN, "main"), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "pinned"):
@@ -40,6 +67,32 @@ class ArchitectureTests(unittest.TestCase):
             core.write_text(pin, encoding="utf-8")
             oop.write_text(pin, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "exactly one"):
+                check_manifests(root)
+
+    def test_vibe_d_constraint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            core, oop = self.write_manifest_fixture(root)
+            check_manifests(root)
+            for path in (root / "dub.sdl", core):
+                original = path.read_text(encoding="utf-8")
+                for invalid in ("~>0.10.6", "~>0.10.z", "*", ">=0.10.7"):
+                    with self.subTest(path=path, invalid=invalid):
+                        path.write_text(original.replace(VIBE_D_CONSTRAINT, invalid), encoding="utf-8")
+                        with self.assertRaisesRegex(ValueError, "vibe-d in"):
+                            check_manifests(root)
+                path.write_text(original.replace(f'dependency "vibe-d" version="{VIBE_D_CONSTRAINT}"', 'dependency "vibe-d"'), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "vibe-d in"):
+                    check_manifests(root)
+                path.write_text(original.replace(f'dependency "vibe-d" version="{VIBE_D_CONSTRAINT}"', ""), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "root and core"):
+                    check_manifests(root)
+                path.write_text(original, encoding="utf-8")
+            original = oop.read_text(encoding="utf-8")
+            oop.write_text(original + f'dependency "vibe-d" version="{VIBE_D_CONSTRAINT}"\n', encoding="utf-8")
+            check_manifests(root)
+            oop.write_text(original + 'dependency "vibe-d" version="~>0.10.6"\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "vibe-d in oop"):
                 check_manifests(root)
 
 

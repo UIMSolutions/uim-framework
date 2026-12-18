@@ -6,6 +6,7 @@
 module uim.core.datatypes.strings.upper;
 
 import uim.core;
+import foundation = uim.foundation.strings.upper;
 
 mixin(ShowModule!());
 
@@ -21,9 +22,7 @@ mixin(ShowModule!());
   *   An array of texts converted to upper case.
   */
 string[] upper(string[] texts) {
-  return texts
-    .map!(text => text.toUpper)
-    .array;
+  return foundation.upper(texts);
 }
 ///
 unittest {
@@ -44,11 +43,16 @@ unittest {
   *   The text converted to upper case.
   */
 string upper(string text) {
-  return text.toUpper;
+  return foundation.upper(text);
 }
 ///
 unittest {
   assert("Hello World".upper == "HELLO WORLD");
   assert("foo BAR".upper == "FOO BAR");
   assert("MiXeD CaSe".upper == "MIXED CASE");
+}
+
+@safe unittest {
+  assert(upper("äöü") == foundation.upper("äöü"));
+  assert(upper(["ä", "", "ö"]) == ["Ä", "", "Ö"]);
 }

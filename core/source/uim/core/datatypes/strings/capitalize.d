@@ -16,3 +16,8 @@ unittest {
   assert(result[1] == "World");
   assert(result[2] == "Uim");
 }
+
+unittest {
+  assert(capitalize(cast(string[]) null).length == 0);
+  assert(capitalize(["", "alpha"]) == ["", "Alpha"]);
+}
