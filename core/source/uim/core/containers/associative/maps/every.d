@@ -6,6 +6,7 @@
 module uim.core.containers.associative.maps.every;
 
 import uim.core;
+import foundation = uim.foundation.collections.maps.every;
 
 mixin(ShowModule!());
 
@@ -19,7 +20,7 @@ mixin(ShowModule!());
   *   func = A delegate function that takes a key and a value as its parameters.
   */
 void every(K, V)(V[K] items, void delegate(K key, V value) @safe func) {
-  items.byKeyValue.each!(kv => func(kv.key, kv.value));
+  foundation.every(items, func);
 }
 ///
 unittest {
@@ -77,6 +78,7 @@ unittest {
   *   func = A delegate function that takes a single value as its parameter.
   */
 void every(K, V)(V[K] items, void delegate(V value) @safe func) {
+  // Preserve the historical snapshot before calling user delegates.
   V[] values = items.byValue.array;
   values.each!(value => func(value));
 }
@@ -113,7 +115,7 @@ unittest {
   *   func = A delegate function that takes a single key as its parameter.
   */
 void everyKey(K, V)(V[K] items, void delegate(K) @safe func) {
-  items.byKey.each!(k => func(k));
+  foundation.everyKey(items, func);
 }
 ///
 unittest {
@@ -153,7 +155,7 @@ unittest {
   *   func = A delegate function that takes a single value as its parameter.
   */
 void everyValue(K, V)(V[K] items, void delegate(V value) @safe func) {
-  items.byValue.each!(v => func(v));
+  foundation.everyValue(items, func);
 }
 ///
 unittest {
@@ -190,4 +192,25 @@ unittest {
   items3.everyValue((int value) { values ~= value; });
   assert(values.length == 2);
   assert(values.sort.array == [10, 20]);
+}
+
+@safe unittest {
+  auto items = ["a": 1, "b": 2];
+  int sum = 0, count = 0;
+  every(items, (string key, int value) @safe { sum += value; ++count; });
+  assert(sum == 3 && count == 2);
+  count = 0;
+  everyKey(items, (string key) @safe { ++count; });
+  assert(count == 2);
+  sum = 0;
+  everyValue(items, (int value) @safe { sum += value; });
+  assert(sum == 3);
+  // This overload has historically iterated a snapshot of the values.
+  sum = 0;
+  every(items, (int value) @safe {
+    sum += value;
+    items["a"] = 100;
+    items["b"] = 100;
+  });
+  assert(sum == 3);
 }
