@@ -24,7 +24,6 @@ struct Tenant {
 
   Json toJson() const {
     return entityToJson()
-      .set("id", id)
       .set("name", name)
       .set("subdomain", subdomain)
       .set("defaultSsoProtocol", defaultSsoProtocol.to!string)
@@ -36,7 +35,6 @@ struct Tenant {
 
   static Tenant fromJson(Json json) {
     Tenant tenant = Tenant().entityFromJson(json);
-    tenant.id = serviceIdFromText!TenantId(json.getString("id"));
     tenant.name = json.getString("name");
     tenant.subdomain = json.getString("subdomain");
     tenant.defaultSsoProtocol = json.getString("defaultSsoProtocol").toSsoProtocol;

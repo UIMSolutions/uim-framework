@@ -10,6 +10,7 @@ import uim.foundation.strings : NameStyle, tryFormatName;
 void main() @safe {
     testFoundationUpgrade();
     testOwnershipAdapters();
+    testPinnedIdentifierInvariants();
     immutable id = "550e8400-e29b-41d4-a716-446655440000";
     assert(isUUID(id) && isUuidText(id));
     assert(unique([2, 1, 2]) == distinctStable([2, 1, 2]));
@@ -71,4 +72,35 @@ void main() @safe {
     assert(chunks([1, 2, 3], 2) == [[1, 2], [3]]);
     auto items = ["a": 1];
     assert(setValue(items, "a", 2)["a"] == 2 && items["a"] == 1);
+}
+
+
+@safe void testPinnedIdentifierInvariants() {
+    import std.uuid : UUID;
+    import std.exception : assertThrown;
+    import uim.foundation.core.datatypes.identifiers.typed : StringId, LongId, UuidId;
+    import uim.foundation.types.images.raster : Raster;
+    import uim.foundation.oop.observer : Observer;
+    import uim.core.datatypes.jsons.convert : toJson, fromIdentifierJson;
+
+    alias Text = StringId!"Material";
+    alias Number = LongId!"Record";
+    alias Event = UuidId!"Event";
+    auto text = Text.fromValue("000123");
+    assertThrown(text.value(""));
+    assert(text.value == "000123");
+    assert(fromIdentifierJson!Text(toJson(text)) == text);
+    text = Text.init;
+    assert(!text.isAssigned);
+
+    auto zero = Number.fromValue(0);
+    assert(fromIdentifierJson!Number(toJson(zero)).isAssigned);
+    auto event = Event.parse("12345678-1234-1234-1234-123456789abc");
+    assertThrown(event.value(UUID.init));
+    assert(fromIdentifierJson!Event(toJson(event)) == event);
+
+    // Check that the upgraded public modules resolve through Framework's sole
+    // Foundation dependency. Foundation's own CI tests their behavior.
+    static assert(__traits(hasMember, Raster!int, "fromData"));
+    static assert(__traits(hasMember, Observer!int, "subscribeWithPriority"));
 }

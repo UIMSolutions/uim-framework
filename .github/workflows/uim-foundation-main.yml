@@ -1,0 +1,56 @@
+name: uim-foundation-main
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/uim-foundation-main.yml'
+      - 'tools/foundation_canary.py'
+      - 'tools/test_foundation_canary.py'
+permissions:
+  contents: read
+concurrency:
+  group: foundation-main-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  forward-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: framework
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: UIMSolutions/uim-foundation
+          ref: main
+          path: foundation
+          persist-credentials: false
+      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
+        with:
+          compiler: ldc-latest
+      - name: Record actual Foundation and Framework revisions
+        run: |
+          set -eu
+          printf 'Framework: %s\nFoundation main: %s\n' \
+            "$(git -C framework rev-parse HEAD)" "$(git -C foundation rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "DUB_HOME=$RUNNER_TEMP/uim-foundation-main-dub" >> "$GITHUB_ENV"
+      - name: Use Foundation checkout only in this runner
+        run: |
+          python3 framework/tools/foundation_canary.py prepare framework foundation
+      - name: Verify actual dependency resolution and run consumer
+        working-directory: framework/tests/ecosystem
+        run: |
+          set -eu
+          dub describe --compiler="$DC" > "$RUNNER_TEMP/uim-foundation-main.json"
+          python3 ../../tools/foundation_canary.py verify "$GITHUB_WORKSPACE/foundation" "$RUNNER_TEMP/uim-foundation-main.json"
+          dub run --compiler="$DC"
+      - name: Aggregate build
+        working-directory: framework
+        run: dub build --compiler="$DC"
+      - name: Service unit tests
+        working-directory: framework/service
+        run: dub test --compiler="$DC"

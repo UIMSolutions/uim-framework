@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "ef2debd9915ac5094a03e9930c3c44f637f25996"
+PIN = "120210eac4acaf162152d300e982592b88e109b3"
 FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
 VIBE_D_CONSTRAINT = "~>0.10.7"
 
@@ -77,10 +77,26 @@ def check_manifests(root):
     if len(owners) != 1:
         raise ValueError("expected exactly one direct Foundation dependency")
     package, name, attrs = owners[0]
+    attr_pattern = r'([A-Za-z][\w-]*)\s*=\s*"([^"]*)"'
+    pairs = re.findall(attr_pattern, attrs)
     if (package != "core" or name != "uim-foundation" or
-            f'repository="{FOUNDATION_URL}"' not in attrs or
-            f'version="{PIN}"' not in attrs):
+            not re.fullmatch(r"[0-9a-f]{40}", PIN) or
+            len(pairs) != 2 or
+            dict(pairs) != {"repository": FOUNDATION_URL, "version": PIN} or
+            re.sub(attr_pattern, "", attrs).strip()):
         raise ValueError("Foundation must be pinned in core")
+
+
+def check_ecosystem_pin(root):
+    # The pinned independent baseline must match the consumer manifest.
+    # Require the explicit matrix entry; do not accept a moving branch or a
+    # second Foundation entry. The forward canary is a separate workflow.
+    text = (root / ".github/workflows/uim-ecosystem.yml").read_text(encoding="utf-8")
+    entries = re.findall(r"(?m)^[ \t]*- repo: uim-foundation[ \t]*$", text)
+    refs = re.findall(
+        r"(?m)^([ \t]*)- repo: uim-foundation[ \t]*\n\1  ref: ([^\s]+)[ \t]*$", text)
+    if len(entries) != 1 or len(refs) != 1 or refs[0][1] != PIN:
+        raise ValueError("Ecosystem Foundation baseline must match the immutable pin")
 
 
 def generated(path):
@@ -117,9 +133,34 @@ def check_foundation_facades(root):
             raise ValueError("Foundation facade changed; review ownership contract: " + relative)
 
 
+def check_service_store_modules(root):
+    # The deprecated infrastructure paths only forward to canonical
+    # persistence storages. D module identity must match the import path;
+    # stale authorization names can produce conflicting LDC ModuleInfo.
+    source = root / "service/source"
+    stores = source / "uim/service/infrastructure/stores"
+    files = sorted(stores.rglob("*.d"))
+    if not files:
+        raise ValueError("missing infrastructure store facades")
+    for path in files:
+        parts = path.relative_to(source).with_suffix("").parts
+        module = ".".join(parts[:-1] if parts[-1] == "package" else parts)
+        text = path.read_text(encoding="utf-8")
+        declared = re.findall(r"(?m)^\s*module\s+([\w.]+)\s*;", text)
+        if declared != [module]:
+            raise ValueError(f"module/path mismatch: {path.relative_to(root)} expected {module}")
+        target = module.replace("uim.service.infrastructure.stores",
+                                "uim.service.persistence.storages", 1)
+        imports = re.findall(r"(?m)^\s*public\s+import\s+([\w.]+)\s*;", text)
+        if imports != [target]:
+            raise ValueError(f"store facade must forward to {target}")
+
+
 def main():
     check_manifests(ROOT)
+    check_ecosystem_pin(ROOT)
     check_foundation_facades(ROOT)
+    check_service_store_modules(ROOT)
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
     bad = [path for path in tracked if path and generated(path)]
     if bad:
