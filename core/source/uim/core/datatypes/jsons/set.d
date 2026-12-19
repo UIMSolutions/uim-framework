@@ -146,12 +146,12 @@ Json set(string tag, T)(Json json, string key, const TypedIdentifier!(tag, T) va
   if (!json.isObject)
     return json;
 
-  json[key] = value.value.toJson;
+  json[key] = value.toJson;
   return json;
 }
 
 Json set(T)(Json json, string key, T value)
-if (!isInstanceOf!(TypedIdentifier, T)) {
+if (!isInstanceOf!(TypedIdentifier, Unqual!T)) {
   if (!json.isObject)
     return json;
 

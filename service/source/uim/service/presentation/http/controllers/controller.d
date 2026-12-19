@@ -57,7 +57,7 @@ class HttpController {
       return errorResponse("Request is required", 400);
 
     if (requiredTenant()) {
-      auto tenantId = TenantId(req.headers.get("X-Tenant-Id", "default"));
+      auto tenantId = serviceIdFromText!TenantId(req.headers.get("X-Tenant-Id", "default"));
       if (tenantId.isNull)
         return errorResponse("Tenant ID is required", 400);
 

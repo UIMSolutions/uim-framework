@@ -1,16 +1,3 @@
 module uim.core.helpers.geo;
 
-import uim.core;
-
-mixin(ShowModule!());
-
-@safe:
-
-enum double degToRad = PI / 180.0;
-enum double radToDeg = 180.0 / PI;
-
-/// WGS84 mean Earth radius in meters.
-enum double earthRadiusMeters = 6_371_008.8;
-
-enum bool isGeoFloat(T) = isFloatingPoint!T;
-
+public import uim.foundation.types.geographic.common : degToRad, radToDeg, earthRadiusMeters, isGeoFloat;

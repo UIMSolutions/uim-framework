@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.compact;
 
 import uim.core;
+import foundation = uim.foundation.collections.arrays.compact;
 
 mixin(ShowModule!());
 @safe:
@@ -31,7 +32,7 @@ mixin(ShowModule!());
         This function works for arrays of reference types where `null` is a valid value.
 */
 auto compact(T)(T[] arr) {
-  return arr.filter!(x => x !is null).array;
+  return foundation.compact(arr);
 }
 ///
 unittest {
@@ -45,4 +46,11 @@ unittest {
   assert(compactedArr[1] == 2);
   assert(compactedArr[2] == 3);
   */
+}
+
+@safe unittest {
+  auto a = new Object;
+  Object[] input = [null, a, null];
+  assert(compact(input) == [a]);
+  assert(compact(cast(Object[]) null).length == 0);
 }

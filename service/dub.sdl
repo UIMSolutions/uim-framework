@@ -7,7 +7,6 @@ license "Apache-2.0"
 dependency "uim-framework:core" path=".."
 dependency "uim-framework:oop" path=".."
 dependency "uim-framework:errors" path=".."
-dependency "uim-foundation" repository="git+https://github.com/UIMSolutions/uim-foundation.git" version="~main"
 
 targetType "library"
 targetPath "build"

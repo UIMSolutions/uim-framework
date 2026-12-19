@@ -26,7 +26,7 @@ UserId toUserId(string s) {
   // if (parts.length != 2)
   //     throw new Exception("Invalid User ID format");
   // return UserId(parts[0], parts[1]);
-  return UserId(s);
+  return serviceIdFromText!UserId(s);
 }
 
 UserId getCreatedBy(Json data) {
@@ -38,17 +38,17 @@ UserId getUpdatedBy(Json data) {
 }
 
 TenantId toTenantId(string s) {
-    return TenantId(s);
+    return serviceIdFromText!TenantId(s);
 }
 
 TenantId tenantId(Json data) {
-    return TenantId(data.getString("tenantId"));
+    return serviceIdFromText!TenantId(data.getString("tenantId"));
 }
 
 
 
 UserId userId(Json data, string key = "userId") {
-    return UserId(data.getString(key));
+    return serviceIdFromText!UserId(data.getString(key));
 }
 
 

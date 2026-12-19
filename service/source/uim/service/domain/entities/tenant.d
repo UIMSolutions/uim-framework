@@ -36,7 +36,7 @@ struct Tenant {
 
   static Tenant fromJson(Json json) {
     Tenant tenant = Tenant().entityFromJson(json);
-    tenant.id = TenantId(json.getString("id"));
+    tenant.id = serviceIdFromText!TenantId(json.getString("id"));
     tenant.name = json.getString("name");
     tenant.subdomain = json.getString("subdomain");
     tenant.defaultSsoProtocol = json.getString("defaultSsoProtocol").toSsoProtocol;
@@ -52,7 +52,7 @@ unittest {
   import uim.service.domain.entities.tenant;
 
   Tenant tenant = Tenant();
-  tenant.id = TenantId("tenant-123");
+  tenant.id = serviceIdFromText!TenantId("tenant-123");
   tenant.name = "Example Tenant";
   tenant.subdomain = "example";
   tenant.defaultSsoProtocol = SsoProtocol.saml;
@@ -60,9 +60,9 @@ unittest {
   tenant.mfaEnforced = true;
   tenant.trustedIdpIds = ["idp-1", "idp-2"];
   tenant.createdAt = currentTime;
-  tenant.createdBy = UserId("user-123");
+  tenant.createdBy = serviceIdFromText!UserId("user-123");
   tenant.updatedAt = currentTime;
-  tenant.updatedBy = UserId("user-123");
+  tenant.updatedBy = serviceIdFromText!UserId("user-123");
 
   Json json = tenant.toJson();
   assert(json["id"] == "tenant-123".toJson);

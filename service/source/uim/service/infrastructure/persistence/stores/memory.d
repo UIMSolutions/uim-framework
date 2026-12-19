@@ -75,7 +75,8 @@ class MemoryStore(TEntity, TId) : IStore {
 }
 ///
 unittest {
-    alias TestId = StringId!"Test";
+    import uim.foundation.core.datatypes.identifiers.typed : StringId;
+  alias TestId = StringId!"Test";
 
     struct TestEntity {
         TestId id;
@@ -84,8 +85,8 @@ unittest {
 
     void testFileStore() {
         auto store = new MemoryStore!(TestEntity, TestId)();
-        auto entity1 = TestEntity(TestId("1"), "Entity 1");
-        auto entity2 = TestEntity(TestId("2"), "Entity 2");
+        auto entity1 = TestEntity(TestId.fromValue("1"), "Entity 1");
+        auto entity2 = TestEntity(TestId.fromValue("2"), "Entity 2");
 
         // testStore(store, [entity1, entity2]);
         assert(store.count == 0);
