@@ -54,7 +54,9 @@ def check_manifests(root):
             if name == "vibe-d":
                 versions = re.findall(r'\bversion\s*=\s*"([^"]+)"', attrs)
                 if versions != [VIBE_D_CONSTRAINT]:
-                    raise ValueError(f"vibe-d in {package or 'root'} must use {VIBE_D_CONSTRAINT}")
+                    raise ValueError(
+                        f"vibe-d in {package or 'root'} must use {VIBE_D_CONSTRAINT}"
+                    )
                 vibe_packages.add(package)
             if name == "uim-foundation" or name.startswith("uim-foundation:"):
                 owners.append((package, name, attrs))
