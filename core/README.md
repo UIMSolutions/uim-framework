@@ -16,7 +16,7 @@ dependency "uim-framework:core" version="*"
 
 The wildcard is illustrative; pin an available tested release in production.
 
-Direct dependencies (from the package manifest): uim-foundation (immutable Git commit), vibe-d (`~>0.10.7`), colored, console-colors. Core owns the sole direct Foundation dependency. The aggregate and Core vibe.d constraints are enforced by the architecture policy.
+Direct dependencies (from the package manifest): uim-foundation (immutable Git commit), vibe-d (`~>0.10.7`), colored, console-colors. Core owns the sole direct Foundation dependency. The vibe.d constraint is shared with the aggregate root package and checked by the architecture policy.
 
 ## Public entry point and structure
 
