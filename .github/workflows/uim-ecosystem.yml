@@ -21,6 +21,26 @@ jobs:
       - name: External consumer fixture
         working-directory: tests/ecosystem
         run: dub run --compiler="$DC"
+      - name: Clean Git revision consumer
+        env:
+          FRAMEWORK_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          mkdir -p "$work/source"
+          cp tests/ecosystem/source/app.d "$work/source/app.d"
+          cat > "$work/dub.sdl" <<EOF
+          name "uim-release-consumer"
+          targetType "executable"
+          sourcePaths "source"
+          dependency "uim-framework:core" repository="git+https://github.com/UIMSolutions/uim-framework.git" version="$FRAMEWORK_REVISION"
+          dependency "uim-framework:errors" repository="git+https://github.com/UIMSolutions/uim-framework.git" version="$FRAMEWORK_REVISION"
+          EOF
+          cd "$work"
+          export DUB_HOME="$work/.dub-home"
+          dub describe --compiler="$DC" > resolved.json
+          dub run --compiler="$DC"
   platform-candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
