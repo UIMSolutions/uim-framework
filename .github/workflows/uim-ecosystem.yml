@@ -85,7 +85,7 @@ jobs:
       matrix:
         include:
           - repo: uim-foundation
-            ref: 120210eac4acaf162152d300e982592b88e109b3
+            ref: d31abb1aaf8f8dfc14eb0675c50cb444104cc613
           - repo: uim-developer
             ref: a9a9e4588476111c7a54b5b102a0ddc96b1a50ad
     steps:
