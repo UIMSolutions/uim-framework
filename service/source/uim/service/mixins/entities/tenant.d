@@ -20,19 +20,17 @@ mixin template TenantEntity(TId) {
   UserId updatedBy; // user who last updated the entity
   SysTime updatedAt; // timestamp of when the entity was last updated
 
+  /// Text/UUID IDs retain automatic generation; typed numeric IDs remain
+  /// unassigned until the caller or storage supplies their actual value.
   this(TenantId tenantId) {
-    this.tenantId = tenantId;
-    static if (is(TId.Representation == string))
-      this.id = serviceIdFromText!TId(generateId);
-    else
-      this.id = TId(generateId);
-    this.createdAt = currentTime();
-    this.updatedAt = createdAt;
+    this(tenantId, serviceInitialEntityId!TId());
   }
 
   this(TenantId tenantId, TId id) {
-    this(tenantId);
+    this.tenantId = tenantId;
     this.id = id;
+    this.createdAt = currentTime();
+    this.updatedAt = createdAt;
   }
 
   this(TenantId tenantId, TId id, UserId byUser) {
@@ -43,10 +41,7 @@ mixin template TenantEntity(TId) {
 
   // Helper method to check if the entity is new (i.e. has no ID assigned yet)
   bool isNull() const {
-    static if (__traits(hasMember, TId, "isAssigned"))
-      return !id.isAssigned;
-    else
-      return id.value.length == 0;
+    return serviceEntityIdIsUnassigned(id);
   }
 
   // void initEntity() {
@@ -75,10 +70,7 @@ mixin template TenantEntity(TId) {
 
   // Call this method when creating a new entity to initialize ID, tenantId, and timestamps
   void createEntity(TenantId tenantId) {
-    static if (is(TId.Representation == string))
-      id = serviceIdFromText!TId(randomUUID().toString);
-    else
-      id = randomUUID().toString;
+    id = serviceInitialEntityId!TId();
     this.tenantId = tenantId;
     createdAt = currentTime();
     updatedAt = createdAt;
@@ -97,7 +89,7 @@ mixin template TenantEntity(TId) {
   // Convert the entity to a JSON object, excluding internal fields like createdBy/createdAt
   Json entityToJson() const {
     return Json.emptyObject
-      .set("id", id)
+      .set("id", serviceEntityIdToJson(id))
       .set("tenantId", tenantId)
       .set("createdBy", createdBy)
       .set("createdAt", createdAt)
@@ -109,10 +101,7 @@ mixin template TenantEntity(TId) {
     if (!json.isObject) {
       throw new JSONException("Expected JSON object for TenantEntity");
     }
-    static if (is(TId.Representation == string))
-      id = serviceIdFromText!TId(json.getString("id"));
-    else
-      id = json.getString("id");
+    id = serviceEntityIdFromJson!TId(json);
     tenantId = serviceIdFromText!TenantId(json.getString("tenantId"));
     createdBy = serviceIdFromText!UserId(json.getString("createdBy"));
     createdAt = SysTime.fromISOExtString(json.getString("createdAt"));
@@ -175,4 +164,84 @@ unittest {
   assert(json.getString("createdAt") == createdAt.toUTC().toISOExtString());
   assert(json.getString("updatedBy") == "user1");
   assert(json.getString("updatedAt") == updatedAt.toUTC().toISOExtString());
+}
+
+version (unittest) {
+  private struct TenantIdentifierFixture(T) {
+    mixin TenantEntity!T;
+  }
+}
+
+@safe unittest {
+  import std.exception : assertThrown;
+  import uim.foundation.core.datatypes.identifiers.typed : StringId, LongId, ULongId, UuidId;
+  import std.uuid : UUID;
+  alias Text = StringId!"LegacyMaterial";
+  alias Record = LongId!"LegacyRecord";
+  alias Counter = ULongId!"LegacyCounter";
+  alias Event = UuidId!"LegacyEvent";
+
+  auto tenantKey = serviceIdFromText!TenantId("tenant-0001");
+  auto userKey = serviceIdFromText!UserId("0007");
+  auto text = TenantIdentifierFixture!Text(tenantKey, Text.fromValue("000123"), userKey);
+  auto textJson = text.entityToJson();
+  assert(textJson["id"] == Json("000123"));
+  auto restoredText = typeof(text).init;
+  restoredText.entityFromJson(textJson);
+  assert(restoredText.id == text.id && restoredText.tenantId == tenantKey);
+  assert(restoredText.createdBy == userKey);
+  textJson["id"] = Json("");
+  restoredText.entityFromJson(textJson);
+  assert(restoredText.isNull);
+
+  auto pending = TenantIdentifierFixture!Record(tenantKey);
+  assert(pending.isNull);
+  auto zero = TenantIdentifierFixture!Record(tenantKey, Record.fromValue(0));
+  assert(!zero.isNull);
+  auto zeroJson = zero.entityToJson();
+  assert(zeroJson["id"] == Json(0));
+  auto restoredZero = typeof(zero).init;
+  restoredZero.entityFromJson(zeroJson);
+  assert(restoredZero.id.isAssigned && restoredZero.id.value == 0);
+  zeroJson["id"] = Json("0");
+  assertThrown(restoredZero.entityFromJson(zeroJson));
+  assert(restoredZero.id.value == 0);
+  zero.createEntity(tenantKey);
+  assert(zero.isNull);
+
+  auto counter = TenantIdentifierFixture!Counter(tenantKey, Counter.fromValue(ulong.max));
+  auto counterJson = parseJsonString(counter.entityToJson().toString());
+  assert(counterJson["id"].toString() == "18446744073709551615");
+  auto restoredCounter = typeof(counter).init;
+  restoredCounter.entityFromJson(counterJson);
+  assert(restoredCounter.id == counter.id);
+
+  auto event = TenantIdentifierFixture!Event(tenantKey);
+  assert(event.id.isAssigned);
+  auto eventJson = event.entityToJson();
+  auto restoredEvent = typeof(event).init;
+  restoredEvent.entityFromJson(eventJson);
+  assert(restoredEvent.id == event.id);
+  eventJson["id"] = Json("00000000-0000-0000-0000-000000000000");
+  assertThrown(restoredEvent.entityFromJson(eventJson));
+
+  auto rawNumber = TenantIdentifierFixture!long(tenantKey, 0L);
+  assert(!rawNumber.isNull);
+  auto rawJson = rawNumber.entityToJson();
+  auto restoredRaw = typeof(rawNumber).init;
+  restoredRaw.entityFromJson(rawJson);
+  assert(restoredRaw.id == 0 && !restoredRaw.isNull);
+  assertThrown(TenantIdentifierFixture!long(tenantKey));
+  auto rawBig = TenantIdentifierFixture!ulong(tenantKey, ulong.max);
+  auto rawBigJson = parseJsonString(rawBig.entityToJson().toString());
+  assert(rawBigJson["id"].toString() == "18446744073709551615");
+  auto restoredRawBig = typeof(rawBig).init;
+  restoredRawBig.entityFromJson(rawBigJson);
+  assert(restoredRawBig.id == ulong.max);
+
+  auto rawUuid = TenantIdentifierFixture!UUID(tenantKey);
+  assert(rawUuid.id != UUID.init);
+  auto restoredUuid = typeof(rawUuid).init;
+  restoredUuid.entityFromJson(rawUuid.entityToJson());
+  assert(restoredUuid.id == rawUuid.id);
 }
