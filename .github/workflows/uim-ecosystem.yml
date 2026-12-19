@@ -18,6 +18,9 @@ jobs:
           compiler: ldc-latest
       - name: Root aggregate
         run: dub build --compiler="$DC"
+      - name: Service regression tests (LDC)
+        working-directory: service
+        run: dub test --compiler="$DC"
       - name: External consumer fixture
         working-directory: tests/ecosystem
         run: dub run --compiler="$DC"
