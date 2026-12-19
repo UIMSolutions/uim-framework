@@ -2,10 +2,11 @@
 
 ## Unreleased — proposed v26.12.2
 
-- Consolidate portable UUID, collection, numeric, naming, enumeration and error contracts with UIM Foundation, pinned to ee13b67c164dd9a2cf42f7b632cb096243fe2609.
-- Use Foundation's canonical color, geographic and sort types; retain legacy import paths.
+- Consolidate portable UUID, collection, numeric, naming, enumeration and error contracts with UIM Foundation, pinned to 120210eac4acaf162152d300e982592b88e109b3.
+- Use Foundation's canonical color, geographic and sort types; retain the Framework geo umbrella, but migrate removed direct geographic import paths to Foundation.
 - Use strict typed identifier JSON adapters for signed/unsigned numeric and UUID entity identifiers; preserve leading zeroes for text identifiers and the legacy unassigned-text boundary.
 - Reject assigning empty text or nil UUIDs directly to a typed identifier; reset with the corresponding type's `.init`.
+- Fix eleven infrastructure store forwarding module names to match their paths; concrete storage stays in Framework persistence.
 - Preserve Framework compatibility adapters and historical service mixin import path.
 - Add architecture, external consumer and ecosystem CI gates; remove historical generated binaries.
 - Document deprecation policy and private maintainer validation requirements.

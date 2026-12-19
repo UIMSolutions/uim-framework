@@ -1,10 +1,9 @@
 # Synchronizing Foundation and Framework identifier boundaries
 
-Proposed immutable Foundation pin: `ee13b67c164dd9a2cf42f7b632cb096243fe2609`.
+Proposed immutable Foundation pin: `120210eac4acaf162152d300e982592b88e109b3`.
 The architecture and ecosystem baseline was `ef2debd9915ac5094a03e9930c3c44f637f25996`; the overlapping PR #26 restored the older `ededb0c9518836f70333ca8b211225375367c756` in `core/dub.sdl`. A later main edit switched Core to `~main`; PR #30 restores the previous immutable baseline before this upgrade. Align all three declarations.
 Foundation Main build and documentation workflows passed at this exact revision.
-Nine commits after the previous architecture baseline add migration documentation/tests, stricter typed-ID
-mutation invariants, portable raster storage and synchronous Observer priorities.
+The selected revision includes Foundation PR #72's checked Unix timestamp units as well as stricter typed-ID mutation invariants, portable raster storage, synchronous Observer priorities and their tests. Open Foundation PRs #73 and #74 are not included.
 No reverse dependency or duplicate implementation is introduced.
 
 | Contract | Implementation |
@@ -39,3 +38,9 @@ main integration. No release tag or dependency on moving Foundation main.
 - Every pin upgrade is reviewed and tested as a normal PR. The gate rejects moving refs, duplicate pin attributes and mismatched ecosystem pins.
 - The separate `uim-foundation-main` forward-compatibility workflow runs weekly (Monday 03:17 UTC), on demand and when its implementation changes in a PR. It checks out actual Foundation main, records both revisions and substitutes only a local path in an isolated CI checkout. It verifies DUB resolves the checkout rather than a cached or pinned copy, then runs the consumer, aggregate build and service tests.
 - This is an early warning, not release certification. A failed canary does not change the pinned dependency or trigger automatic upgrades. Fix the incompatibility and run the pinned and private exact-candidate gates before any merge.
+
+## Service module ownership and geographic compatibility
+
+The forward-compatibility workflow verified actual local Foundation resolution and passed the consumer and aggregate build, but the LDC 1.43.0 service test failed with a conflicting `uim.service.authorization.stores.__ModuleInfo`. All eleven deprecated infrastructure store forwarding files incorrectly declared the old authorization namespace. Their module declarations now match their actual `uim.service.infrastructure.stores` import paths, forwarding only to `uim.service.persistence.storages`. No additional storage implementations or resurrected authorization namespace are introduced. A targeted architecture check prevents recurrence; LDC CI must confirm the fix.
+
+The direct main commit `36aa3580fca7635002c3e0001078e0d6d66884b6` removed the four geographic compatibility files and replaced the geo umbrella reexports with direct Foundation imports; this candidate preserves that decision. Consumers of the removed direct paths must migrate to `uim.foundation.types.geographic` modules (including `common` for the former helper functions). This is a source-compatibility break and must be considered when choosing the release version.

@@ -4,6 +4,7 @@ from pathlib import Path
 from check_architecture import (
     check_graph, check_manifests, generated, PIN, FOUNDATION_URL,
     check_foundation_facades, FOUNDATION_FACADES, ROOT, VIBE_D_CONSTRAINT,
+    check_service_store_modules,
 )
 
 
@@ -22,6 +23,25 @@ class ArchitectureTests(unittest.TestCase):
             path.write_bytes(path.read_bytes() + b"\nint duplicate() { return 0; }\n")
             with self.assertRaisesRegex(ValueError, "ownership contract"):
                 check_foundation_facades(root)
+
+    def test_service_store_module_names(self):
+        check_service_store_modules(ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "service/source/uim/service/infrastructure/stores/id/package.d"
+            path.parent.mkdir(parents=True)
+            correct = ("module uim.service.infrastructure.stores.id;\n"
+                       "public import uim.service.persistence.storages.id;\n")
+            path.write_text(correct, encoding="utf-8")
+            check_service_store_modules(root)
+            path.write_text(correct.replace("infrastructure.stores", "authorization.stores"),
+                            encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "module/path mismatch"):
+                check_service_store_modules(root)
+            path.write_text(correct.replace("persistence.storages", "infrastructure.stores"),
+                            encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "store facade"):
+                check_service_store_modules(root)
 
     def test_graph(self):
         check_graph({"core": [], "oop": ["core"], "service": ["oop"]})

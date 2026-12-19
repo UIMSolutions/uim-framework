@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "ee13b67c164dd9a2cf42f7b632cb096243fe2609"
+PIN = "120210eac4acaf162152d300e982592b88e109b3"
 FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
 VIBE_D_CONSTRAINT = "~>0.10.7"
 
@@ -133,10 +133,34 @@ def check_foundation_facades(root):
             raise ValueError("Foundation facade changed; review ownership contract: " + relative)
 
 
+def check_service_store_modules(root):
+    # The deprecated infrastructure paths only forward to canonical
+    # persistence storages. D module identity must match the import path;
+    # stale authorization names can produce conflicting LDC ModuleInfo.
+    source = root / "service/source"
+    stores = source / "uim/service/infrastructure/stores"
+    files = sorted(stores.rglob("*.d"))
+    if not files:
+        raise ValueError("missing infrastructure store facades")
+    for path in files:
+        parts = path.relative_to(source).with_suffix("").parts
+        module = ".".join(parts[:-1] if parts[-1] == "package" else parts)
+        text = path.read_text(encoding="utf-8")
+        declared = re.findall(r"(?m)^\s*module\s+([\w.]+)\s*;", text)
+        if declared != [module]:
+            raise ValueError(f"module/path mismatch: {path.relative_to(root)} expected {module}")
+        target = module.replace("uim.service.infrastructure.stores",
+                                "uim.service.persistence.storages", 1)
+        imports = re.findall(r"(?m)^\s*public\s+import\s+([\w.]+)\s*;", text)
+        if imports != [target]:
+            raise ValueError(f"store facade must forward to {target}")
+
+
 def main():
     check_manifests(ROOT)
     check_ecosystem_pin(ROOT)
     check_foundation_facades(ROOT)
+    check_service_store_modules(ROOT)
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
     bad = [path for path in tracked if path and generated(path)]
     if bad:
