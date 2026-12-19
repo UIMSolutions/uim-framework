@@ -6,8 +6,6 @@
 module uim.service.domain.mixins.entity;
 
 import uim.service;
-import uim.foundation.core.datatypes.identifiers.typed : TypedIdentifier;
-import std.traits : isInstanceOf;
 
 mixin template EntityMixin(Tid) {
     Tid id;
@@ -26,7 +24,7 @@ mixin template EntityMixin(Tid) {
             throw new JSONException("Expected JSON object for entity");
         }
 
-        json["id"] = id.toJson;
+        json["id"] = serviceEntityIdToJson(id);
         json["createdAt"] = createdAt.toJson;
         json["createdBy"] = createdBy.toJson;
         json["updatedAt"] = updatedAt.toJson;
@@ -38,18 +36,7 @@ mixin template EntityMixin(Tid) {
 auto entityFromJson(T)(T entity, Json json) {
     if (!json.isObject)
         throw new JSONException("Expected JSON object for entity");
-    alias IdType = typeof(entity.id);
-    static if (is(IdType.Representation == string)) {
-        // Preserve the historical text-service convention for absent text.
-        entity.id = serviceIdFromText!IdType(json.getString("id"));
-    } else static if (isInstanceOf!(TypedIdentifier, IdType)) {
-        // Numeric and UUID identifiers use the canonical strict wire codec.
-        entity.id = fromIdentifierJson!IdType(json["id"]);
-    } else static if (is(IdType == UUID)) {
-        entity.id = UUID(json.getString("id"));
-    } else {
-        entity.id = json.getString("id");
-    }
+    entity.id = serviceEntityIdFromJson!(typeof(entity.id))(json);
     entity.createdAt = SysTime.fromISOExtString(json.getString("createdAt"));
     entity.createdBy = serviceIdFromText!UserId(json.getString("createdBy"));
     entity.updatedAt = SysTime.fromISOExtString(json.getString("updatedAt"));
@@ -124,6 +111,13 @@ version (unittest) {
     auto raw = entityFixture(UUID("12345678-1234-1234-1234-123456789abc"));
     assert(typeof(raw).init.entityFromJson(raw.entityToJson()).id == raw.id);
     assertThrown(typeof(text).init.entityFromJson(Json.emptyArray));
+
+    auto rawNumber = entityFixture(0L);
+    assert(typeof(rawNumber).init.entityFromJson(rawNumber.entityToJson()).id == 0L);
+    auto rawBig = entityFixture(ulong.max);
+    auto rawBigWire = parseJsonString(rawBig.entityToJson().toString());
+    assert(rawBigWire["id"].toString() == "18446744073709551615");
+    assert(typeof(rawBig).init.entityFromJson(rawBigWire).id == ulong.max);
 
     // The new Foundation version rejects invalid mutation without losing a value.
     assertThrown(text.id.value(""));
