@@ -223,3 +223,19 @@ unittest {
 
 	writeln("Color helper tests passed!");
 }
+
+// All conversion results must use the same canonical Foundation types.
+@safe unittest {
+    import foundationRGBA = uim.foundation.types.colors.rgba;
+    import foundationRGBA8 = uim.foundation.types.colors.rgba8;
+    import foundationHSVA = uim.foundation.types.colors.hsva;
+    static assert(is(RGBAfColor == foundationRGBA.RGBAfColor));
+    static assert(is(RGBAdColor == foundationRGBA.RGBAdColor));
+    static assert(is(RGBA8Color == foundationRGBA8.RGBA8Color));
+    static assert(is(HSVAColorf == foundationHSVA.HSVAColorf));
+    static assert(is(HSVAColord == foundationHSVA.HSVAColord));
+    foundationRGBA.RGBAfColor canonical = RGBA8Color(255, 0, 0).toFloat();
+    assert(canonical.to8Bit().toHexRGB() == "#FF0000");
+    assert(HSVAColorf(float.infinity, 1, 1).normalized().h == 0);
+    assert(RGBA8Color.fromHex("#F008").toHexRGBA() == "#FF000088");
+}
