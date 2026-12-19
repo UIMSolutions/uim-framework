@@ -5,14 +5,9 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.geo;
 
-public:
-    import uim.core.datatypes.geo.coordinate;
-    import uim.core.datatypes.geo.bounds;
-    import uim.core.datatypes.geo.circle;
-
-
-
-
+public import uim.foundation.types.geographic.coordinate : GeoCoordinate, GeoCoordinateF, GeoCoordinateD;
+public import uim.foundation.types.geographic.circle : GeoCircle, GeoCircleF, GeoCircleD;
+public import uim.foundation.types.geographic.bounds : GeoBounds, GeoBoundsF, GeoBoundsD;
 
 @safe unittest {
     import canonical = uim.foundation.types.geographic.coordinate;
