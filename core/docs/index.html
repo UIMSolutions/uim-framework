@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8"/>
+		<title>API documentation</title>
+		<link rel="stylesheet" type="text/css" href="./styles/ddox.css"/>
+		<link rel="stylesheet" href="./prettify/prettify.css" type="text/css"/>
+		<script type="text/javascript" src="./scripts/jquery.js">/**/</script><script type="text/javascript" src="./scripts/ddox.js">/**/</script>
+	</head>
+	<body onload="setupDdox();">
+		<nav id="main-nav">
+			<noscript>
+				<p style="color: red">The search functionality needs JavaScript enabled</p>
+			</noscript>
+			<div id="symbolSearchPane" style="display: none">
+				<form action="#" method="GET">
+					<input id="symbolSearch" type="text" name="q" placeholder="Search for symbols" autocomplete="off" onchange="performSymbolSearch(40);" onkeypress="this.onchange();" onpaste="this.onchange();" oninput="this.onchange();"/>
+				</form>
+				<ul id="symbolSearchResults" class="symbolList" style="display: none"></ul><script type="application/javascript" src="./symbols.js"></script><script type="application/javascript">var symbolSearchRootDir = "./";
+$('#symbolSearchPane').show();</script>
+			</div>
+			<ul class="tree-view">
+				<li class="tree-view ">
+					<div class="package ">uim
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core.html">core</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/constants.html">constants</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/constants/filesystem.html">filesystem</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/containers.html">containers</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/containers/associative.html">associative</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/containers/associative/maps.html">maps</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/check.html">check</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/convert.html">convert</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/every.html">every</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/has.html">has</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/is_.html">is_</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/pairs.html">pairs</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/maps/set.html">set</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/associative/sets.html">sets</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/containers/sequential.html">sequential</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/containers/sequential/arrays.html">arrays</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/aggregate.html">aggregate</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/array_.html">array_</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/check.html">check</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/chunks.html">chunks</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/compact.html">compact</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/contains.html">contains</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/cross.html">cross</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/deduplicate.html">deduplicate</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/differences.html">differences</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/distribute.html">distribute</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/drop.html">drop</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/duplicates.html">duplicates</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/every.html">every</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/find.html">find</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/first.html">first</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/flatten.html">flatten</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/flattenmap.html">flattenmap</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/fold.html">fold</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/group.html">group</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/has.html">has</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/indexof.html">indexof</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/insert.html">insert</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/intersect.html">intersect</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/last.html">last</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/merge.html">merge</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/minmax.html">minmax</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/move.html">move</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/nat.html">nat</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/pairs.html">pairs</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/partition.html">partition</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/pick.html">pick</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/positions.html">positions</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/replace.html">replace</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/rest.html">rest</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/reverse.html">reverse</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/rotate.html">rotate</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/sample.html">sample</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/shift.html">shift</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/shuffle.html">shuffle</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/size.html">size</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/sorting.html">sorting</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/split.html">split</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/unique.html">unique</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/unzip.html">unzip</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/without.html">without</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/containers/sequential/arrays/zip.html">zip</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes.html">datatypes</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/classes.html">classes</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/classes/general.html">general</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/datetimes.html">datetimes</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/datetimes/timestamp.html">timestamp</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/doubles.html">doubles</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/doubles/fuzzy.html">fuzzy</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/files.html">files</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/files/compare.html">compare</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons.html">jsons</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types.html">types</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/arrays.html">arrays</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/arrays/count.html">count</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/arrays/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/arrays/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/arrays/has.html">has</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/arrays/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/arrays/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/booleans.html">booleans</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/booleans/convert.html">convert</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/booleans/count.html">count</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/booleans/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/booleans/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/booleans/has.html">has</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/booleans/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/booleans/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/doubles.html">doubles</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/doubles/get.html">get</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/floats.html">floats</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/floats/count.html">count</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/floats/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/floats/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/floats/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/floats/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/integers.html">integers</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/integers/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/integers/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/integers/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/integers/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/nulls.html">nulls</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/nulls/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/nulls/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/numbers.html">numbers</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/numbers/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/numbers/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/objects.html">objects</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/objects/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/objects/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/objects/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/scalars.html">scalars</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/scalars/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/scalars/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/strings.html">strings</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/strings/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/strings/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/strings/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/strings/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/undefineds.html">undefineds</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/undefineds/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/undefineds/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/jsons/types/uuids.html">uuids</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/uuids/filter.html">filter</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/uuids/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/uuids/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/types/uuids/typecheck.html">typecheck</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/change.html">change</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/check.html">check</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/convert.html">convert</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/count.html">count</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/create.html">create</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/has.html">has</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/last.html">last</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/parse.html">parse</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/remove.html">remove</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/set.html">set</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/jsons/values.html">values</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/strings.html">strings</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/bind.html">bind</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/camelize.html">camelize</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/capitalize.html">capitalize</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/classify.html">classify</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/convert.html">convert</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/delimit.html">delimit</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/endswith.html">endswith</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/humanize.html">humanize</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/lower.html">lower</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/md5.html">md5</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/pascalize.html">pascalize</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/pluralize.html">pluralize</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/singularize.html">singularize</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/startswith.html">startswith</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/striptext.html">striptext</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/tableize.html">tableize</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/underscore.html">underscore</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/strings/upper.html">upper</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/datatypes/uuids.html">uuids</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/uuids/convert.html">convert</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/uuids/nulls.html">nulls</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/booleans.html">booleans</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/bsons.html">bsons</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/colors.html">colors</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/geo.html">geo</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/helpers.html">helpers</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/longs.html">longs</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/mixins.html">mixins</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/datatypes/nulls.html">nulls</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/enumerations.html">enumerations</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/enumerations/enumerations.html">enumerations</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">html
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/html/escape.html">escape</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/logging.html">logging</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/logging/loglevel.html">loglevel</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/mixins.html">mixins</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/mixins/properties.html">properties</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/core/tests.html">tests</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/core/tests/asserts.html">asserts</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/helpers.html">helpers</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/core/paths.html">paths</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+			</ul>
+		</nav>
+		<div id="main-contents">
+			<h1>API documentation</h1>
+			<table>
+				<col class="caption"/>
+				<tr>
+					<th>Module</th><th>Description</th>
+				</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/constants/filesystem.html">uim.core.constants.filesystem</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/check.html">uim.core.containers.associative.maps.check</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/convert.html">uim.core.containers.associative.maps.convert</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/every.html">uim.core.containers.associative.maps.every</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/filter.html">uim.core.containers.associative.maps.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/get.html">uim.core.containers.associative.maps.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/has.html">uim.core.containers.associative.maps.has</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/is_.html">uim.core.containers.associative.maps.is_</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/pairs.html">uim.core.containers.associative.maps.pairs</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/remove.html">uim.core.containers.associative.maps.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps/set.html">uim.core.containers.associative.maps.set</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/maps.html">uim.core.containers.associative.maps</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative/sets.html">uim.core.containers.associative.sets</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/aggregate.html">uim.core.containers.sequential.arrays.aggregate</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/array_.html">uim.core.containers.sequential.arrays.array_</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/check.html">uim.core.containers.sequential.arrays.check</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/chunks.html">uim.core.containers.sequential.arrays.chunks</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/compact.html">uim.core.containers.sequential.arrays.compact</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/contains.html">uim.core.containers.sequential.arrays.contains</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/cross.html">uim.core.containers.sequential.arrays.cross</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/deduplicate.html">uim.core.containers.sequential.arrays.deduplicate</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/differences.html">uim.core.containers.sequential.arrays.differences</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/distribute.html">uim.core.containers.sequential.arrays.distribute</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/drop.html">uim.core.containers.sequential.arrays.drop</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/duplicates.html">uim.core.containers.sequential.arrays.duplicates</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/every.html">uim.core.containers.sequential.arrays.every</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/filter.html">uim.core.containers.sequential.arrays.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/find.html">uim.core.containers.sequential.arrays.find</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/first.html">uim.core.containers.sequential.arrays.first</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/flatten.html">uim.core.containers.sequential.arrays.flatten</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/flattenmap.html">uim.core.containers.sequential.arrays.flattenmap</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/fold.html">uim.core.containers.sequential.arrays.fold</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/get.html">uim.core.containers.sequential.arrays.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/group.html">uim.core.containers.sequential.arrays.group</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/has.html">uim.core.containers.sequential.arrays.has</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/indexof.html">uim.core.containers.sequential.arrays.indexof</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/insert.html">uim.core.containers.sequential.arrays.insert</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/intersect.html">uim.core.containers.sequential.arrays.intersect</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/last.html">uim.core.containers.sequential.arrays.last</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/merge.html">uim.core.containers.sequential.arrays.merge</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/minmax.html">uim.core.containers.sequential.arrays.minmax</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/move.html">uim.core.containers.sequential.arrays.move</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/nat.html">uim.core.containers.sequential.arrays.nat</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/pairs.html">uim.core.containers.sequential.arrays.pairs</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/partition.html">uim.core.containers.sequential.arrays.partition</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/pick.html">uim.core.containers.sequential.arrays.pick</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/positions.html">uim.core.containers.sequential.arrays.positions</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/remove.html">uim.core.containers.sequential.arrays.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/replace.html">uim.core.containers.sequential.arrays.replace</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/rest.html">uim.core.containers.sequential.arrays.rest</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/reverse.html">uim.core.containers.sequential.arrays.reverse</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/rotate.html">uim.core.containers.sequential.arrays.rotate</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/sample.html">uim.core.containers.sequential.arrays.sample</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/shift.html">uim.core.containers.sequential.arrays.shift</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/shuffle.html">uim.core.containers.sequential.arrays.shuffle</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/size.html">uim.core.containers.sequential.arrays.size</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/sorting.html">uim.core.containers.sequential.arrays.sorting</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/split.html">uim.core.containers.sequential.arrays.split</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/unique.html">uim.core.containers.sequential.arrays.unique</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/unzip.html">uim.core.containers.sequential.arrays.unzip</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/without.html">uim.core.containers.sequential.arrays.without</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays/zip.html">uim.core.containers.sequential.arrays.zip</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential/arrays.html">uim.core.containers.sequential.arrays</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/associative.html">uim.core.containers.associative</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers/sequential.html">uim.core.containers.sequential</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/classes/general.html">uim.core.datatypes.classes.general</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/datetimes/timestamp.html">uim.core.datatypes.datetimes.timestamp</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/doubles/fuzzy.html">uim.core.datatypes.doubles.fuzzy</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/files/compare.html">uim.core.datatypes.files.compare</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/arrays/count.html">uim.core.datatypes.jsons.types.arrays.count</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/arrays/filter.html">uim.core.datatypes.jsons.types.arrays.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/arrays/get.html">uim.core.datatypes.jsons.types.arrays.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/arrays/has.html">uim.core.datatypes.jsons.types.arrays.has</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/arrays/remove.html">uim.core.datatypes.jsons.types.arrays.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/arrays/typecheck.html">uim.core.datatypes.jsons.types.arrays.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans/convert.html">uim.core.datatypes.jsons.types.booleans.convert</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans/count.html">uim.core.datatypes.jsons.types.booleans.count</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans/filter.html">uim.core.datatypes.jsons.types.booleans.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans/get.html">uim.core.datatypes.jsons.types.booleans.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans/has.html">uim.core.datatypes.jsons.types.booleans.has</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans/remove.html">uim.core.datatypes.jsons.types.booleans.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans/typecheck.html">uim.core.datatypes.jsons.types.booleans.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/doubles/get.html">uim.core.datatypes.jsons.types.doubles.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/floats/count.html">uim.core.datatypes.jsons.types.floats.count</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/floats/filter.html">uim.core.datatypes.jsons.types.floats.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/floats/get.html">uim.core.datatypes.jsons.types.floats.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/floats/remove.html">uim.core.datatypes.jsons.types.floats.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/floats/typecheck.html">uim.core.datatypes.jsons.types.floats.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/integers/filter.html">uim.core.datatypes.jsons.types.integers.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/integers/get.html">uim.core.datatypes.jsons.types.integers.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/integers/remove.html">uim.core.datatypes.jsons.types.integers.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/integers/typecheck.html">uim.core.datatypes.jsons.types.integers.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/nulls/remove.html">uim.core.datatypes.jsons.types.nulls.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/nulls/typecheck.html">uim.core.datatypes.jsons.types.nulls.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/numbers/remove.html">uim.core.datatypes.jsons.types.numbers.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/numbers/typecheck.html">uim.core.datatypes.jsons.types.numbers.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/objects/filter.html">uim.core.datatypes.jsons.types.objects.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/objects/remove.html">uim.core.datatypes.jsons.types.objects.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/objects/typecheck.html">uim.core.datatypes.jsons.types.objects.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/scalars/remove.html">uim.core.datatypes.jsons.types.scalars.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/scalars/typecheck.html">uim.core.datatypes.jsons.types.scalars.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/strings/filter.html">uim.core.datatypes.jsons.types.strings.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/strings/get.html">uim.core.datatypes.jsons.types.strings.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/strings/remove.html">uim.core.datatypes.jsons.types.strings.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/strings/typecheck.html">uim.core.datatypes.jsons.types.strings.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/undefineds/remove.html">uim.core.datatypes.jsons.types.undefineds.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/undefineds/typecheck.html">uim.core.datatypes.jsons.types.undefineds.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/uuids/filter.html">uim.core.datatypes.jsons.types.uuids.filter</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/uuids/get.html">uim.core.datatypes.jsons.types.uuids.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/uuids/remove.html">uim.core.datatypes.jsons.types.uuids.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/uuids/typecheck.html">uim.core.datatypes.jsons.types.uuids.typecheck</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/arrays.html">uim.core.datatypes.jsons.types.arrays</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/booleans.html">uim.core.datatypes.jsons.types.booleans</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/doubles.html">uim.core.datatypes.jsons.types.doubles</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/floats.html">uim.core.datatypes.jsons.types.floats</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/integers.html">uim.core.datatypes.jsons.types.integers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/nulls.html">uim.core.datatypes.jsons.types.nulls</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/numbers.html">uim.core.datatypes.jsons.types.numbers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/objects.html">uim.core.datatypes.jsons.types.objects</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/scalars.html">uim.core.datatypes.jsons.types.scalars</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/strings.html">uim.core.datatypes.jsons.types.strings</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/undefineds.html">uim.core.datatypes.jsons.types.undefineds</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types/uuids.html">uim.core.datatypes.jsons.types.uuids</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/change.html">uim.core.datatypes.jsons.change</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/check.html">uim.core.datatypes.jsons.check</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/convert.html">uim.core.datatypes.jsons.convert</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/count.html">uim.core.datatypes.jsons.count</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/create.html">uim.core.datatypes.jsons.create</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/has.html">uim.core.datatypes.jsons.has</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/last.html">uim.core.datatypes.jsons.last</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/parse.html">uim.core.datatypes.jsons.parse</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/remove.html">uim.core.datatypes.jsons.remove</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/set.html">uim.core.datatypes.jsons.set</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/types.html">uim.core.datatypes.jsons.types</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons/values.html">uim.core.datatypes.jsons.values</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/bind.html">uim.core.datatypes.strings.bind</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/camelize.html">uim.core.datatypes.strings.camelize</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/capitalize.html">uim.core.datatypes.strings.capitalize</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/classify.html">uim.core.datatypes.strings.classify</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/convert.html">uim.core.datatypes.strings.convert</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/delimit.html">uim.core.datatypes.strings.delimit</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/endswith.html">uim.core.datatypes.strings.endswith</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/humanize.html">uim.core.datatypes.strings.humanize</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/lower.html">uim.core.datatypes.strings.lower</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/md5.html">uim.core.datatypes.strings.md5</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/pascalize.html">uim.core.datatypes.strings.pascalize</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/pluralize.html">uim.core.datatypes.strings.pluralize</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/singularize.html">uim.core.datatypes.strings.singularize</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/startswith.html">uim.core.datatypes.strings.startswith</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/striptext.html">uim.core.datatypes.strings.striptext</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/tableize.html">uim.core.datatypes.strings.tableize</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/underscore.html">uim.core.datatypes.strings.underscore</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings/upper.html">uim.core.datatypes.strings.upper</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/uuids/convert.html">uim.core.datatypes.uuids.convert</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/uuids/nulls.html">uim.core.datatypes.uuids.nulls</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/booleans.html">uim.core.datatypes.booleans</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/bsons.html">uim.core.datatypes.bsons</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/classes.html">uim.core.datatypes.classes</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/colors.html">uim.core.datatypes.colors</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/datetimes.html">uim.core.datatypes.datetimes</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/doubles.html">uim.core.datatypes.doubles</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/files.html">uim.core.datatypes.files</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/geo.html">uim.core.datatypes.geo</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/helpers.html">uim.core.datatypes.helpers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/jsons.html">uim.core.datatypes.jsons</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/longs.html">uim.core.datatypes.longs</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/mixins.html">uim.core.datatypes.mixins</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/nulls.html">uim.core.datatypes.nulls</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/strings.html">uim.core.datatypes.strings</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes/uuids.html">uim.core.datatypes.uuids</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/enumerations/enumerations.html">uim.core.enumerations.enumerations</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/html/escape.html">uim.core.html.escape</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/logging/loglevel.html">uim.core.logging.loglevel</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/mixins/properties.html">uim.core.mixins.properties</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/tests/asserts.html">uim.core.tests.asserts</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/constants.html">uim.core.constants</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/containers.html">uim.core.containers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/datatypes.html">uim.core.datatypes</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/enumerations.html">uim.core.enumerations</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/helpers.html">uim.core.helpers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/logging.html">uim.core.logging</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/mixins.html">uim.core.mixins</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/paths.html">uim.core.paths</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core/tests.html">uim.core.tests</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/core.html">uim.core</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			</table>
+			<footer>
+				<p class="faint">Generated using the DDOX documentation generator</p>
+			</footer>
+		</div>
+	</body>
+</html>

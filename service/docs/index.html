@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8"/>
+		<title>API documentation</title>
+		<link rel="stylesheet" type="text/css" href="./styles/ddox.css"/>
+		<link rel="stylesheet" href="./prettify/prettify.css" type="text/css"/>
+		<script type="text/javascript" src="./scripts/jquery.js">/**/</script><script type="text/javascript" src="./scripts/ddox.js">/**/</script>
+	</head>
+	<body onload="setupDdox();">
+		<nav id="main-nav">
+			<noscript>
+				<p style="color: red">The search functionality needs JavaScript enabled</p>
+			</noscript>
+			<div id="symbolSearchPane" style="display: none">
+				<form action="#" method="GET">
+					<input id="symbolSearch" type="text" name="q" placeholder="Search for symbols" autocomplete="off" onchange="performSymbolSearch(40);" onkeypress="this.onchange();" onpaste="this.onchange();" oninput="this.onchange();"/>
+				</form>
+				<ul id="symbolSearchResults" class="symbolList" style="display: none"></ul><script type="application/javascript" src="./symbols.js"></script><script type="application/javascript">var symbolSearchRootDir = "./";
+$('#symbolSearchPane').show();</script>
+			</div>
+			<ul class="tree-view">
+				<li class="tree-view ">
+					<div class="package ">uim
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service.html">service</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/application.html">application</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/application/services.html">services</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/application/services/documents.html">documents</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/application/usecases.html">usecases</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/application/usecases/mix.html">mix</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/application/usecases/result.html">result</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/application/usecases/test.html">test</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/application/usecases/usecase.html">usecase</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/application/dto.html">dto</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">authorization
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/authorization/stores.html">stores</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/authorization/stores/id.html">id</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/id/file.html">file</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/id/memory.html">memory</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/id/mongo.html">mongo</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/authorization/stores/tenant.html">tenant</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/tenant/file.html">file</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/tenant/memory.html">memory</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/tenant/mongo.html">mongo</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/tenant/store.html">store</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/authorization/stores/store.html">store</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/classes.html">classes</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/classes/entities.html">entities</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/entities/entity.html">entity</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/entities/tenant.html">tenant</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/classes/stores.html">stores</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/stores/engines.html">engines</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/stores/store.html">store</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/classes/tenants.html">tenants</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/controller.html">controller</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/memory.html">memory</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/middleware.html">middleware</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/mongo.html">mongo</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/postgres.html">postgres</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/redis.html">redis</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/repository.html">repository</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/tenants/tenant.html">tenant</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/config.html">config</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/server.html">server</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/classes/service.html">service</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/domain.html">domain</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/domain/entities.html">entities</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/entities/tenant.html">tenant</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">enumerations
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/enumerations/alertseverity.html">alertseverity</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/enumerations/authmethod.html">authmethod</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/enumerations/httpmethod.html">httpmethod</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/enumerations/logginglevel.html">logginglevel</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/enumerations/persistencetype.html">persistencetype</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/enumerations/sso.html">sso</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/domain/ports.html">ports</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/domain/ports/repositories.html">repositories</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/ports/repositories/id.html">id</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/ports/repositories/repository.html">repository</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/ports/repositories/tenant.html">tenant</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/ports/stores.html">stores</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/exceptions.html">exceptions</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/domain/types.html">types</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/exceptions.html">exceptions</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/exceptions/authorization.html">authorization</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/exceptions/configuration.html">configuration</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/exceptions/exception.html">exception</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/exceptions/validation.html">validation</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/helpers.html">helpers</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/contains.html">contains</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/convert.html">convert</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/factory.html">factory</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/get.html">get</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/helper.html">helper</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/json.html">json</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/json_utils.html">json_utils</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/network.html">network</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/optional.html">optional</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/read.html">read</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/registry.html">registry</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/required.html">required</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/set.html">set</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/helpers/validate.html">validate</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/i18n.html">i18n</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/i18n/interfaces.html">interfaces</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/i18n/translator.html">translator</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/infrastructure.html">infrastructure</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/infrastructure/configuration.html">configuration</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/infrastructure/configuration/loader.html">loader</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/infrastructure/integrations.html">integrations</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/infrastructure/integrations/integration.html">integration</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/infrastructure/logging.html">logging</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/infrastructure/logging/structured.html">structured</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/infrastructure/security.html">security</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/infrastructure/security/context.html">context</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/infrastructure/security/rs256.html">rs256</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/interfaces.html">interfaces</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/interfaces/stores.html">stores</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/stores/entity.html">entity</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/stores/id.html">id</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/stores/tenant.html">tenant</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/config.html">config</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/entity.html">entity</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/server.html">server</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/service.html">service</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/tenant.html">tenant</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/interfaces/usecase.html">usecase</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/mixins.html">mixins</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/mixins/entities.html">entities</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/entities/tenant.html">tenant</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/config.html">config</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/enumerations.html">enumerations</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/handler.html">handler</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/imports.html">imports</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/obj.html">obj</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/repositories.html">repositories</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/server.html">server</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/service.html">service</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/mixins/store.html">store</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/persistence.html">persistence</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/persistence/repositories.html">repositories</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/persistence/repositories/repository.html">repository</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/persistence/storages.html">storages</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/persistence/storages/documents.html">documents</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/persistence/storages/documents/file.html">file</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/persistence/storages/documents/memory.html">memory</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/persistence/storages/id.html">id</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/ports.html">ports</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/ports/repositories.html">repositories</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/ports/repositories/repository.html">repository</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/ports/services.html">services</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/ports/services/context.html">context</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/ports/services/entitysets.html">entitysets</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/ports/storages.html">storages</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/ports/storages/documents.html">documents</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/ports/storages/entity.html">entity</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/ports/storages/id.html">id</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/ports/storages/tenant.html">tenant</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation.html">presentation</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/cli.html">cli</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/cli/app.html">app</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/cli/args.html">args</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/cli/entities.html">entities</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/cli/table.html">table</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/gui.html">gui</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/gui/browser.html">browser</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">http
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/http/controllers.html">controllers</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/controllers/controller.html">controller</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/controllers/crud.html">crud</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/controllers/health.html">health</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/controllers/manage.html">manage</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/controllers/response.html">response</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">helpers
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/http/helpers/errors.html">errors</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/errors/error.html">error</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/http/helpers/http.html">http</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/http/client.html">client</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/http/request.html">request</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/http/response.html">response</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/http/router.html">router</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/http/server.html">server</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/http/helpers/json.html">json</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/json/reader.html">reader</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/http/helpers/uuid.html">uuid</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/http/helpers/uuid/id.html">id</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/odata.html">odata</a>
+					</div>
+			<ul class="tree-view">
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/odata/v2.html">v2</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v2/edm.html">edm</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v2/enumerations.html">enumerations</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v2/payload.html">payload</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v2/service.html">service</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v2/uri.html">uri</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/odata/v4.html">v4</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v4/edm.html">edm</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v4/enumerations.html">enumerations</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v4/payload.html">payload</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v4/service.html">service</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/v4/uri.html">uri</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/batch.html">batch</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/controller.html">controller</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/engine.html">engine</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/metadata.html">metadata</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/model.html">model</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/query.html">query</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/resource.html">resource</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/odata/values.html">values</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/tcp.html">tcp</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/tcp/controller.html">controller</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/tcp/interfaces.html">interfaces</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/tcp/message.html">message</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/unix.html">unix</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/unix/controller.html">controller</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/unix/interfaces.html">interfaces</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/unix/message.html">message</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/unix/server.html">server</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/presentation/web.html">web</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/web/controllers.html">controllers</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/web/helpers.html">helpers</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/web/views.html">views</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/grpc.html">grpc</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/presentation/rest.html">rest</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li class="tree-view collapsed">
+					<div class="package ">
+						<a href="./uim/service/tests.html">tests</a>
+					</div>
+			<ul class="tree-view">
+				<li>
+					<div class="module ">
+						<a href="./uim/service/tests/repositories.html">repositories</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/config.html">config</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/loggers.html">loggers</a>
+					</div>
+				</li>
+				<li>
+					<div class="module ">
+						<a href="./uim/service/vibeservice.html">vibeservice</a>
+					</div>
+				</li>
+			</ul>
+				</li>
+			</ul>
+				</li>
+			</ul>
+		</nav>
+		<div id="main-contents">
+			<h1>API documentation</h1>
+			<table>
+				<col class="caption"/>
+				<tr>
+					<th>Module</th><th>Description</th>
+				</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/services/documents.html">uim.service.application.services.documents</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/usecases/mix.html">uim.service.application.usecases.mix</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/usecases/result.html">uim.service.application.usecases.result</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/usecases/test.html">uim.service.application.usecases.test</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/usecases/usecase.html">uim.service.application.usecases.usecase</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/dto.html">uim.service.application.dto</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/services.html">uim.service.application.services</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application/usecases.html">uim.service.application.usecases</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/id/file.html">uim.service.authorization.stores.id.file</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">id<wbr/></span><span class="pun">.</span><span class="pln">file</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/id/memory.html">uim.service.authorization.stores.id.memory</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">id<wbr/></span><span class="pun">.</span><span class="pln">memory</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/id/mongo.html">uim.service.authorization.stores.id.mongo</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">id<wbr/></span><span class="pun">.</span><span class="pln">mongo</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/tenant/file.html">uim.service.authorization.stores.tenant.file</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">tenant<wbr/></span><span class="pun">.</span><span class="pln">file</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/tenant/memory.html">uim.service.authorization.stores.tenant.memory</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">tenant<wbr/></span><span class="pun">.</span><span class="pln">memory</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/tenant/mongo.html">uim.service.authorization.stores.tenant.mongo</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">tenant<wbr/></span><span class="pun">.</span><span class="pln">mongo</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/tenant/store.html">uim.service.authorization.stores.tenant.store</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">tenant<wbr/></span><span class="pun">.</span><span class="pln">store</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/id.html">uim.service.authorization.stores.id</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><a href="./uim/service/persistence/storages/id.html"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">id</span></a></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/store.html">uim.service.authorization.stores.store</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">store</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores/tenant.html">uim.service.authorization.stores.tenant</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">tenant</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/authorization/stores.html">uim.service.authorization.stores</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><a href="./uim/service/persistence/storages.html"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">persistence<wbr/></span><span class="pun">.</span><span class="pln">storages</span></a></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/entities/entity.html">uim.service.classes.entities.entity</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/entities/tenant.html">uim.service.classes.entities.tenant</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/stores/engines.html">uim.service.classes.stores.engines</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/stores/store.html">uim.service.classes.stores.store</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/controller.html">uim.service.classes.tenants.controller</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/memory.html">uim.service.classes.tenants.memory</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/middleware.html">uim.service.classes.tenants.middleware</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/mongo.html">uim.service.classes.tenants.mongo</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/postgres.html">uim.service.classes.tenants.postgres</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/redis.html">uim.service.classes.tenants.redis</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/repository.html">uim.service.classes.tenants.repository</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants/tenant.html">uim.service.classes.tenants.tenant</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/config.html">uim.service.classes.config</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/entities.html">uim.service.classes.entities</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/server.html">uim.service.classes.server</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/service.html">uim.service.classes.service</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/stores.html">uim.service.classes.stores</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes/tenants.html">uim.service.classes.tenants</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/entities/tenant.html">uim.service.domain.entities.tenant</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/enumerations/alertseverity.html">uim.service.domain.enumerations.alertseverity</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/enumerations/authmethod.html">uim.service.domain.enumerations.authmethod</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/enumerations/httpmethod.html">uim.service.domain.enumerations.httpmethod</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/enumerations/logginglevel.html">uim.service.domain.enumerations.logginglevel</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/enumerations/persistencetype.html">uim.service.domain.enumerations.persistencetype</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/enumerations/sso.html">uim.service.domain.enumerations.sso</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/ports/repositories/id.html">uim.service.domain.ports.repositories.id</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">ports<wbr/></span><span class="pun">.</span><span class="pln">repositories<wbr/></span><span class="pun">.</span><span class="pln">id</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/ports/repositories/repository.html">uim.service.domain.ports.repositories.repository</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><a href="./uim/service/ports/repositories/repository.html"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">ports<wbr/></span><span class="pun">.</span><span class="pln">repositories<wbr/></span><span class="pun">.</span><span class="pln">repository</span></a></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/ports/repositories/tenant.html">uim.service.domain.ports.repositories.tenant</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">ports<wbr/></span><span class="pun">.</span><span class="pln">repositories<wbr/></span><span class="pun">.</span><span class="pln">tenant</span></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/ports/repositories.html">uim.service.domain.ports.repositories</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/ports/stores.html">uim.service.domain.ports.stores</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/entities.html">uim.service.domain.entities</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/exceptions.html">uim.service.domain.exceptions</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/ports.html">uim.service.domain.ports</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain/types.html">uim.service.domain.types</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/exceptions/authorization.html">uim.service.exceptions.authorization</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/exceptions/configuration.html">uim.service.exceptions.configuration</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/exceptions/exception.html">uim.service.exceptions.exception</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/exceptions/validation.html">uim.service.exceptions.validation</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/contains.html">uim.service.helpers.contains</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/convert.html">uim.service.helpers.convert</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/factory.html">uim.service.helpers.factory</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/get.html">uim.service.helpers.get</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/helper.html">uim.service.helpers.helper</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/json.html">uim.service.helpers.json</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/json_utils.html">uim.service.helpers.json_utils</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/network.html">uim.service.helpers.network</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/optional.html">uim.service.helpers.optional</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/read.html">uim.service.helpers.read</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/registry.html">uim.service.helpers.registry</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/required.html">uim.service.helpers.required</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/set.html">uim.service.helpers.set</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers/validate.html">uim.service.helpers.validate</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/i18n/interfaces.html">uim.service.i18n.interfaces</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/i18n/translator.html">uim.service.i18n.translator</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/configuration/loader.html">uim.service.infrastructure.configuration.loader</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/integrations/integration.html">uim.service.infrastructure.integrations.integration</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/logging/structured.html">uim.service.infrastructure.logging.structured</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/security/context.html">uim.service.infrastructure.security.context</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/security/rs256.html">uim.service.infrastructure.security.rs256</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/configuration.html">uim.service.infrastructure.configuration</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/integrations.html">uim.service.infrastructure.integrations</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/logging.html">uim.service.infrastructure.logging</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure/security.html">uim.service.infrastructure.security</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/stores/entity.html">uim.service.interfaces.stores.entity</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><a href="./uim/service/ports/storages/entity.html"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">ports<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">entity</span></a></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/stores/id.html">uim.service.interfaces.stores.id</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><a href="./uim/service/ports/storages/id.html"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">ports<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">id</span></a></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/stores/tenant.html">uim.service.interfaces.stores.tenant</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><a href="./uim/service/ports/storages/tenant.html"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">ports<wbr/></span><span class="pun">.</span><span class="pln">storages<wbr/></span><span class="pun">.</span><span class="pln">tenant</span></a></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/config.html">uim.service.interfaces.config</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/entity.html">uim.service.interfaces.entity</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/server.html">uim.service.interfaces.server</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/service.html">uim.service.interfaces.service</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/stores.html">uim.service.interfaces.stores</a>
+				</td>
+				<td>
+					Deprecated location — kept for source compatibility. Use <code class="lang-d"><a href="./uim/service/ports/storages.html"><span class="pln">uim<wbr/></span><span class="pun">.</span><span class="pln">service<wbr/></span><span class="pun">.</span><span class="pln">ports<wbr/></span><span class="pun">.</span><span class="pln">storages</span></a></code>.
+
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/tenant.html">uim.service.interfaces.tenant</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces/usecase.html">uim.service.interfaces.usecase</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/entities/tenant.html">uim.service.mixins.entities.tenant</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/config.html">uim.service.mixins.config</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/entities.html">uim.service.mixins.entities</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/enumerations.html">uim.service.mixins.enumerations</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/handler.html">uim.service.mixins.handler</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/imports.html">uim.service.mixins.imports</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/obj.html">uim.service.mixins.obj</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/repositories.html">uim.service.mixins.repositories</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/server.html">uim.service.mixins.server</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/service.html">uim.service.mixins.service</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins/store.html">uim.service.mixins.store</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence/repositories/repository.html">uim.service.persistence.repositories.repository</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence/storages/documents/file.html">uim.service.persistence.storages.documents.file</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence/storages/documents/memory.html">uim.service.persistence.storages.documents.memory</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence/storages/documents.html">uim.service.persistence.storages.documents</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence/storages/id.html">uim.service.persistence.storages.id</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence/repositories.html">uim.service.persistence.repositories</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence/storages.html">uim.service.persistence.storages</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/repositories/repository.html">uim.service.ports.repositories.repository</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/services/context.html">uim.service.ports.services.context</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/services/entitysets.html">uim.service.ports.services.entitysets</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/storages/documents.html">uim.service.ports.storages.documents</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/storages/entity.html">uim.service.ports.storages.entity</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/storages/id.html">uim.service.ports.storages.id</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/storages/tenant.html">uim.service.ports.storages.tenant</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/repositories.html">uim.service.ports.repositories</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/services.html">uim.service.ports.services</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports/storages.html">uim.service.ports.storages</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/cli/app.html">uim.service.presentation.cli.app</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/cli/args.html">uim.service.presentation.cli.args</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/cli/entities.html">uim.service.presentation.cli.entities</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/cli/table.html">uim.service.presentation.cli.table</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/gui/browser.html">uim.service.presentation.gui.browser</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/controllers/controller.html">uim.service.presentation.http.controllers.controller</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/controllers/crud.html">uim.service.presentation.http.controllers.crud</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/controllers/health.html">uim.service.presentation.http.controllers.health</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/controllers/manage.html">uim.service.presentation.http.controllers.manage</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/controllers/response.html">uim.service.presentation.http.controllers.response</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/errors/error.html">uim.service.presentation.http.helpers.errors.error</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/http/client.html">uim.service.presentation.http.helpers.http.client</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/http/request.html">uim.service.presentation.http.helpers.http.request</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/http/response.html">uim.service.presentation.http.helpers.http.response</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/http/router.html">uim.service.presentation.http.helpers.http.router</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/http/server.html">uim.service.presentation.http.helpers.http.server</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/json/reader.html">uim.service.presentation.http.helpers.json.reader</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/uuid/id.html">uim.service.presentation.http.helpers.uuid.id</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/errors.html">uim.service.presentation.http.helpers.errors</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/http.html">uim.service.presentation.http.helpers.http</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/json.html">uim.service.presentation.http.helpers.json</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/helpers/uuid.html">uim.service.presentation.http.helpers.uuid</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/http/controllers.html">uim.service.presentation.http.controllers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v2/edm.html">uim.service.presentation.odata.v2.edm</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v2/enumerations.html">uim.service.presentation.odata.v2.enumerations</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v2/payload.html">uim.service.presentation.odata.v2.payload</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v2/service.html">uim.service.presentation.odata.v2.service</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v2/uri.html">uim.service.presentation.odata.v2.uri</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v4/edm.html">uim.service.presentation.odata.v4.edm</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v4/enumerations.html">uim.service.presentation.odata.v4.enumerations</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v4/payload.html">uim.service.presentation.odata.v4.payload</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v4/service.html">uim.service.presentation.odata.v4.service</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v4/uri.html">uim.service.presentation.odata.v4.uri</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/batch.html">uim.service.presentation.odata.batch</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/controller.html">uim.service.presentation.odata.controller</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/engine.html">uim.service.presentation.odata.engine</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/metadata.html">uim.service.presentation.odata.metadata</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/model.html">uim.service.presentation.odata.model</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/query.html">uim.service.presentation.odata.query</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/resource.html">uim.service.presentation.odata.resource</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v2.html">uim.service.presentation.odata.v2</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/v4.html">uim.service.presentation.odata.v4</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata/values.html">uim.service.presentation.odata.values</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/tcp/controller.html">uim.service.presentation.tcp.controller</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/tcp/interfaces.html">uim.service.presentation.tcp.interfaces</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/tcp/message.html">uim.service.presentation.tcp.message</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/unix/controller.html">uim.service.presentation.unix.controller</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/unix/interfaces.html">uim.service.presentation.unix.interfaces</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/unix/message.html">uim.service.presentation.unix.message</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/unix/server.html">uim.service.presentation.unix.server</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/web/controllers.html">uim.service.presentation.web.controllers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/web/helpers.html">uim.service.presentation.web.helpers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/web/views.html">uim.service.presentation.web.views</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/cli.html">uim.service.presentation.cli</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/grpc.html">uim.service.presentation.grpc</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/gui.html">uim.service.presentation.gui</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/odata.html">uim.service.presentation.odata</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/rest.html">uim.service.presentation.rest</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/tcp.html">uim.service.presentation.tcp</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/unix.html">uim.service.presentation.unix</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation/web.html">uim.service.presentation.web</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/tests/repositories.html">uim.service.tests.repositories</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/application.html">uim.service.application</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/classes.html">uim.service.classes</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/config.html">uim.service.config</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/domain.html">uim.service.domain</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/exceptions.html">uim.service.exceptions</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/helpers.html">uim.service.helpers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/i18n.html">uim.service.i18n</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/infrastructure.html">uim.service.infrastructure</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/interfaces.html">uim.service.interfaces</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/loggers.html">uim.service.loggers</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/mixins.html">uim.service.mixins</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/persistence.html">uim.service.persistence</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/ports.html">uim.service.ports</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/presentation.html">uim.service.presentation</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/tests.html">uim.service.tests</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service/vibeservice.html">uim.service.vibeservice</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<a href="./uim/service.html">uim.service</a>
+				</td>
+				<td>
+					
+				</td>
+			</tr>
+			</table>
+			<footer>
+				<p class="faint">Generated using the DDOX documentation generator</p>
+			</footer>
+		</div>
+	</body>
+</html>

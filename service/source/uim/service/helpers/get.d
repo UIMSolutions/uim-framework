@@ -40,7 +40,7 @@ size_t getSize(Json json, size_t defaultValue = 0) {
 // #endregion getSize
 
 TenantId getTenantId(Json json, string key) {
-  return TenantId(key in json && json[key].isString ? json[key].get!string : "");
+  return serviceIdFromText!TenantId(key in json && json[key].isString ? json[key].get!string : "");
 }
 
 bool hasTenantId(HTTPServerRequest req) {
@@ -49,12 +49,12 @@ bool hasTenantId(HTTPServerRequest req) {
 }
 
 TenantId getTenantId(HTTPServerRequest req) {
-  if (req is null) return TenantId("");
-  return TenantId(req.headers.get("X-Tenant-Id", ""));
+  if (req is null) return serviceIdFromText!TenantId("");
+  return serviceIdFromText!TenantId(req.headers.get("X-Tenant-Id", ""));
 }
 
 UserId getUserId(Json json, string key) {
-  return UserId(key in json && json[key].isString ? json[key].get!string : "");
+  return serviceIdFromText!UserId(key in json && json[key].isString ? json[key].get!string : "");
 }
 
 bool hasUserId(HTTPServerRequest req) {
@@ -63,12 +63,12 @@ bool hasUserId(HTTPServerRequest req) {
 }
 
 UserId getUserId(HTTPServerRequest req) {
-  if (req is null) return UserId("");
-  return UserId(req.headers.get("X-User-Id", ""));
+  if (req is null) return serviceIdFromText!UserId("");
+  return serviceIdFromText!UserId(req.headers.get("X-User-Id", ""));
 }
 
 ConnectionId getConnectionId(Json json, string key) {
-  return ConnectionId(key in json && json[key].isString ? json[key].get!string : "");
+  return serviceIdFromText!ConnectionId(key in json && json[key].isString ? json[key].get!string : "");
 }
 
 bool hasConnectionId(HTTPServerRequest req) {
@@ -77,6 +77,13 @@ bool hasConnectionId(HTTPServerRequest req) {
 }
 
 ConnectionId getConnectionId(HTTPServerRequest req) {
-  if (req is null) return ConnectionId("");
-  return ConnectionId(req.headers.get("X-Connection-Id", ""));
+  if (req is null) return serviceIdFromText!ConnectionId("");
+  return serviceIdFromText!ConnectionId(req.headers.get("X-Connection-Id", ""));
+}
+
+@safe unittest {
+  auto missing = getTenantId(Json.emptyObject, "tenantId");
+  assert(!missing.isAssigned);
+  auto present = getTenantId(Json(["tenantId": Json("0007")]), "tenantId");
+  assert(present.isAssigned && present.value == "0007");
 }

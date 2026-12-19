@@ -21,7 +21,7 @@ abstract class ControllerTestBase {
      */
     protected HTTPServerRequest createMockRequest(string method = "GET", 
         string url = "/api/v1/application-vulnerability/test", 
-        TenantId tenantId = "test-tenant", 
+        TenantId tenantId = serviceIdFromText!TenantId("test-tenant"), 
         Json data = Json.undefined
     ) {
         // Using vibe.d's testing utility to create a request without a server.

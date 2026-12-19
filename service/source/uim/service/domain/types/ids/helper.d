@@ -11,15 +11,31 @@ mixin(ShowModule!());
 
 @safe:
 
+/// Legacy service input boundary: absent text maps to an unassigned ID.
+/// Nonempty text is constructed by the canonical Foundation value factory.
+T serviceIdFromText(T)(string text) if (is(T.Representation == string)) {
+    return text.length == 0 ? T.init : T.fromValue(text);
+}
+
+unittest {
+    assert(!serviceIdFromText!TenantId("").isAssigned);
+    assert(serviceIdFromText!TenantId("0001").value == "0001");
+}
+
 bool hasId(T)(T[] ids, T id)
     => ids.canFind(id);
 
 bool hasId(T)(string[] ids, T id)
-    => ids.canFind(id.value);
+{
+    static if (__traits(hasMember, T, "isAssigned"))
+        return ids.canFind(id.isAssigned ? id.value : "");
+    else
+        return ids.canFind(id.value);
+}
 
 ///
 unittest {
     ApplicationId[] appIds = toApplicationId(["1", "2", "3"]);
-    assert(hasId(appIds, ApplicationId("1")));
-    assert(!hasId(appIds, ApplicationId("4")));
+    assert(hasId(appIds, serviceIdFromText!ApplicationId("1")));
+    assert(!hasId(appIds, serviceIdFromText!ApplicationId("4")));
 }

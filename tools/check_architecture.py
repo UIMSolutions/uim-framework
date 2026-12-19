@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Check repository-level architecture contracts without resolving DUB."""
 import re
+import json
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "ededb0c9518836f70333ca8b211225375367c756"
+PIN = "ef2debd9915ac5094a03e9930c3c44f637f25996"
 FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
 VIBE_D_CONSTRAINT = "~>0.10.7"
 
@@ -65,6 +66,14 @@ def check_manifests(root):
     if not {"", "core"}.issubset(vibe_packages):
         raise ValueError("vibe-d must be declared in root and core")
     check_graph(graph)
+    # DUB can prefer an old saved selection to the manifest pin.
+    for package in [""] + packages:
+        lock = root / package / "dub.selections.json"
+        if lock.is_file():
+            selected = json.loads(lock.read_text(encoding="utf-8")).get("versions", {}).get("uim-foundation")
+            if selected is not None and (not isinstance(selected, dict) or
+                    selected.get("version") != PIN or selected.get("repository") != FOUNDATION_URL):
+                raise ValueError("stale Foundation selection: " + str(lock.relative_to(root)))
     if len(owners) != 1:
         raise ValueError("expected exactly one direct Foundation dependency")
     package, name, attrs = owners[0]
@@ -91,6 +100,10 @@ FOUNDATION_FACADES = {
     "booleans/translate": "617bb1b4e70486b6b90559f0d89ad0c0b0638edd",
     "uuids/convert": "88f4f5344b4ff8020d8274518b4705eec6e31e27",
     "uuids/nulls": "bc4e277726eb03e67fb4d3faa206f0dca9c179ea",
+    "nulls": "af504b0bb7236535d20e5e46550bcead5562f07c",
+    "strings/capitalize": "da4f1d9397f5f2bf0ff292e1e58f9a4db4bc528d",
+    "strings/delimit": "e3029dd202191fb55d4fde87086a1dbe7e3b95f7",
+    "strings/lower": "8a7c727f06d8d3c17189447b89d05e541d6aa543",
 }
 
 def check_foundation_facades(root):

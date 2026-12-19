@@ -1,5 +1,6 @@
 module uim.service.persistence.storages.tenant.memory;
 
+import uim.foundation.core.datatypes.identifiers.typed : StringId;
 import uim.service;
 
 mixin(ShowModule!());
@@ -134,9 +135,7 @@ class TenantStore(TEntity, TId) : ITenantStore!(TEntity, TId) {
     // #endregion remove
 }
 
-struct TestEntityId {
-    mixin(IdStringTemplate);
-}
+alias TestEntityId = StringId!"TestEntity";
 struct TestEntity {
     mixin TenantEntity!TestEntityId;
     string displayName;
@@ -145,10 +144,10 @@ struct TestEntity {
 unittest {
     auto store = new TenantStore!(TestEntity, TestEntityId)();
 
-    auto tenantId = TenantId("tenant1");
-    auto entity1 = TestEntity(tenantId, TestEntityId("entity1"));
+    auto tenantId = serviceIdFromText!TenantId("tenant1");
+    auto entity1 = TestEntity(tenantId, TestEntityId.fromValue("entity1"));
     entity1.displayName = "Entity 1";
-    auto entity2 = TestEntity(tenantId, TestEntityId("entity2"));
+    auto entity2 = TestEntity(tenantId, TestEntityId.fromValue("entity2"));
     entity2.displayName = "Entity 2";
 
     store.save(entity1);

@@ -5,32 +5,33 @@
 *****************************************************************************************************************/
 module uim.service.domain.types.ids.subaccount;
 
+import uim.foundation.core.datatypes.identifiers.typed;
 import uim.service;
+public import uim.core.datatypes.jsons.convert : toJson;
 
 mixin(ShowModule!());
 
 @safe:
 
-struct SubaccountId {
-    mixin IdTemplate!SubaccountId;
-}
+
+alias SubaccountId = StringId!"Subaccount";
 
 SubaccountId[] toSubaccountId(string[] ids)
-    => ids.map!SubaccountId.array;
+    => ids.map!(text => serviceIdFromText!SubaccountId(text)).array;
 
 string[] toString(SubaccountId[] ids)
-    => ids.map!"a.value".array;
+    => ids.map!(id => id.isAssigned ? id.value : "").array;
 
 ///
 unittest {
     SubaccountId[] appIds = toSubaccountId(["1", "2", "3"]);
-    assert(hasId(appIds, SubaccountId("1")));
-    assert(!hasId(appIds, SubaccountId("4")));
-    assert(appIds.hasId(SubaccountId("1")));
-    assert(!appIds.hasId(SubaccountId("4")));
+    assert(hasId(appIds, serviceIdFromText!SubaccountId("1")));
+    assert(!hasId(appIds, serviceIdFromText!SubaccountId("4")));
+    assert(appIds.hasId(serviceIdFromText!SubaccountId("1")));
+    assert(!appIds.hasId(serviceIdFromText!SubaccountId("4")));
 
-    assert(hasId(["1", "2", "3"], SubaccountId("1")));
-    assert(!hasId(["1", "2", "3"], SubaccountId("4")));
-    assert(["1", "2", "3"].hasId(SubaccountId("1")));
-    assert(!["1", "2", "3"].hasId(SubaccountId("4")));
+    assert(hasId(["1", "2", "3"], serviceIdFromText!SubaccountId("1")));
+    assert(!hasId(["1", "2", "3"], serviceIdFromText!SubaccountId("4")));
+    assert(["1", "2", "3"].hasId(serviceIdFromText!SubaccountId("1")));
+    assert(!["1", "2", "3"].hasId(serviceIdFromText!SubaccountId("4")));
 }

@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.without;
 
 import uim.core;
+import foundation = uim.foundation.collections.arrays.without;
 
 mixin(ShowModule!());
 
@@ -22,7 +23,7 @@ mixin(ShowModule!());
   *   A new array with all occurrences of `value` removed.
   */
 T[] without(T)(T[] values, T value) {
-  return values.filter!(v => v != value).array;
+  return foundation.without(values, value);
 }
 /// 
 unittest {
@@ -68,7 +69,7 @@ unittest {
   *   A new array with all occurrences of the specified values removed.
   */
 auto withoutMany(T)(T[] values, T[] toRemove) {
-  return values.filter!(v => !(toRemove.hasValue(v))).array;
+  return foundation.withoutMany(values, toRemove);
 }
 ///
 unittest {
