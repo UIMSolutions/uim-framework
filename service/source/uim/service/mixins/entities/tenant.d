@@ -120,28 +120,26 @@ mixin template TenantEntity(TId) {
 
 
 }
-///
-unittest {
-  struct TestId {
+// Module-level fixtures have no captured unittest frame. The shared ID
+// boundary instantiates templates in a different module.
+version (unittest) {
+  private struct LegacyTenantTestId {
     mixin(IdStringTemplate);
   }
 
-  struct TestEntity {
-    mixin TenantEntity!TestId;
+  private struct LegacyTenantTestEntity {
+    mixin TenantEntity!LegacyTenantTestId;
 
     string name;
     string description;
-
-    // this(TenantId tenantId, TestId id, UserId byUser, string name, string description) {
-    //   initEntity(tenantId, id, byUser);
-    //   this.name = name;
-    //   this.description = description;
-    // }
   }
+}
 
+///
+unittest {
   auto tenantId = serviceIdFromText!TenantId("tenant1");
-  auto entity = TestEntity(tenantId);
-  entity.id = TestId("entity1");
+  auto entity = LegacyTenantTestEntity(tenantId);
+  entity.id = LegacyTenantTestId("entity1");
   entity.createdBy = serviceIdFromText!UserId("user1");
   entity.updatedBy = serviceIdFromText!UserId("user1");
   entity.name = "Test Entity";
@@ -164,6 +162,12 @@ unittest {
   assert(json.getString("createdAt") == createdAt.toUTC().toISOExtString());
   assert(json.getString("updatedBy") == "user1");
   assert(json.getString("updatedAt") == updatedAt.toUTC().toISOExtString());
+
+  auto restored = LegacyTenantTestEntity.init;
+  restored.entityFromJson(json);
+  assert(restored.id.value == "entity1");
+  assert(restored.tenantId == tenantId);
+  assert(restored.createdBy.value == "user1");
 }
 
 version (unittest) {
