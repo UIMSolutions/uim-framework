@@ -77,10 +77,26 @@ def check_manifests(root):
     if len(owners) != 1:
         raise ValueError("expected exactly one direct Foundation dependency")
     package, name, attrs = owners[0]
+    attr_pattern = r'([A-Za-z][\w-]*)\s*=\s*"([^"]*)"'
+    pairs = re.findall(attr_pattern, attrs)
     if (package != "core" or name != "uim-foundation" or
-            f'repository="{FOUNDATION_URL}"' not in attrs or
-            f'version="{PIN}"' not in attrs):
+            not re.fullmatch(r"[0-9a-f]{40}", PIN) or
+            len(pairs) != 2 or
+            dict(pairs) != {"repository": FOUNDATION_URL, "version": PIN} or
+            re.sub(attr_pattern, "", attrs).strip()):
         raise ValueError("Foundation must be pinned in core")
+
+
+def check_ecosystem_pin(root):
+    # The pinned independent baseline must match the consumer manifest.
+    # Require the explicit matrix entry; do not accept a moving branch or a
+    # second Foundation entry. The forward canary is a separate workflow.
+    text = (root / ".github/workflows/uim-ecosystem.yml").read_text(encoding="utf-8")
+    entries = re.findall(r"(?m)^[ \t]*- repo: uim-foundation[ \t]*$", text)
+    refs = re.findall(
+        r"(?m)^([ \t]*)- repo: uim-foundation[ \t]*\n\1  ref: ([^\s]+)[ \t]*$", text)
+    if len(entries) != 1 or len(refs) != 1 or refs[0][1] != PIN:
+        raise ValueError("Ecosystem Foundation baseline must match the immutable pin")
 
 
 def generated(path):
@@ -119,6 +135,7 @@ def check_foundation_facades(root):
 
 def main():
     check_manifests(ROOT)
+    check_ecosystem_pin(ROOT)
     check_foundation_facades(ROOT)
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
     bad = [path for path in tracked if path and generated(path)]

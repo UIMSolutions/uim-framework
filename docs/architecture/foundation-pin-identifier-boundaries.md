@@ -1,7 +1,7 @@
 # Synchronizing Foundation and Framework identifier boundaries
 
 Proposed immutable Foundation pin: `ee13b67c164dd9a2cf42f7b632cb096243fe2609`.
-The architecture and ecosystem baseline was `ef2debd9915ac5094a03e9930c3c44f637f25996`; the overlapping PR #26 restored the older `ededb0c9518836f70333ca8b211225375367c756` in `core/dub.sdl`. Align all three declarations.
+The architecture and ecosystem baseline was `ef2debd9915ac5094a03e9930c3c44f637f25996`; the overlapping PR #26 restored the older `ededb0c9518836f70333ca8b211225375367c756` in `core/dub.sdl`. A later main edit switched Core to `~main`; PR #30 restores the previous immutable baseline before this upgrade. Align all three declarations.
 Foundation Main build and documentation workflows passed at this exact revision.
 Nine commits after the previous architecture baseline add migration documentation/tests, stricter typed-ID
 mutation invariants, portable raster storage and synchronous Observer priorities.
@@ -32,3 +32,10 @@ service audit is not proof of external compatibility or ABI stability.
 This integration candidate includes the exact three reviewed facade blobs from string-facade stabilization PR #30. Do not merge before that repair is integrated and the resulting main is revalidated; the overlapping repair diff must then disappear. All public CI,
 clean Git consumer resolution and private candidate gates are required before
 main integration. No release tag or dependency on moving Foundation main.
+
+## Dependency strategy (approved)
+
+- Framework main and releases use the exact 40-character Foundation commit in Core, the architecture check and the pinned Ecosystem baseline.
+- Every pin upgrade is reviewed and tested as a normal PR. The gate rejects moving refs, duplicate pin attributes and mismatched ecosystem pins.
+- The separate `uim-foundation-main` forward-compatibility workflow runs weekly (Monday 03:17 UTC), on demand and when its implementation changes in a PR. It checks out actual Foundation main, records both revisions and substitutes only a local path in an isolated CI checkout. It verifies DUB resolves the checkout rather than a cached or pinned copy, then runs the consumer, aggregate build and service tests.
+- This is an early warning, not release certification. A failed canary does not change the pinned dependency or trigger automatic upgrades. Fix the incompatibility and run the pinned and private exact-candidate gates before any merge.
