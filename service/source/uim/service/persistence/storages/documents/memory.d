@@ -69,16 +69,24 @@ class MemoryDocumentStore : IDocumentStore {
   }
 
   /// Replace the content with a snapshot produced by snapshot().
+  /// Throws on an invalid snapshot structure; the previous state remains intact.
+  /// A valid empty object clears the store. Document values remain unrestricted.
   void restore(Json root) {
-    data = null;
     if (!root.isObject)
-      return;
-    foreach (collection, byTenant; root.get!(Json[string]))
-      if (byTenant.isObject)
-        foreach (tenant, docs; byTenant.get!(Json[string]))
-          if (docs.isObject)
-            foreach (key, doc; docs.get!(Json[string]))
-              data[collection][tenant][key] = doc.clone;
+      throw new Exception("Document snapshot must be an object");
+
+    typeof(data) restored;
+    foreach (collection, byTenant; root.get!(Json[string])) {
+      if (!byTenant.isObject)
+        throw new Exception("Document snapshot collection must be an object");
+      foreach (tenant, docs; byTenant.get!(Json[string])) {
+        if (!docs.isObject)
+          throw new Exception("Document snapshot tenant must be an object");
+        foreach (key, doc; docs.get!(Json[string]))
+          restored[collection][tenant][key] = doc.clone;
+      }
+    }
+    data = restored;
   }
 }
 
@@ -102,4 +110,31 @@ unittest {
 
   assert(store.remove("Things", "t1", "1"));
   assert(!store.remove("Things", "t1", "1"));
+}
+
+unittest {
+  import std.exception : assertThrown;
+
+  auto store = new MemoryDocumentStore;
+  store.put("C", "tenant", "001", parseJsonString("42"));
+  store.put("C", "other", "text-id", parseJsonString("true"));
+  store.put("C", "tenant", "550e8400-e29b-41d4-a716-446655440000", Json(null));
+
+  foreach (invalid; ["null", "[]", "{\"C\":null}",
+      "{\"C\":{\"tenant\":[]}}",
+      "{\"other\":{\"tenant\":{\"new\":1}},\"C\":false}"]) {
+    assertThrown!Exception(store.restore(parseJsonString(invalid)));
+    assert(store.count("C", "tenant") == 2);
+    assert(store.count("C", "other") == 1);
+    assert(store.get("C", "tenant", "001").get!long == 42);
+    assert(store.count("other", "tenant") == 0);
+  }
+
+  auto snapshot = store.snapshot();
+  auto copy = new MemoryDocumentStore;
+  copy.restore(snapshot);
+  assert(copy.count("C", "tenant") == 2);
+  assert(copy.count("C", "other") == 1);
+  copy.restore(Json.emptyObject);
+  assert(copy.count("C", "tenant") == 0);
 }
