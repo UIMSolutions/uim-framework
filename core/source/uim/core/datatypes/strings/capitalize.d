@@ -5,10 +5,26 @@
 *****************************************************************************************************************/
 module uim.core.datatypes.strings.capitalize;
 
-// Compatibility facade; Foundation owns the implementation.
-public import uim.foundation.strings.capitalize : capitalize;
+import uim.core;
+import foundationStrings = uim.foundation.strings.capitalize;
+
+mixin(ShowModule!());
 
 @safe:
+
+/** 
+  * Capitalizes the first character of each text in the given array of texts.
+  *
+  * Params:
+  *   texts = The texts to capitalize.
+  *
+  * Returns:
+  *   An array of texts with the first character capitalized.
+  */
+string[] capitalize(string[] texts) {
+  return foundationStrings.capitalize(texts);
+}
+///
 unittest {
   auto result = capitalize(["hello", "world", "uim"]);
   assert(result.length == 3);
