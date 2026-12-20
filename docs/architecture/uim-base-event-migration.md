@@ -33,7 +33,7 @@ and post-merge Main CI before superseding their branches.
 | removeListeners/clearListeners | explicit channel/global clear; current snapshot remains intact |
 | dispatchAsync | not migrated; define separate runtime execution and error policy before adding |
 | EventListener/EventListenerOnce UDA, annotated handler, subscriber | uim.service.events.attributes/annotated/subscriber; Foundation reflection attributesOf, bound delegates and dispatcher-owned tokens |
-| entity lifecycle hooks | pending service/persistence boundary review; never emit success before committed write |
+| Entity lifecycle hooks (Base entities/events.d, manager.d) | opt-in EntityLifecyclePublisher; canonical typed ID codec; before/validated/stateChanged and explicit afterCommitted. No automatic success from void repository methods. |
 
 Legacy opt-in import paths `uim.events`, `uim.events.event`,
 `uim.events.dispatcher`, `uim.events.interfaces.event` and
@@ -112,3 +112,60 @@ DEventSubscriber API is preserved, but its implementation still owns direct
 subscriptions. Async fan-out and mutable DEventListener execution state are
 not ported; use dispatcher tokens and define a separate asynchronous execution
 contract before adding any async adapter.
+
+## Entity lifecycle migration
+
+Source: [Base entities/events.d and manager.d](https://github.com/UIMSolutions/uim-base/tree/8ac97beb1ffd88886f2afb9b337d7cfd2685ac96/entities/source/uim/entities).
+The Base manager always emitted after-events following void repository calls and
+did not honor stopped before-events. The Framework's `IBaseRepository` also
+returns void for save/update/remove, and its in-memory implementation can
+upsert on save or silently do nothing on update/remove of an absent entity.
+No generic commit-aware repository contract is available at this boundary.
+
+The eight legacy topic names are retained in `uim.service.events.entity`
+without copying the UUID-only Base IEntity, per-topic subclasses, validator,
+repository or manager. Each envelope contains a domain-supplied entityType;
+an assigned ID uses the same service typed-ID JSON codec as existing entity
+mixins. A creation with generated ID can omit the id key in beforeCreate and
+validated. Raw numeric zero, typed zero, leading-zero text, UUID and unsigned
+64-bit numbers remain distinct. Unassigned IDs are rejected where an ID is
+required; no synthetic UUID. Composite IDs require an explicit wire schema.
+No full mutable domain entity or tenant data is implicitly attached.
+
+```d
+import uim.service.events;
+auto bus = EventDispatcher();
+auto hooks = new EntityLifecyclePublisher(bus);
+bus.on("entity.afterCreate", (IEvent event) { /* handle confirmed change */ });
+
+// Application boundary: use an explicit validation and commit outcome.
+// If a before listener stops propagation, abort before writing.
+if (hooks.beforeCreate("Material")) {
+    // validate and report the actual result; abort on failure.
+    // perform write and confirm commit (including generated ID).
+    // only after confirmed commit: hooks.afterCommitted(
+    //     EntityWriteOperation.create, "Material", persistedId);
+}
+```
+
+- Before hooks return false on stopped propagation and propagate errors.
+  Callers must honor this result. Validation publication reports a result;
+  it does not validate or authorize the write. State changes use explicit
+  domain state names and are not a claim of durable persistence.
+- Only a successful transaction owner may call afterCommitted; no publication
+  is automatically attached to save/update/remove. Notification errors
+  propagate after commit and must not trigger a retry of the original write.
+- No outbox, broker, delivery guarantee or thread safety is introduced.
+  Use an appropriate tenant/application-scoped dispatcher. The named JSON
+  envelope is mutable as for other DEvent events, not an authorization source.
+- Foundation validation, EMF validation and lifecycle remain separate;
+  application-specific state, repository and validation rules remain in
+  the domain. Do not port the UUID-only Base entity class as shared base.
+- This is a semantic migration of topics and the integration contract, not
+  source compatibility with EntityBeforeCreateEvent etc.; consumers must
+  adopt the new publisher and event metadata explicitly.
+
+Unit tests exercise generated IDs, validation rejection, explicit success,
+veto, pre/post callback failure, assigned typed and raw IDs, maximum unsigned
+value, unassigned rejection and domain state changes. No commit semantics
+are inferred merely from a repository method returning.
