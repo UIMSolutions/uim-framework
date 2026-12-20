@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "dc8dfd2b4bbe32bdb3b1c270961e5c6d8bfd329a"
+PIN = "8c6a066d54b3692eefd0a5ca736918b5186ae249"
 FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
 VIBE_D_CONSTRAINT = "~>0.10.7"
 

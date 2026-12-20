@@ -1,8 +1,8 @@
 # UIM Base synchronous event migration
 
 Source: [uim-base 8ac97beb1ffd88886f2afb9b337d7cfd2685ac96](https://github.com/UIMSolutions/uim-base/tree/8ac97beb1ffd88886f2afb9b337d7cfd2685ac96/events).
-Foundation owner: `uim.foundation.oop.observer.Observer`, pinned at `dc8dfd2b4bbe32bdb3b1c270961e5c6d8bfd329a`
-(Foundation PR #82, validated Main CI).
+Foundation owner: `uim.foundation.oop.observer.Observer`, pinned at `8c6a066d54b3692eefd0a5ca736918b5186ae249`
+(Foundation PR #84 merge, validated Main CI; includes #82).
 Framework owner: `uim.service.events` (DUB `uim-framework:service`).
 The JSON event envelope and named topic routing belong here, not in Foundation.
 
