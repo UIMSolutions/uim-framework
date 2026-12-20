@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.unique;
 
 import uim.core;
+import foundation = uim.foundation.collections.arrays.unique;
 import uim.foundation.collections : distinctStable;
 import std.traits : isIntegral;
 
@@ -14,18 +15,11 @@ mixin(ShowModule!());
 @safe:
 
 T[] unique(T)(T[] values) {
-  // Only use hashing for types with known compatible equality semantics.
-  static if ((is(T == string) || is(T == wstring) || is(T == dstring) || isIntegral!T || is(T == bool))) {
+  // Keep the existing hash fast path and use Foundation's equality scan otherwise.
+  static if (is(T == string) || is(T == wstring) || is(T == dstring) || isIntegral!T || is(T == bool))
     return distinctStable(values);
-  } else {
-  T[] results;
-  values.each!((value) {
-    if (!results.hasValue(value)) {
-      results ~= value;
-    }
-  });
-  return results;
-  }
+  else
+    return foundation.unique(values);
 }
 /// 
 unittest {

@@ -11,12 +11,6 @@ mixin(ShowModule!());
 
 @safe:
 
-/* 
-V getValue(K, V)(V[K] map, K key, V defaultValue = Null!V) {
-  return key in map ? map[key] : defaultValue;
-}
-
-V getValue(K:string, V:Json)(V[K] map, K key, V defaultValue = Null!V) {
-  return key in map ? map[key] : defaultValue;
-}
-*/
+// The previous declarations were entirely commented out. Use the typed
+// uim.foundation.collections.maps.get (getValue, tryGetValue) for native maps.
+// A JSON-specific overload or legacy Null!V fallback is not part of this API.

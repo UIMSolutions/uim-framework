@@ -6,6 +6,7 @@
 module uim.core.datatypes.datetimes.timestamp;
 
 import uim.core;
+import foundationTime = uim.foundation.types.datetime.timestamp;
 
 mixin(ShowModule!());
 
@@ -15,10 +16,9 @@ mixin(ShowModule!());
 enum startUNIX = DateTime(1970, 1, 1, 0, 0, 0);
 
 /// Unix epoch (1970-01-01T00:00:00Z) in SysTime std time (hnsecs since 0001-01-01T00:00:00Z).
-enum long unixEpochStdTime = 621_355_968_000_000_000L;
+enum long unixEpochStdTime = foundationTime.unixEpochStdTime;
 
 private enum long hnsecsPerMsec = 10_000;
-private enum long hnsecsPerSecond = 10_000_000;
 private enum long nsecsPerHnsec = 100;
 
 unittest {
@@ -26,16 +26,16 @@ unittest {
 }
 
 // #region Nanosecond timestamps
-/**
-  * Convert SysTime to timestamp (nanoseconds since the Unix epoch, UTC).
-  *
-  * Params:
-  *   untilTime = The SysTime to convert to timestamp.
-  *
-  * Returns:
-  *   The timestamp as long value (resolution: 100 ns).
-  */
+/// Checked conversion to Unix nanoseconds (resolution: 100 ns); leaves result unchanged if Unix nanoseconds cannot fit in long.
+bool tryToTimestamp(SysTime untilTime, ref long result) pure nothrow @nogc {
+  return foundationTime.tryToUnixNanoseconds(untilTime, result);
+}
+
+/// Legacy nothrow compatibility: for out-of-range values only, preserves the old
+/// wrapping behavior. Use tryToTimestamp for untrusted or persisted values.
 long toTimestamp(SysTime untilTime) pure nothrow @nogc {
+  long result;
+  if (tryToTimestamp(untilTime, result)) return result;
   return (untilTime.stdTime - unixEpochStdTime) * nsecsPerHnsec;
 }
 ///
@@ -65,7 +65,7 @@ SysTime fromTimestamp(string aTimestamp) {
 
 /// Convert a timestamp (nanoseconds since the Unix epoch) to SysTime (local time zone).
 SysTime fromTimestamp(long aTimestamp) nothrow {
-  return SysTime(unixEpochStdTime + aTimestamp / nsecsPerHnsec);
+  return SysTime(foundationTime.fromUnixNanoseconds(aTimestamp).stdTime);
 }
 ///
 unittest {
@@ -97,7 +97,7 @@ long toJSTimestamp(long jsTimestamp) pure nothrow @nogc {
 
 /// Convert a SysTime to a JavaScript timestamp (milliseconds since the Unix epoch, UTC).
 long toJSTimestamp(SysTime time) pure nothrow @nogc {
-  return (time.stdTime - unixEpochStdTime) / hnsecsPerMsec;
+  return foundationTime.toUnixMilliseconds(time);
 }
 ///
 unittest {
@@ -107,8 +107,21 @@ unittest {
   assert(toJSTimestamp(SysTime(DateTime(2024, 6, 15, 17, 20, 0), UTC())) == 1_718_472_000_000L);
 }
 
-/// Convert a JavaScript timestamp (milliseconds since the Unix epoch) to SysTime (local time zone).
+/// Checked local-time equivalent of Foundation's UTC conversion.
+/// Leaves result unchanged when the millisecond value is not representable.
+bool tryFromJSTimestamp(long jsTimestamp, ref SysTime result) nothrow {
+  SysTime utc;
+  if (!foundationTime.tryFromUnixMilliseconds(jsTimestamp, utc)) return false;
+  result = SysTime(utc.stdTime);
+  return true;
+}
+
+/// Convert Unix milliseconds to local SysTime. Legacy nothrow compatibility:
+/// on out-of-range values only, preserves old wrapping behavior.
+/// Use tryFromJSTimestamp for untrusted or persisted values.
 SysTime fromJSTimestamp(long jsTimestamp) nothrow {
+  SysTime result;
+  if (tryFromJSTimestamp(jsTimestamp, result)) return result;
   return SysTime(unixEpochStdTime + jsTimestamp * hnsecsPerMsec);
 }
 ///
@@ -129,7 +142,7 @@ unittest {
 
 /// Current time as JavaScript timestamp (milliseconds since the Unix epoch, UTC).
 long nowForJs() nothrow @nogc {
-  return (Clock.currStdTime - unixEpochStdTime) / hnsecsPerMsec;
+  return foundationTime.nowUnixMilliseconds();
 }
 ///
 unittest {
@@ -183,7 +196,7 @@ unittest {
 
 /// Current Unix time in seconds.
 long nowTimestamp() nothrow @nogc {
-  return (Clock.currStdTime - unixEpochStdTime) / hnsecsPerSecond;
+  return foundationTime.nowUnixSeconds();
 }
 ///
 unittest {
@@ -436,3 +449,21 @@ unittest {
   assertThrown(secondsBetween(1_500, ts));
 }
 // #endregion Unix second timestamps
+
+@safe unittest {
+  auto epoch = SysTime(startUNIX, UTC());
+  long ns = 99;
+  assert(tryToTimestamp(epoch, ns) && ns == 0);
+  assert(tryToTimestamp(fromTimestamp(-199), ns) && ns == -100);
+  assert(!tryToTimestamp(SysTime(long.max, UTC()), ns) && ns == -100);
+  auto instant = epoch;
+  assert(tryFromJSTimestamp(-1234, instant));
+  assert(instant == foundationTime.fromUnixMilliseconds(-1234));
+  assert(instant.timezone is LocalTime());
+  auto saved = instant;
+  assert(!tryFromJSTimestamp(long.max, instant) && instant == saved);
+  assert(!tryFromJSTimestamp(long.min, instant) && instant == saved);
+  assert(toJSTimestamp(SysTime(long.min, UTC())) ==
+    foundationTime.toUnixMilliseconds(SysTime(long.min, UTC())));
+  assert(fromTimestamp(long.min) == foundationTime.fromUnixNanoseconds(long.min));
+}
