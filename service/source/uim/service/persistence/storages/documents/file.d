@@ -32,7 +32,8 @@ class FileDocumentStore : MemoryDocumentStore {
     return path;
   }
 
-  /// Re-read the snapshot if it changed on disk.
+  /// Re-read the snapshot if it changed on disk. A malformed snapshot throws
+  /// without replacing the last successfully loaded in-memory state.
   void reload() @trusted {
     if (!exists(path))
       return;
@@ -90,6 +91,7 @@ unittest {
 
   import std.file : tempDir, remove, exists;
   import std.uuid : randomUUID;
+  import std.exception : assertThrown;
 
   auto file = buildPath(tempDir, "uim-docs-" ~ randomUUID.toString, "docs.json");
   scope (exit)
@@ -109,4 +111,12 @@ unittest {
   doc["v"] = 2;
   b.put("C", "t", "k", doc);
   assert(a.get("C", "t", "k")["v"].get!long == 2); // a reloads
+
+  () @trusted { write(file, `{"C":{"t":[]}}`); }();
+  assertThrown!Exception(a.reload());
+  assert(a.snapshot()["C"]["t"]["k"]["v"].get!long == 2);
+  assertThrown!Exception(a.reload()); // bad text was not marked as loaded
+
+  () @trusted { write(file, `{"C":{"t":{"k":{"v":3}}}}`); }();
+  assert(a.get("C", "t", "k")["v"].get!long == 3);
 }
