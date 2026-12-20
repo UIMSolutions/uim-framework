@@ -6,6 +6,7 @@
 module uim.oop.repositories.repository;
 
 import uim.oop;
+import uim.oop.repositories.query : RepositoryQuery;
 
 mixin(ShowModule!());
 
@@ -54,7 +55,7 @@ abstract class UIMRepository(K, V) : IRepository!(K, V) {
 
   /**
      * Find an entity by its ID.
-     * Returns: The entity or T.init if not found
+     * Returns: The entity or V.init if not found
      * Must be implemented by concrete repositories.
      */
   abstract V findById(K id);
@@ -172,55 +173,29 @@ abstract class UIMRepository(K, V) : IRepository!(K, V) {
   }
 }
 
-/**
- * Abstract specification repository with specification pattern support.
- * Extends AbstractRepository with specification querying capabilities.
- */
-abstract class AbstractSpecificationRepository(T, K) : AbstractRepository!(T, K), ISpecificationRepository!(
-  T, K) {
-  /**
-     * Constructor.
-     * Params:
-     *   idExtractor = Function to extract ID from entity
-     */
-  this(K delegate(T) @safe idExtractor) {
-    super(idExtractor);
-  }
+/// Abstract legacy query facade. Preserve its (V,K) type ordering, but
+/// bind the actual repository to (K,V). The shared query adapter owns the
+/// in-memory traversal; concrete repositories may override for pushdown.
+abstract class AbstractSpecificationRepository(V, K) : UIMRepository!(K, V), ISpecificationRepository!(V, K) {
+    this(K delegate(V) @safe idExtractor) { super(idExtractor); }
 
-  /**
-     * Find entities that satisfy a specification.
-     * Default implementation iterates through all entities.
-     * Override for more efficient implementation.
-     */
-  T[] find(ISpecification!T spec) {
-    import std.algorithm : filter;
-    import std.array : array;
-
-    return findAll().filter!(e => spec.isSatisfiedBy(e)).array;
-  }
-
-  /**
-     * Find first entity that satisfies a specification.
-     * Default implementation iterates through all entities.
-     * Override for more efficient implementation.
-     */
-  T findOne(ISpecification!T spec) {
-    foreach (entity; findAll()) {
-      if (spec.isSatisfiedBy(entity)) {
-        return entity;
-      }
+    V[] find(ISpecification!V spec) {
+        return RepositoryQuery!(K, V)(this).find(spec);
     }
-    return T.init;
-  }
 
-  /**
-     * Count entities that satisfy a specification.
-     * Default implementation iterates through all entities.
-     * Override for more efficient implementation.
-     */
-  size_t count(ISpecification!T spec) {
-    import std.algorithm : count, filter;
+    /// Legacy first-match sentinel; prefer tryFindOne for value entities.
+    V findOne(ISpecification!V spec) {
+        V value;
+        tryFindOne(spec, value);
+        return value;
+    }
 
-    return findAll().filter!(e => spec.isSatisfiedBy(e)).count;
-  }
+    bool tryFindOne(ISpecification!V spec, out V value) {
+        return RepositoryQuery!(K, V)(this).tryFindOne(spec, value);
+    }
+
+    abstract override size_t count();
+    size_t count(ISpecification!V spec) {
+        return RepositoryQuery!(K, V)(this).count(spec);
+    }
 }
