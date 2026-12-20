@@ -8,3 +8,7 @@ module uim.service.events;
 // Opt-in boundary: do not inject the generic Event name into uim.service.
 public import uim.service.events.event : IEvent, DEvent, Event;
 public import uim.service.events.dispatcher : EventCallback, EventSubscription, DEventDispatcher, EventDispatcher;
+
+public import uim.service.events.attributes : EventListener, EventListenerOnce, EventName, hasEventAttribute, getEventName, hasListenerAttribute, hasListenerOnceAttribute, getListenerAttribute, getListenerOnceAttribute;
+public import uim.service.events.annotated : registerAnnotatedListeners, unregisterAnnotatedListeners, DAnnotatedEventHandler, RegisterAnnotated;
+public import uim.service.events.subscriber : IEventSubscriber, DEventSubscriber;

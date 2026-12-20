@@ -5,3 +5,5 @@
 *****************************************************************************************************************/
 module uim.events.interfaces;
 public import uim.events.interfaces.event;
+
+public import uim.events.interfaces.subscriber;

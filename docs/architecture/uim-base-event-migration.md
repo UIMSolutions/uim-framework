@@ -32,12 +32,13 @@ and post-merge Main CI before superseding their branches.
 | getListeners | listenerCount/hasListeners, no exposure of mutable internal registry |
 | removeListeners/clearListeners | explicit channel/global clear; current snapshot remains intact |
 | dispatchAsync | not migrated; define separate runtime execution and error policy before adding |
-| EventListener/EventListenerOnce UDA, annotated handler, subscriber | pending semantic audit; no ambiguous names or silently inert attributes |
+| EventListener/EventListenerOnce UDA, annotated handler, subscriber | uim.service.events.attributes/annotated/subscriber; Foundation reflection attributesOf, bound delegates and dispatcher-owned tokens |
 | entity lifecycle hooks | pending service/persistence boundary review; never emit success before committed write |
 
 Legacy opt-in import paths `uim.events`, `uim.events.event`,
 `uim.events.dispatcher`, `uim.events.interfaces.event` and
-`uim.events.interfaces` forward the supported synchronous names only.
+`uim.events.interfaces` forward the supported synchronous names. The attribute,
+annotated and subscriber submodules also have opt-in compatibility facades.
 Replace the Base dependency with Framework service rather than use both
 packages. The facade does not re-export unrelated Core/OOP symbols.
 New code should import `uim.service.events` explicitly. This is not a
@@ -55,7 +56,7 @@ claim of full Base API compatibility.
   recreated channel. No thread safety, distributed messaging or durability
   is promised. The callback type accepts safe delegates but is not itself
   declared @safe, since Foundation Observer has no such guarantee.
-- The previous direct listener object API and UDA/async paths remain pending;
+- The previous direct listener object API and async paths remain pending;
   no @trusted wrapper or swallowed exception is introduced.
 
 Tests cover exact topic, extreme and equal priorities, stop/reset, JSON ID
@@ -63,3 +64,51 @@ types, missing and explicit null payload, one-shot, reentrant and failed
 delivery, stale/cross-dispatcher cancellation, snapshot changes, and legacy
 facade calls. Run service/root DUB and all public/prerequisite CI on the exact
 candidate before merging. See [retirement tracker](https://github.com/UIMSolutions/uim-foundation/issues/83).
+
+## Declarative registration
+
+Use `@EventListener("topic", priority)` or `@EventListenerOnce("topic")`
+on concrete class instance methods accepting `IEvent` and returning void.
+Registration reuses Foundation reflection `attributesOf` and the existing
+dispatcher. It binds the actual method overload to the given object, not a
+string lookup at publication time. Each matching UDA registers once, including
+multiple event attributes on the same method. Equivalent equal-priority
+registrations use the order provided by compiler reflection; do not rely on
+source declaration ordering across different reflected methods.
+
+```d
+import uim.service.events;
+
+class Handler : DAnnotatedEventHandler {
+    mixin RegisterAnnotated;
+    @EventListener("entity.saved", 10)
+    void onSaved(IEvent event) { /* handle */ }
+}
+
+auto bus = EventDispatcher();
+auto handler = new Handler;
+handler.registerWith(bus);
+bus.dispatch(Event("entity.saved"));
+handler.unregister();
+```
+
+The mixin explicitly scans the concrete class. Direct class-based registration
+returns opaque tokens, cancel with `unregisterAnnotatedListeners`. A handler's
+repeated registration replaces its own old registrations and moving between
+dispatchers cancels the previous tokens. A consumed once-token cannot cancel
+another subscription. Exceptions and stop propagation still follow Foundation
+Observer. Struct handlers are not copied into an escaping delegate; use a
+class or manually register a delegate. Function signatures that cannot bind
+to EventCallback are compile-time errors. Unsupported async and standalone
+Priority markers are deliberately not included in this migration; no inert
+attributes or @trusted callbacks are claimed.
+
+The class metadata marker is `@EventName("topic")`, not `@Event`, to avoid
+colliding with the Event factory. The explicit legacy
+`uim.events.attributes` module exposes an Event alias; when used with
+`uim.events`, qualify it or import it under a distinct name. Metadata alone
+does not route or construct an event. The manual IEventSubscriber /
+DEventSubscriber API is preserved, but its implementation still owns direct
+subscriptions. Async fan-out and mutable DEventListener execution state are
+not ported; use dispatcher tokens and define a separate asynchronous execution
+contract before adding any async adapter.
