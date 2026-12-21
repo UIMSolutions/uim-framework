@@ -11,6 +11,7 @@ void main() @safe {
     testFoundationUpgrade();
     testOwnershipAdapters();
     testPinnedIdentifierInvariants();
+    testGeographicCompatibility();
     immutable id = "550e8400-e29b-41d4-a716-446655440000";
     assert(isUUID(id) && isUuidText(id));
     assert(unique([2, 1, 2]) == distinctStable([2, 1, 2]));
@@ -117,4 +118,48 @@ void main() @safe {
     // Foundation dependency. Foundation's own CI tests their behavior.
     static assert(__traits(hasMember, Raster!int, "fromData"));
     static assert(__traits(hasMember, Observer!int, "subscribeWithPriority"));
+}
+
+@safe void testGeographicCompatibility() {
+    import oldCoordinate = uim.core.datatypes.geo.coordinate;
+    import oldBounds = uim.core.datatypes.geo.bounds;
+    import oldCircle = uim.core.datatypes.geo.circle;
+    import oldCommon = uim.core.helpers.geo;
+    import umbrella = uim.core.datatypes.geo;
+    import oldHelpers = uim.core.helpers;
+    import rootApi = uim.core;
+    import canonicalCoordinate = uim.foundation.types.geographic.coordinate;
+    import canonicalBounds = uim.foundation.types.geographic.bounds;
+    import canonicalCircle = uim.foundation.types.geographic.circle;
+    import canonicalCommon = uim.foundation.types.geographic.common;
+    import std.exception : assertThrown;
+
+    static assert(is(oldCoordinate.GeoCoordinateD == canonicalCoordinate.GeoCoordinateD));
+    static assert(is(oldCoordinate.GeoCoordinateF == canonicalCoordinate.GeoCoordinateF));
+    static assert(is(oldCoordinate.GeoCoordinate!real == canonicalCoordinate.GeoCoordinate!real));
+    static assert(is(oldBounds.GeoBoundsD == canonicalBounds.GeoBoundsD));
+    static assert(is(oldBounds.GeoBoundsF == canonicalBounds.GeoBoundsF));
+    static assert(is(oldCircle.GeoCircleD == canonicalCircle.GeoCircleD));
+    static assert(is(oldCircle.GeoCircleF == canonicalCircle.GeoCircleF));
+    static assert(is(umbrella.GeoCoordinateD == oldCoordinate.GeoCoordinateD));
+    static assert(is(umbrella.GeoBoundsD == oldBounds.GeoBoundsD));
+    static assert(is(umbrella.GeoCircleD == oldCircle.GeoCircleD));
+
+    static assert(oldCommon.isGeoFloat!double && !oldCommon.isGeoFloat!int);
+    static assert(oldCommon.degToRad == canonicalCommon.degToRad);
+    static assert(oldCommon.radToDeg == canonicalCommon.radToDeg);
+    static assert(oldCommon.earthRadiusMeters == canonicalCommon.earthRadiusMeters);
+    static assert(oldHelpers.earthRadiusMeters == canonicalCommon.earthRadiusMeters);
+    static assert(rootApi.earthRadiusMeters == canonicalCommon.earthRadiusMeters);
+
+    auto point = oldCoordinate.GeoCoordinateD(0, 0, 0);
+    assert(point.distanceTo(point) == 0);
+    auto bounds = oldBounds.GeoBoundsD(-10, 170, 10, -170);
+    assert(bounds.contains(oldCoordinate.GeoCoordinateD(0, 179, 0)));
+    assert(bounds.crossesAntimeridian() && !bounds.contains(point));
+    assert(oldCircle.GeoCircleD(point, 100).contains(point));
+    assert(!oldCircle.GeoCircleD(point, double.infinity).isValid());
+    // Strict validation is intentional; forwarding does not restore old behavior.
+    assertThrown(point.distanceTo(oldCoordinate.GeoCoordinateD(91, 0, 0)));
+    assertThrown(point.moved(-1, 0));
 }
