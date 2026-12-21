@@ -37,6 +37,45 @@ dub test :web --compiler=ldc2
 
 These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
 
+
+### Migration from uim-base:css
+
+Use the existing `uim-framework:web` subpackage and `uim.web.css` import.
+The Base parser is replaced by a bounded structural parser of qualified rules,
+custom property declarations (including `:root`) and nested `@media` blocks:
+
+```d
+import uim.web.css;
+
+auto sheet = parseCssStyleSheet(
+    ":root { --gap: 1rem; color: red; } "
+    ~ ".box { display: block; display: grid; padding: var(--gap); } "
+    ~ "@media (max-width: 600px) { .box { width: 100%; } }");
+assert(sheet.findRules(".box")[0].declarations.length == 3);
+sheet.findRules(".box")[0].set("padding", "2rem");
+auto cssSource = sheet.toString;
+```
+
+`append` preserves repeated declarations in order; `set` replaces all occurrences.
+`get` returns the first declared value, not the computed CSS value.
+`findRules` finds exact top-level selector-list members, not DOM matches.
+The existing builders (`cssStyleSheet`, `cssRule`, `cssVariables`, `cssMedia`)
+remain the construction API. There is no separate Base-style builder or model.
+
+Parsing rejects unsupported at-rules, selector/declaration nesting and malformed
+structural input; it does not claim complete CSS syntax or semantic validation.
+Quoted strings, function/attribute delimiter nesting, comments and repeated
+declarations are handled structurally. Comments outside tokens and source
+formatting are not preserved. Property name escapes and custom-property brace
+blocks are outside this subset. The parser does not fetch resources, sanitize
+untrusted CSS or evaluate a browser cascade. The existing declaration helper
+shares the scanner and now rejects unbalanced lexical input instead of silently
+truncating it. A stylesheet's default limits are 1 MiB, depth 32, 10,000 nodes
+and 20,000 declarations; tune `CssParseLimits` explicitly when needed.
+
+See the [Base CSS migration mapping](../docs/architecture/uim-base-css-migration.md)
+for class-level replacements and remaining work.
+
 ## Known limitations
 
 Browser and HTTP interoperability require application-level tests. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.

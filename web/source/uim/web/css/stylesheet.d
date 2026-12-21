@@ -6,6 +6,7 @@
 module uim.web.css.stylesheet;
 
 import uim.web;
+import uim.web.css.syntax : splitCssSelectors, trimCss;
 
 mixin(ShowModule!());
 
@@ -57,6 +58,17 @@ class CssStyleSheet : CssNode {
   /// All rules of the stylesheet
   CssRule[] rules() {
     return entriesOf!CssRule;
+  }
+
+  /// Find top-level rules by an exact selector-list member. No DOM matching,
+  /// nested media traversal, selector normalization or cascade evaluation.
+  CssRule[] findRules(string selector) {
+    CssRule[] result;
+    auto needle = trimCss(selector);
+    foreach (rule; rules) {
+      if (splitCssSelectors(rule.selector).canFind(needle)) result ~= rule;
+    }
+    return result;
   }
 
   /// All media blocks of the stylesheet
