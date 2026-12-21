@@ -1,6 +1,6 @@
-# Release preparation — proposed v26.12.2
+# Historical release preparation — v26.12.2
 
-Not released. Historical review baseline: 3fd67a9daa0ec88ebfa1096e0c219b9270f3e5e9; it does not represent the current integration tree. Last published Framework version: v26.12.1. The final candidate must be selected only after the remaining consolidation and validation gates; it is not this review baseline or an intermediate merge revision. Do not tag moving main. Other open consolidation PRs are excluded unless explicitly reviewed and revalidated.
+Historical planning record. Framework [v26.12.2](https://github.com/UIMSolutions/uim-framework/releases/tag/v26.12.2) was published on 2026-12-17 at tag commit `a3ca3256c6f1c977a86425943c36dff88df6a591`. Do not reuse the tag. See [current release readiness](release-readiness-2026-12-21.md). Historical review baseline: 3fd67a9daa0ec88ebfa1096e0c219b9270f3e5e9; it does not represent the current integration tree. At the time of this historical review, the previously published Framework version was v26.12.1. The final candidate must be selected only after the remaining consolidation and validation gates; it is not this review baseline or an intermediate merge revision. Do not tag moving main. Other open consolidation PRs are excluded unless explicitly reviewed and revalidated.
 
 ## Compatibility review
 

@@ -5,8 +5,6 @@
 *-test-*
 /errors/uim-errors
 /jsons/examples/geojson_examples/geojson-example
-
-# Existing ignore rules (deduplicated)
 *.o
 *.obj
 *.so
@@ -15,79 +13,38 @@
 *.a
 *.lib
 *.exe
-.dub
 docs.json
 __dummy.html
-# Preserve authored Pages documentation; ignore generated output only
-/docs/_site/
-/docs/.jekyll-cache/
-/docs/.jekyll-metadata
 __pycache__/
 *.pyc
 *.lst
 frame-docs.zip
-.yamlink/
-**/docs/*
-.yamlink/health-snapshots.ndjson
-core/dub.selections.json
-core/dub.selections.json
-emf/dub.selections.json
-emf/dub.selections.json
-errors/dub.selections.json
-errors/dub.selections.json
-i18n/dub.selections.json
-i18n/dub.selections.json
-jsons/dub.selections.json
-jsons/dub.selections.json
-oop/dub.selections.json
-oop/dub.selections.json
-service/dub.selections.json
-service/dub.selections.json
-ui5/dub.selections.json
-ui5/dub.selections.json
-web/dub.selections.json
-web/dub.selections.json
-xml/dub.selections.json
-xml/dub.selections.json
-yaml/dub.selections.json
-yaml/dub.selections.json
-dub.selections.json
+
+# Root docs is the published/authored documentation area.
+# Do not hide its Markdown, architecture files or Pages assets.
+# Only ignore generated Jekyll working output there.
+/docs/_site/
+/docs/.jekyll-cache/
+/docs/.jekyll-metadata
+
+# Ddox output generated inside package docs directories. Preserve authored
+# Markdown and root Pages files. Existing tracked files are unaffected.
+/*/docs/uim/
+/*/docs/images/
+/*/docs/scripts/
+/*/docs/prettify/
+/*/docs/styles/
+/*/docs/index.html
+/*/docs/file_hashes.json
+/*/docs/sitemap.xml
+/*/docs/symbols.js
+
+# Libraries resolve dependencies from manifests; local DUB selections are ignored.
 **/dub.selections.json
-dub.selections.json
+
+# Existing local-tool and inactive-backlog exclusions.
+.yamlink/
+.yamlink/health-snapshots.ndjson
 service/backlog/*
-core/dub.selections.json
-emf/dub.selections.json
-errors/dub.selections.json
-i18n/dub.selections.json
-jsons/dub.selections.json
-oop/dub.selections.json
-service/dub.selections.json
-ui5/dub.selections.json
-web/dub.selections.json
-xml/dub.selections.json
-yaml/dub.selections.json
-dub.selections.json
-service/dub.sdl
 service/backlog/servic-neko/source/uim/service/mixins/domain.d
-core/dub.selections.json
-core/dub.selections.json
-emf/dub.selections.json
-emf/dub.selections.json
-errors/dub.selections.json
-errors/dub.selections.json
-i18n/dub.selections.json
-i18n/dub.selections.json
-jsons/dub.selections.json
-jsons/dub.selections.json
-oop/dub.selections.json
-oop/dub.selections.json
-ui5/dub.selections.json
-ui5/dub.selections.json
-web/dub.selections.json
-web/dub.selections.json
-xml/dub.selections.json
-xml/dub.selections.json
-yaml/dub.selections.json
-yaml/dub.selections.json
-dub.selections.json
 update.sh
