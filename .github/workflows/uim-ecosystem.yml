@@ -17,7 +17,10 @@ jobs:
         with:
           compiler: ldc-latest
       - name: Root aggregate
-        run: dub build --compiler="$DC"
+        run: |
+          dub describe --compiler="$DC" > "$RUNNER_TEMP/framework-graph.json"
+          python3 tools/check_foundation_release_graph.py "$RUNNER_TEMP/framework-graph.json"
+          dub build --compiler="$DC"
       - name: Service regression tests (LDC)
         working-directory: service
         run: dub test --compiler="$DC"
@@ -40,9 +43,11 @@ jobs:
           dependency "uim-framework:core" repository="git+https://github.com/UIMSolutions/uim-framework.git" version="$FRAMEWORK_REVISION"
           dependency "uim-framework:errors" repository="git+https://github.com/UIMSolutions/uim-framework.git" version="$FRAMEWORK_REVISION"
           EOF
+          checker="$GITHUB_WORKSPACE/tools/check_foundation_release_graph.py"
           cd "$work"
           export DUB_HOME="$work/.dub-home"
           dub describe --compiler="$DC" > resolved.json
+          python3 "$checker" resolved.json
           dub run --compiler="$DC"
   platform-candidate:
     runs-on: ubuntu-latest
@@ -76,7 +81,10 @@ jobs:
       - name: Build and test platform configurations
         working-directory: platform
         run: |
+          set -eu
           for config in open restricted confidential secret; do
+            dub describe --compiler="$DC" --config="$config" > "$RUNNER_TEMP/platform-$config-graph.json"
+            python3 ../framework/tools/check_foundation_release_graph.py "$RUNNER_TEMP/platform-$config-graph.json"
             dub build --compiler="$DC" --config="$config"
             dub test --compiler="$DC" --config="$config"
           done
@@ -88,7 +96,7 @@ jobs:
       matrix:
         include:
           - repo: uim-foundation
-            ref: 06926f450a178837e62331c3e37225e69af67bdd
+            ref: 82194d7d66cd80730dcd98143201b765f42ded7d
           - repo: uim-developer
             ref: a9a9e4588476111c7a54b5b102a0ddc96b1a50ad
     steps:

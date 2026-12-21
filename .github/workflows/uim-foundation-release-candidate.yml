@@ -1,21 +1,25 @@
-name: Foundation release candidate registry validation
+name: Foundation stable release registry validation
 on:
   pull_request:
     branches: [main]
     paths:
       - '.github/workflows/uim-foundation-release-candidate.yml'
       - 'tools/check_foundation_release_graph.py'
+      - 'tools/check_architecture.py'
+      - 'core/dub.sdl'
   push:
     branches: [main]
     paths:
       - '.github/workflows/uim-foundation-release-candidate.yml'
       - 'tools/check_foundation_release_graph.py'
+      - 'tools/check_architecture.py'
+      - 'core/dub.sdl'
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  RC_VERSION: "0.2.0-rc.1"
-  RC_SHA: "06926f450a178837e62331c3e37225e69af67bdd"
+  FOUNDATION_VERSION: "0.2.0"
+  FOUNDATION_SHA: "82194d7d66cd80730dcd98143201b765f42ded7d"
 jobs:
   registry-consumers:
     runs-on: ubuntu-latest
@@ -30,13 +34,17 @@ jobs:
       - name: Verify published tag and isolate DUB cache
         run: |
           set -eu
-          actual=$(git ls-remote https://github.com/UIMSolutions/uim-foundation.git "refs/tags/v$RC_VERSION" | cut -f1)
-          test "$actual" = "$RC_SHA"
+          ref="refs/tags/v$FOUNDATION_VERSION"
+          refs=$(git ls-remote https://github.com/UIMSolutions/uim-foundation.git "$ref" "$ref^{}")
+          actual=$(printf '%s\n' "$refs" | awk -v ref="$ref" '$2 == ref {raw=$1} $2 == ref "^{}" {peeled=$1} END {print (peeled ? peeled : raw)}')
+          test "$actual" = "$FOUNDATION_SHA"
+          cd "$GITHUB_WORKSPACE/framework"
+          python3 -c 'import sys, os; sys.path.insert(0,"tools"); from check_architecture import PIN, FOUNDATION_VERSION; assert PIN == os.environ["FOUNDATION_SHA"] and FOUNDATION_VERSION == os.environ["FOUNDATION_VERSION"]'
           mkdir -p "$RUNNER_TEMP/uim-release-dub"
           echo "DUB_HOME=$RUNNER_TEMP/uim-release-dub" >> "$GITHUB_ENV"
           command -v dub
           dub --version
-      - name: Resolve release candidate from DUB registry and run standalone fixture
+      - name: Resolve stable release from DUB registry and run standalone fixture
         run: |
           set -eu
           work="$RUNNER_TEMP/foundation-registry-consumer"
@@ -45,7 +53,7 @@ jobs:
           name "foundation-registry-consumer"
           targetType "executable"
           sourcePaths "source"
-          dependency "uim-foundation" version="==$RC_VERSION"
+          dependency "uim-foundation" version="==$FOUNDATION_VERSION"
           EOF
           cat > "$work/source/app.d" <<'EOF'
           import uim.foundation.core : StringId, LongId, UuidId;
@@ -64,33 +72,18 @@ jobs:
           EOF
           cd "$work"
           dub describe --compiler="$DC" > resolved.json
-          python3 "$GITHUB_WORKSPACE/framework/tools/check_foundation_release_graph.py" resolved.json "$RC_VERSION"
+          python3 "$GITHUB_WORKSPACE/framework/tools/check_foundation_release_graph.py" resolved.json "$FOUNDATION_VERSION"
           dub run --compiler="$DC"
-      - name: Substitute registry candidate in disposable Framework checkout
-        working-directory: framework
-        run: |
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-          p = Path("core/dub.sdl")
-          s = p.read_text()
-          old = 'dependency "uim-foundation" repository="git+https://github.com/UIMSolutions/uim-foundation.git" version="' + os.environ["RC_SHA"] + '"'
-          new = 'dependency "uim-foundation" version="==' + os.environ["RC_VERSION"] + '"'
-          assert s.count(old) == 1, "expected exact verified Foundation pin"
-          p.write_text(s.replace(old, new))
-          for path in ("dub.selections.json", "core/dub.selections.json", "tests/ecosystem/dub.selections.json"):
-              Path(path).unlink(missing_ok=True)
-          PY
-      - name: Build Framework and run public consumer against registry prerequisite
+      - name: Build Framework and run public consumer with committed registry dependency
         working-directory: framework
         run: |
           set -eu
-          dub describe --compiler="$DC" > "$RUNNER_TEMP/framework-rc-graph.json"
-          python3 tools/check_foundation_release_graph.py "$RUNNER_TEMP/framework-rc-graph.json" "$RC_VERSION"
+          dub describe --compiler="$DC" > "$RUNNER_TEMP/framework-stable-graph.json"
+          python3 tools/check_foundation_release_graph.py "$RUNNER_TEMP/framework-stable-graph.json" "$FOUNDATION_VERSION"
           dub build --compiler="$DC"
           cd tests/ecosystem
-          dub describe --compiler="$DC" > "$RUNNER_TEMP/fixture-rc-graph.json"
-          python3 ../../tools/check_foundation_release_graph.py "$RUNNER_TEMP/fixture-rc-graph.json" "$RC_VERSION"
+          dub describe --compiler="$DC" > "$RUNNER_TEMP/fixture-stable-graph.json"
+          python3 ../../tools/check_foundation_release_graph.py "$RUNNER_TEMP/fixture-stable-graph.json" "$FOUNDATION_VERSION"
           dub run --compiler="$DC"
       - uses: actions/checkout@v4
         with:
@@ -112,7 +105,7 @@ jobs:
           p.write_text(s)
           Path("dub.selections.json").unlink(missing_ok=True)
           PY
-          dub describe --compiler="$DC" --config=open > "$RUNNER_TEMP/platform-rc-graph.json"
-          python3 ../framework/tools/check_foundation_release_graph.py "$RUNNER_TEMP/platform-rc-graph.json" "$RC_VERSION"
+          dub describe --compiler="$DC" --config=open > "$RUNNER_TEMP/platform-stable-graph.json"
+          python3 ../framework/tools/check_foundation_release_graph.py "$RUNNER_TEMP/platform-stable-graph.json" "$FOUNDATION_VERSION"
           dub build --compiler="$DC" --config=open
           dub test --compiler="$DC" --config=open

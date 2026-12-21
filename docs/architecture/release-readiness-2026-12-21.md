@@ -1,6 +1,6 @@
 # Release readiness — 2026-12-21
 
-Tracking: [issue #44](https://github.com/UIMSolutions/uim-framework/issues/44). No new version selected or published.
+Tracking: [issue #44](https://github.com/UIMSolutions/uim-framework/issues/44). Historical baseline; see subsequent RC and stable rollout sections.
 
 | Repository | Latest published tag and commit | Reviewed main |
 | --- | --- | --- |
@@ -37,3 +37,7 @@ The four direct import paths removed since the published v26.12.2 tag are restor
 The published prerelease [v0.2.0-rc.1](https://github.com/UIMSolutions/uim-foundation/releases/tag/v0.2.0-rc.1) is a lightweight tag at `06926f450a178837e62331c3e37225e69af67bdd`, the already tested Foundation main and existing Framework pin. It is not the final release. The new isolated workflow verifies the remote tag, resolves the exact prerelease via DUB's registry (no Git/path fallback), checks resolved graph versions, and runs an independent identifier/INI/Plist smoke fixture. It then verifies the Framework build and ecosystem consumer and the pinned public Neko Platform open configuration with only a disposable Framework manifest substitution. All four existing platform configurations remain required in the unchanged Git-pinned ecosystem workflow. This extra registry test does not claim that a released Framework package or current platform main is validated. The DUB registry listing could not be verified before running the job; failure to resolve the exact version is a release blocker, not grounds for fallback or moving the tag. No private dependencies or credentials used.
 
 Do not publish stable v0.2.0 until the registry gate, all applicable public CI, compatibility review and version approval are complete.
+
+## Stable Foundation rollout candidate
+
+The proposed exact registry dependency is `==0.2.0`, with expected release source SHA `82194d7d66cd80730dcd98143201b765f42ded7d`. The RC and proposed release tree differ only in five documentation files. Do not open the rollout PR until the exact stable tag exists and DUB lists the version. The stable gate tests the committed manifest, not an edited Framework manifest. The ecosystem tests preserve the independent source baseline and all four public Platform configurations, and verify resolved Foundation versions; the isolated clean Git Framework consumer also checks its graph. The architecture guard rejects alternate Git/path dependencies and stale selections; the disposable forward canary remains supported. No private tests, published Framework version, or ABI claim.
