@@ -1,0 +1,112 @@
+name: Framework published release registry validation
+on:
+  push:
+    branches: [ci/framework-release-registry-smoke]
+    paths: ['.github/workflows/uim-framework-release-registry.yml']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published Framework version (without v)
+        required: true
+        default: '26.12.3-rc.1'
+      revision:
+        description: Expected immutable Framework tag commit SHA
+        required: true
+        default: '59b365b12605bd8ceabf7a5263a6b0ac0d18f6bd'
+      foundation:
+        description: Expected Foundation registry version
+        required: true
+        default: '0.2.0'
+permissions:
+  contents: read
+concurrency:
+  group: framework-release-registry-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FRAMEWORK_VERSION: ${{ inputs.version || '26.12.3-rc.1' }}
+  FRAMEWORK_SHA: ${{ inputs.revision || '59b365b12605bd8ceabf7a5263a6b0ac0d18f6bd' }}
+  FOUNDATION_VERSION: ${{ inputs.foundation || '0.2.0' }}
+jobs:
+  registry-consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Verify published release tag
+        run: |
+          set -eu
+          [[ "$FRAMEWORK_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          [[ "$FRAMEWORK_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$FOUNDATION_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          ref="refs/tags/v$FRAMEWORK_VERSION"
+          refs=$(git ls-remote https://github.com/UIMSolutions/uim-framework.git "$ref" "$ref^{}")
+          actual=$(printf '%s\n' "$refs" | awk -v ref="$ref" '$2 == ref {raw=$1} $2 == ref "^{}" {peeled=$1} END {print (peeled ? peeled : raw)}')
+          test "$actual" = "$FRAMEWORK_SHA"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FRAMEWORK_SHA }}
+          path: fixture
+          persist-credentials: false
+      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
+        with:
+          compiler: ldc-latest
+      - name: Verify exact registry metadata and isolate dependency cache
+        run: |
+          set -eu
+          work=$(mktemp -d "$RUNNER_TEMP/framework-registry.XXXXXX")
+          mkdir "$work/dub-home"
+          echo "REGISTRY_WORK=$work" >> "$GITHUB_ENV"
+          echo "DUB_HOME=$work/dub-home" >> "$GITHUB_ENV"
+          curl -fsSL --retry 2 --max-time 60 https://code.dlang.org/api/packages/uim-framework/info > "$work/registry.json"
+          python3 - "$work/registry.json" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          versions = json.loads(Path(sys.argv[1]).read_text())["versions"]
+          matches = [v for v in versions if v["version"] == os.environ["FRAMEWORK_VERSION"]]
+          assert len(matches) == 1, "Exact release missing or duplicated in DUB registry"
+          release = matches[0]
+          assert release["commitID"] == os.environ["FRAMEWORK_SHA"], release["commitID"]
+          expected = set("core oop errors emf jsons service xml ui5 web yaml i18n".split())
+          assert {p["name"] for p in release["subPackages"]} == expected
+          PY
+      - name: Build and execute registry-only external consumers
+        run: |
+          set -eu
+          for kind in aggregate targeted; do
+            work="$REGISTRY_WORK/$kind"
+            mkdir -p "$work/source"
+            cp "$GITHUB_WORKSPACE/fixture/tests/ecosystem/source/app.d" "$work/source/app.d"
+            cat > "$work/dub.sdl" <<EOF
+          name "framework-registry-$kind"
+          targetType "executable"
+          sourcePaths "source"
+          EOF
+            if [ "$kind" = aggregate ]; then
+              printf 'dependency "uim-framework" version="==%s"\n' "$FRAMEWORK_VERSION" >> "$work/dub.sdl"
+            else
+              for pkg in core errors; do
+                printf 'dependency "uim-framework:%s" version="==%s"\n' "$pkg" "$FRAMEWORK_VERSION" >> "$work/dub.sdl"
+              done
+            fi
+            (
+              cd "$work"
+              dub describe --compiler="$DC" > resolved.json
+              python3 "$GITHUB_WORKSPACE/fixture/tools/check_foundation_release_graph.py" resolved.json "$FOUNDATION_VERSION"
+              python3 - "$kind" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          packages = json.loads(Path("resolved.json").read_text())["packages"]
+          selected = [p for p in packages if p["name"] == "uim-framework" or p["name"].startswith("uim-framework:")]
+          names = {p["name"] for p in selected}
+          assert len(names) == len(selected), "Duplicate Framework package entries"
+          required = {"uim-framework:core", "uim-framework:errors"}
+          if sys.argv[1] == "aggregate":
+              required |= {"uim-framework"} | {"uim-framework:" + p for p in "oop emf jsons service xml ui5 web yaml i18n".split()}
+          assert required <= names, required - names
+          for p in selected:
+              assert p.get("version") in (os.environ["FRAMEWORK_VERSION"], "v" + os.environ["FRAMEWORK_VERSION"]), p
+          print("Verified", len(selected), "Framework packages at", os.environ["FRAMEWORK_VERSION"])
+          PY
+              dub run --compiler="$DC"
+            )
+          done
+          printf 'Verified published Framework %s (%s) with Foundation %s\n' "$FRAMEWORK_VERSION" "$FRAMEWORK_SHA" "$FOUNDATION_VERSION" >> "$GITHUB_STEP_SUMMARY"
