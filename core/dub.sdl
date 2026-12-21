@@ -6,7 +6,7 @@ copyright "Copyright © 2018-2026, Ozan Nurettin Süel"
 license "Apache-2.0"
 
 // Dependencies
-dependency "uim-foundation" repository="git+https://github.com/UIMSolutions/uim-foundation.git" version="072969419b6edacc57c752501434fcdb73d2e5e3"
+dependency "uim-foundation" repository="git+https://github.com/UIMSolutions/uim-foundation.git" version="06926f450a178837e62331c3e37225e69af67bdd"
 dependency "vibe-d" version="~>0.10.7"
 dependency "colored" version="~>0.0.31"
 dependency "console-colors" version="~>1.3.1"

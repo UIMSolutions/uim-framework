@@ -6,14 +6,23 @@
 module uim.service.presentation.http.helpers.uuid.id;
 
 import uim.core;
+import uim.foundation.core.datatypes.uuids.uuid : foundationGenerateUuid = generateUuid;
 
 mixin(ShowModule!());
 
 @safe:
 UUID newUUID() {
-    return randomUUID();
+    return foundationGenerateUuid();
 }
 
 string newId() {
     return newUUID.to!string;
+}
+
+unittest {
+    import uim.foundation.core.datatypes.uuids.uuid : foundationIsUuidText = isUuidText;
+    assert(newUUID() != UUID.init);
+    auto text = newId();
+    assert(foundationIsUuidText(text));
+    assert(UUID(text) != UUID.init);
 }
