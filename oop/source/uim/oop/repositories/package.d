@@ -14,3 +14,5 @@ public:
     import uim.oop.repositories.repository;
     import uim.oop.repositories.specification;
     import uim.oop.repositories.unitofwork;
+    import uim.oop.repositories.query;
+    import uim.oop.repositories.batch;

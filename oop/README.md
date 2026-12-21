@@ -37,6 +37,27 @@ dub test :oop --compiler=ldc2
 
 These are intended commands; results depend on the compiler and resolved dependencies. See [CI workflows](../.github/workflows/).
 
+## Command and memento migration
+
+Portable patterns now live in `uim.foundation.oop.command`,
+`uim.foundation.oop.history` and `uim.foundation.oop.registry`.
+Framework's JSON-based command routing is in `uim.service.commands`.
+Import the Foundation types directly; prior BaseCommand, UndoableCommand,
+TextEditor, Light, Memento and caretaker classes are no longer the supported API.
+
+From `oop/`:
+
+```sh
+dub run --config=example_command --compiler=ldc2
+dub run --config=example_memento --compiler=ldc2
+dub test --compiler=ldc2
+```
+
+The two migrated test modules are explicitly included in the default configuration.
+Local history never represents an ACID transaction, audit log or durable workflow.
+For typed snapshots, copy mutable receiver state on capture and restore, and reconcile
+before discarding a blocked history. See [migration mapping](../docs/architecture/uim-base-command-migration.md).
+
 ## Known limitations
 
 The backlog contains experimental patterns; their availability is not guaranteed. See the [documentation standard](../DOCUMENTATION.md) for stability and example verification rules.
@@ -67,11 +88,11 @@ Comprehensive implementations of 27+ design patterns, organized by category:
 
 #### Behavioral Patterns
 - **Chains of Responsibility**: Pass requests along a chain of handlers
-- **Commands**: Encapsulate requests as objects
+- **Commands**: Foundation typed Command, CommandQueue and bounded local CommandHistory (see migrated examples below)
 - **Delegates**: Function delegation patterns
 - **Interpreters**: Define language grammars and interpret expressions
 - **Mediators**: Reduce coupling between communicating objects
-- **Mementos**: Capture and restore object state
+- **Mementos**: Caller-owned typed snapshots via Foundation snapshotAction and the same CommandHistory
 - **Observers**: Define one-to-many dependencies between objects
 - **States**: Alter behavior when internal state changes
 - **Strategies**: Define a family of algorithms

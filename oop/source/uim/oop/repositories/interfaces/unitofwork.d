@@ -10,7 +10,9 @@ mixin(ShowModule!());
 
 
 /**
- * Unit of Work interface for transactional operations.
+ * Unit of Work interface for applying/discarding staged operations.
+ * Atomic storage commit/rollback requires an implementation with an explicit
+ * transaction guarantee; this interface alone does not provide one.
  */
 interface IUnitOfWork {
   /**
@@ -19,7 +21,8 @@ interface IUnitOfWork {
   void commit();
 
   /**
-     * Rollback all pending changes.
+     * Discard pending changes or roll back a real transaction if supported.
+     * See the concrete implementation's guarantees.
      */
   void rollback();
 

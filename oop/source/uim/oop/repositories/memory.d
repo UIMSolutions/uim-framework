@@ -1,6 +1,7 @@
 module uim.oop.repositories.memory;
 
 import uim.oop;
+import std.exception : enforce;
 
 mixin(ShowModule!());
 
@@ -19,6 +20,7 @@ class MemoryRepository(K, V) : IRepository!(K, V) {
      *   keyExtractor = Function to extract K from value
      */
     this(K delegate(V) @safe keyExtractor) {
+        enforce(keyExtractor !is null, "MemoryRepository requires a key extractor");
         _keyExtractor = keyExtractor;
     }
 
@@ -63,10 +65,18 @@ class MemoryRepository(K, V) : IRepository!(K, V) {
      * Find an value by its K.
      */
     V findById(K key) {
-        if (auto value = key in _entities) {
-            return *value;
-        }
-        return V.init;
+        V value;
+        tryFindById(key, value);
+        return value;
+    }
+
+    /// Single lookup with explicit presence; V.init can be a stored value.
+    /// Like the rest of MemoryRepository, this is a single-owner operation.
+    bool tryFindById(K key, out V value) {
+        auto found = key in _entities;
+        if (found is null) return false;
+        value = *found;
+        return true;
     }
 
     /**
@@ -159,4 +169,22 @@ unittest {
   assert(repo.count() == 2);
   repo.clear();
   assert(repo.count() == 0);
+}
+
+unittest {
+    import std.exception : assertThrown;
+    auto repo = new MemoryRepository!(long, long)(value => value);
+    assertThrown(new MemoryRepository!(long, long)(null));
+    long found = 42;
+    assert(!repo.tryFindById(0, found) && found == long.init);
+    repo.add(0);
+    assert(repo.tryFindById(0, found) && found == 0);
+    repo.add(-1);
+    assert(repo.tryFindById(-1, found) && found == -1);
+    assert(repo.removeById(0) && !repo.tryFindById(0, found));
+    auto text = new MemoryRepository!(string, string)(value => value);
+    text.add("001");
+    string id;
+    assert(text.tryFindById("001", id) && id == "001");
+    assert(!text.tryFindById("1", id));
 }
