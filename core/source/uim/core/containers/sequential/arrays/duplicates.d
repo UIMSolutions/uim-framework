@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.duplicates;
 
 import uim.core;
+import foundation = uim.foundation.collections.arrays.duplicates;
 import uim.foundation.collections : duplicateCounts;
 import std.traits : isIntegral;
 
@@ -29,19 +30,16 @@ mixin(ShowModule!());
   * ```
   */
 size_t[T] duplicates(T)(T[] someValues) {
-  static if ((is(T == string) || is(T == wstring) || is(T == dstring) || isIntegral!T || is(T == bool))) {
+  static if (is(T == string) || is(T == wstring) || is(T == dstring) || isIntegral!T || is(T == bool)) {
     return duplicateCounts(someValues);
   } else {
-  size_t[T] results;
-  if (someValues.length < 2) {
-    return results; // No duplicates possible in arrays with less than 2 elements
-  }
-
-  someValues
-    .filter!(value => duplicates(someValues, value) > 0)
-    .each!(value => results[value] = duplicates(someValues, value));
-
-  return results;
+    // Preserve the legacy equality semantics for floating/custom key types.
+    size_t[T] results;
+    foreach (value; someValues) {
+      auto count = foundation.duplicates(someValues, value);
+      if (count > 0) results[value] = count;
+    }
+    return results;
   }
 }
 /// 
@@ -103,8 +101,7 @@ unittest {
   *   The count of duplicate occurrences of `search` in `values`, or 0 if there are no duplicates.
   */
 size_t duplicates(T)(T[] values, T search) {
-  auto result = values.filter!(value => value == search).count;
-  return result > 1 ? result - 1 : 0;
+  return foundation.duplicates(values, search);
 }
 ///
 unittest {

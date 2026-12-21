@@ -6,6 +6,7 @@
 module uim.core.containers.sequential.arrays.flatten;
 
 import uim.core;
+import foundation = uim.foundation.collections.arrays.flatten;
 
 mixin(ShowModule!());
 @safe:
@@ -19,9 +20,7 @@ mixin(ShowModule!());
     A one-dimensional array containing all elements from the inner arrays in order.
 */
 auto flatten(T)(T[][] values) {
-  T[] results;
-  () @trusted { results = values.reduce!((a, b) => a ~ b); }();
-  return results;
+  return foundation.flatten(values);
 }
 ///
 unittest {
@@ -48,4 +47,13 @@ unittest {
   // Test with mixed empty and non-empty inner arrays
   int[][] mixedArr = [[], [1, 2], [], [3], []];
   assert(mixedArr.flatten.equal([1, 2, 3]));
+}
+
+@safe unittest {
+  int[][] empty;
+  assert(flatten(empty).length == 0);
+  int[][] source = [[1], [2]];
+  auto result = flatten(source);
+  result[0] = 9;
+  assert(source[0][0] == 1);
 }
