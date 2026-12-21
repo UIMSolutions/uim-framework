@@ -55,7 +55,9 @@ class CssGroupRule : CssNode {
     if (_condition.length > 0) {
       sink.put(' ');
       // conditions may contain strings, as in @supports (content: "a: b")
-      sink.put(minified && !_condition.canFind('"') ? _condition.replace(": ", ":") : _condition);
+      sink.put(minified && !_condition.canFind('"') && !_condition.canFind('\'') &&
+        !_condition.canFind('\\') && !_condition.canFind("/*")
+        ? _condition.replace(": ", ":") : _condition);
     }
     sink.put(minified ? "{" : " {");
     foreach (entry; _entries) {

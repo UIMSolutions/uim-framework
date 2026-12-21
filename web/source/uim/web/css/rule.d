@@ -61,6 +61,21 @@ class CssRule : CssNode {
     return store(property, value, true);
   }
 
+  /// Appends a declaration without replacing previous declarations. Use for
+  /// parsed CSS and ordered browser fallbacks, not for untrusted CSS input.
+  auto append(string property, string value, bool important = false) {
+    _declarations ~= Declaration(property, value, important);
+    return this;
+  }
+
+  /// All declarations, including duplicates, in source order. Detached snapshot.
+  CssDeclaration[] declarations() const {
+    CssDeclaration[] result;
+    foreach (declaration; _declarations)
+      result ~= new CssDeclaration(declaration.property, declaration.value, declaration.important);
+    return result;
+  }
+
   /// Applies declaration strings, e.g. rule.apply(flexCenter, margin(px(8))) (fluent interface)
   auto apply(string[] declarations...) {
     foreach (declaration; declarations.map!(text => parseCssDeclarations(text)).joiner) {
@@ -80,13 +95,13 @@ class CssRule : CssNode {
     return declarationIndex(property) >= 0;
   }
 
-  /// Returns the value of a declared property
+  /// Returns the first declared value (not a browser cascade evaluation).
   string get(string property) const {
     auto index = declarationIndex(property);
     return index < 0 ? null : _declarations[index].value;
   }
 
-  /// All declared property names in insertion order
+  /// All declared property names in insertion order, including appended duplicates
   string[] properties() const {
     string[] names;
     foreach (declaration; _declarations) {
@@ -132,6 +147,15 @@ class CssRule : CssNode {
     } else {
       _declarations[index].value = value;
       _declarations[index].important = important;
+      // set() is an explicit replacement, unlike append(). Preserve the first
+      // occurrence's position but drop other occurrences of the same name.
+      size_t write = cast(size_t) index + 1;
+      foreach (i; write .. _declarations.length) {
+        if (_declarations[i].property != property) {
+          _declarations[write++] = _declarations[i];
+        }
+      }
+      _declarations.length = write;
     }
     return this;
   }
@@ -211,4 +235,15 @@ unittest {
   assert(cssRule("a").minify == "a{}");
   assert(cssRule("a").set("b", "1").setImportant("c", "2").minify == "a{b:1;c:2!important}");
   assert(cssRule("a").set("content", `"x; y { z }"`).minify == `a{content:"x; y { z }"}`);
+}
+
+unittest {
+  auto rule = cssRule("a").append("display", "block").append("color", "red")
+    .append("display", "grid", true);
+  assert(rule.properties == ["display", "color", "display"]);
+  assert(rule.declarations[2].important);
+  assert(rule.minify == "a{display:block;color:red;display:grid!important}");
+  rule.set("display", "flex");
+  assert(rule.properties == ["display", "color"]);
+  assert(rule.minify == "a{display:flex;color:red}");
 }
