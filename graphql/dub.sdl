@@ -1,0 +1,12 @@
+name "graphql"
+description "GraphQL executable document syntax and single-operation selection (preview)"
+authors "Ozan Nurettin Süel"
+license "Apache-2.0"
+targetType "library"
+targetName "uim-graphql"
+targetPath "build"
+sourcePaths "source"
+importPaths "source"
+
+// Foundation JSON codec is available through the Framework core pin.
+dependency "uim-framework:core" path=".."

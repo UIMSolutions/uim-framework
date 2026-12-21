@@ -17,6 +17,7 @@ Modular D libraries for application development. Licensed under [Apache-2.0](LIC
 | [`uim-framework:web`](web/README.md) | Web utilities for HTML, CSS, JavaScript, HTTP, URLs and PWA. | Preview |
 | [`uim-framework:yaml`](yaml/README.md) | YAML utilities built on dyaml. | Stable candidate |
 | [`uim-framework:i18n`](i18n/README.md) | Internationalization, translation formats and connectors. | Preview |
+| [`uim-framework:graphql`](graphql/README.md) | Bounded GraphQL document parser and operation selection (no execution). | Preview |
 
 ## Build and test
 

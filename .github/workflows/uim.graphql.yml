@@ -1,0 +1,25 @@
+name: uim-graphql
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [ldc-latest, dmd-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
+        with:
+          compiler: ${{ matrix.compiler }}
+      - name: Build and test GraphQL subpackage
+        run: |
+          dub build :graphql --compiler="$DC"
+          dub test :graphql --compiler="$DC"
