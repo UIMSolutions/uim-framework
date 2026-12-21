@@ -4,6 +4,7 @@
 
 - Foundation pin `06926f450a178837e62331c3e37225e69af67bdd` and canonical service UUID generation (#43), with full UUID format and numeric, text and composite identifier contracts retained.
 - Public consolidation scope documented (#42); historical aggregate `uim` archived, no package withdrawal.
+- Restore four published geographic import paths as Foundation forwarding modules; retain canonical type identity and stricter input validation. No binary or invalid-input behavior compatibility is implied.
 - Release readiness: [actual published baselines and audit](docs/architecture/release-readiness-2026-12-21.md). No new release published.
 
 ## Historical preparation notes — v26.12.2
