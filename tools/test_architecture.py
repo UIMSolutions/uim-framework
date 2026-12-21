@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from check_architecture import (
-    check_graph, check_manifests, generated, PIN, FOUNDATION_URL,
+    check_graph, check_manifests, generated, FOUNDATION_VERSION, FOUNDATION_DEPENDENCY,
     check_foundation_facades, FOUNDATION_FACADES, ROOT, VIBE_D_CONSTRAINT,
     check_service_store_modules,
 )
@@ -67,7 +67,7 @@ class ArchitectureTests(unittest.TestCase):
             'dependency ":oop" version="*"\n' + vibe, encoding="utf-8")
         core = root / "core/dub.sdl"
         oop = root / "oop/dub.sdl"
-        pin = f'dependency "uim-foundation" repository="{FOUNDATION_URL}" version="{PIN}"\n'
+        pin = FOUNDATION_DEPENDENCY + "\n"
         core.write_text(pin + vibe, encoding="utf-8")
         oop.write_text('dependency "uim-framework:core" path=".."\n', encoding="utf-8")
         return core, oop
@@ -78,13 +78,44 @@ class ArchitectureTests(unittest.TestCase):
             core, oop = self.write_manifest_fixture(root)
             baseline = core.read_text(encoding="utf-8")
             check_manifests(root)
-            core.write_text(baseline.replace(PIN, "main"), encoding="utf-8")
+            core.write_text(baseline.replace(FOUNDATION_VERSION, "main"), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "pinned"):
                 check_manifests(root)
             core.write_text(baseline, encoding="utf-8")
             oop.write_text(baseline, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "exactly one"):
                 check_manifests(root)
+
+    def test_registry_dependency_and_selections(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            core, oop = self.write_manifest_fixture(root)
+            baseline = core.read_text(encoding="utf-8")
+            for invalid in (
+                FOUNDATION_DEPENDENCY.replace("==", "~>"),
+                FOUNDATION_DEPENDENCY.replace(FOUNDATION_VERSION, "0.1.1"),
+                FOUNDATION_DEPENDENCY + ' repository="git+https://example.invalid/repo.git"',
+                FOUNDATION_DEPENDENCY + ' path="../foundation"',
+                FOUNDATION_DEPENDENCY + ' version="*"',
+            ):
+                core.write_text(baseline.replace(FOUNDATION_DEPENDENCY, invalid))
+                with self.assertRaisesRegex(ValueError, "pinned"):
+                    check_manifests(root)
+            core.write_text(baseline.replace(FOUNDATION_DEPENDENCY, ""))
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                check_manifests(root)
+            core.write_text(baseline)
+            lock = root / "dub.selections.json"
+            for selection in (FOUNDATION_VERSION, {"version": FOUNDATION_VERSION}):
+                lock.write_text(json.dumps({"versions": {"uim-foundation": selection}}))
+                check_manifests(root)
+            for selection in ("0.1.1", {"version": "0.1.1"},
+                              {"version": FOUNDATION_VERSION, "repository": "git+https://example.invalid"},
+                              {"version": FOUNDATION_VERSION, "path": "../foundation"}):
+                lock.write_text(json.dumps({"versions": {"uim-foundation": selection}}))
+                with self.assertRaisesRegex(ValueError, "stale Foundation selection"):
+                    check_manifests(root)
 
     def test_vibe_d_constraint(self):
         with tempfile.TemporaryDirectory() as directory:

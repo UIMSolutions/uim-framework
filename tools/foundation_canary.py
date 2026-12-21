@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 
-from check_architecture import PIN, FOUNDATION_URL, check_manifests, check_ecosystem_pin
+from check_architecture import FOUNDATION_DEPENDENCY, check_manifests, check_ecosystem_pin
 
 
 def prepare(framework, foundation):
@@ -23,7 +23,7 @@ def prepare(framework, foundation):
     check_ecosystem_pin(framework)
     manifest = framework / "core/dub.sdl"
     original = manifest.read_text(encoding="utf-8")
-    expected = f'dependency "uim-foundation" repository="{FOUNDATION_URL}" version="{PIN}"'
+    expected = FOUNDATION_DEPENDENCY
     if original.splitlines().count(expected) != 1:
         raise ValueError("Expected exactly one canonical pinned dependency")
     local = os.path.relpath(foundation, manifest.parent).replace(os.sep, "/")
