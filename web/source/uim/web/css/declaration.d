@@ -155,7 +155,11 @@ unittest {
 
   assert(parseCssDeclarations(`background: url("a;b.png"); content: "x;y"`).length == 2);
   assert(parseCssDeclarations("background: url(data:image/png;base64,AA==); color: red").length == 2);
-  assert(parseCssDeclarations(`content: "a\\"; b"; color: red`).length == 2);
+  // A single backslash escapes the quote in a D raw string.
+  assert(parseCssDeclarations(`content: "a\"; b"; color: red`).length == 2);
+  // Two backslashes escape each other; the later quote is unmatched.
+  import std.exception : assertThrown;
+  assertThrown(parseCssDeclarations(`content: "a\\"; b"; color: red`));
   assert(parseCssDeclarations("").length == 0);
   assert(parseCssDeclarations("no colon here").length == 0);
 }
