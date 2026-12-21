@@ -16,6 +16,8 @@ dependency "uim-framework:core" path=".."
 // Configurations
 configuration "default" {
 	targetType "library"
+	// Explicit migrated regression modules, included in normal dub test.
+	sourceFiles "tests/patterns/commands.d" "tests/patterns/mementos.d"
 }
 
 configuration "modules" {
@@ -55,4 +57,18 @@ configuration "examples_plists" {
   sourcePaths "source" "examples"
   importPaths "source" "examples"
   mainSourceFile "examples/plists.d"
+}
+
+configuration "example_command" {
+  targetType "executable"
+  sourcePaths "source"
+  sourceFiles "examples/command.d"
+  mainSourceFile "examples/command.d"
+}
+
+configuration "example_memento" {
+  targetType "executable"
+  sourcePaths "source"
+  sourceFiles "examples/memento.d"
+  mainSourceFile "examples/memento.d"
 }

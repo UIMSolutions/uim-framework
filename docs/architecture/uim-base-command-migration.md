@@ -1,7 +1,7 @@
 # UIM Base command consolidation
 
 Source: UIM Base main `8ac97beb1ffd88886f2afb9b337d7cfd2685ac96`.
-Foundation: `8c6a066d54b3692eefd0a5ca736918b5186ae249`.
+Foundation: `1887ca96f52093ffbe28681b01c7c9fb4eb91f65` (verified Foundation PR #85 merge).
 The Framework integration candidate is PR #37. This is a staged migration, not
 a claim of source compatibility with every Base class.
 
@@ -15,7 +15,7 @@ a claim of source compatibility with every Base class.
 | `commands/exceptions/**` | Foundation `ErrorInfo`, `Result` and `FoundationException`; no duplicate exception hierarchy. Unknown names are explicit not-found failures. Technical exceptions propagate. |
 | `commands/package.d`, `tests/**` | Opt-in `uim.commands` import and active unit tests in the service subpackage. Legacy class methods are not emulated. |
 | `oop/patterns/commands/command.d`, `interfaces.d`, `helpers/package.d`, `package.d` | Foundation typed command and existing `CommandQueue`. Invoker/macro/composite orchestration belongs in explicit application use cases or the queue, not a second executor. |
-| `oop/patterns/commands/undoable.d` and command history/reversal | Pending independent compensation contract and consumer audit. Do not equate undo of domain operations with an ACID rollback or copy the legacy history logic. |
+| `oop/patterns/commands/undoable.d` and command history/reversal | Foundation `ReversibleAction`, bounded `CommandHistory`, `snapshotAction` (PR #85); domain compensation remains separate. |
 
 ## API
 
@@ -57,12 +57,37 @@ assert(result.value.get!string == "001");
 - Test coverage includes typed JSON IDs (numeric zero, leading-zero text and
   UUID), instance isolation, exact names, factory lifetime, duplicate rejection,
   guard ordering, bad results, exceptions, and queue failure/retention.
-- Legacy Framework OOP command examples/tests still require an explicit
-  audit/migration; they are not a supported compatibility API.
+- Migrated both Framework OOP command/memento examples and regression test modules to direct Foundation imports; old toy classes are not a supported compatibility API.
 
 ## Retirement gate
 
-The Base command functionality above is mapped to the targets; legacy undo,
-history, examples and downstream compatibility must still be reviewed. Require
+The Base command and local memento roles above are mapped to the targets; downstream compatibility and the separate domain compensation contract remain open. Require
 Foundation/Framework build and test success and exact private ERP candidate
 validation before merging or archiving Base. No Base files are deleted here.
+
+
+## Foundation PR #85 adoption
+
+Only Core declares the Foundation dependency; its exact pin, architecture
+check and independent ecosystem baseline move together, after Foundation
+main CI succeeded for `1887ca96f52093ffbe28681b01c7c9fb4eb91f65`.
+
+The old Framework examples and tests referenced symbols absent from the active
+OOP package and conflated local undo with transactional rollback. Their useful
+behaviors are now exercised by the existing typed Command, Queue, Registry,
+History and snapshot adapters:
+
+| Legacy test/example group | Replacement |
+| --- | --- |
+| Basic invocation, invoker, remote buttons, parameterized commands | Typed Command and Registry exact lookup/duplicate rejection |
+| Queue, macro, multi-command/nested execution | Sequential queue with acknowledged progress; partial failure retention |
+| Undoable commands, text editing, lights/brightness, complex undo/redo | Explicit local snapshots, reversible actions, bounded history, branch discard and uncertainty blocking |
+| Basic/generic/versioned mementos, caretaker, game saves | Typed value snapshots and Registry; caller-owned metadata, missing vs initial state, compile-time type rejection |
+| Editor history, cursor position, config and mutable inventory | Value state and one CommandHistory, explicit deep-enough copies at capture/restore |
+| Transaction-like behavior, action log, toy domain methods | Not generic OOP contracts. Business compensation, storage transactions, immutable audit logs and application-specific behavior belong outside this primitive. |
+
+The old class-specific assertions are replaced, not silently counted as
+passing tests. The default OOP DUB configuration explicitly compiles the two
+migrated test modules; OOP CI also runs both standalone example configurations.
+No new Foundation wrapper or dependency, no unsafe const casts, no generic
+deep copy, and no new global history or receiver classes.
