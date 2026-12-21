@@ -78,7 +78,7 @@ void main() @safe {
 @safe void testPinnedIdentifierInvariants() {
     import std.uuid : UUID;
     import std.exception : assertThrown;
-    import uim.foundation.core.datatypes.identifiers.typed : StringId, LongId, UuidId;
+    import uim.foundation.core.datatypes.identifiers.typed : StringId, LongId, UuidId, TypedIdentifier;
     import uim.foundation.types.images.raster : Raster;
     import uim.foundation.oop.observer : Observer;
     import uim.core.datatypes.jsons.convert : toJson, fromIdentifierJson;
@@ -98,6 +98,20 @@ void main() @safe {
     auto event = Event.parse("12345678-1234-1234-1234-123456789abc");
     assertThrown(event.value(UUID.init));
     assert(fromIdentifierJson!Event(toJson(event)) == event);
+
+    // ERP composite keys are typed values; no implicit formatting or coercion.
+    struct DocumentKey {
+        enum isIdentifierKey = true;
+        string company;
+        ushort year;
+        string number;
+    }
+    alias Document = TypedIdentifier!("Document", DocumentKey);
+    auto document = Document.fromValue(DocumentKey("1000", 2026, "000123"));
+    assert(document.isAssigned && document.value.number == "000123");
+    assert(document != Document.fromValue(DocumentKey("2000", 2026, "000123")));
+    static assert(!is(Document == Text));
+    assert(!Document.init.isAssigned);
 
     // Check that the upgraded public modules resolve through Framework's sole
     // Foundation dependency. Foundation's own CI tests their behavior.

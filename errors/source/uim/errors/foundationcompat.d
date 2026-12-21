@@ -111,3 +111,37 @@ bool tryLegacyError(const ref ErrorInfo source, LegacyErrorMapping mapping,
     assert(pipeline.process(legacy) is null && logged == 2);
     assert(info.issues.length == 2);
 }
+
+
+// The existing Framework facade remains a Core compatibility contract.
+// New structured reports use Foundation directly and cross the boundary explicitly.
+unittest {
+    import structured = uim.foundation.errors;
+    structured.ValidationResult report;
+    report.addWarning("name.short", "name", "Short name");
+    assert(report.isValid);
+    structured.ValidationResult required;
+    required.addError("id.required", "id", "Required");
+    report.merge(required);
+    assert(!report.isValid && report.issues().length == 2);
+
+    ValidationResult legacy;
+    assert(structured.tryLegacyValidation(report, legacy));
+    assert(!legacy.isValid && legacy.issues.length == 2);
+    assert(legacy.issues[0].severity == ValidationSeverity.warning);
+    assert(legacy.issues[1].field == "id");
+
+    ErrorInfo info;
+    assert(tryValidationError(legacy, info));
+    assert(info.issues.length == 2);
+
+    structured.ValidationResult restored;
+    assert(structured.tryModernValidation(legacy, restored));
+    assert(restored.issues()[1].error.code.value == "id.required");
+
+    // Critical issues are not representable in the old two-level severity model.
+    report.add("id", structured.ErrorInfo(structured.ErrorCode("id.critical"),
+        "Critical", structured.ErrorCategory.validation, structured.Severity.critical));
+    assert(!structured.tryLegacyValidation(report, legacy));
+    assert(legacy.issues.length == 2);
+}

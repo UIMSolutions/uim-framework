@@ -38,3 +38,12 @@ The root manifest no longer lists commented-out historical package declarations.
 ## Acceptance gates
 
 Run the architecture check and package CI; then test Neko Platform and business application consumers before deprecation or removal. Keep Foundation errors diagnostic-only until an explicit redaction/transport policy is applied. See [compatibility history](foundation-compatibility.md) for precise fallbacks.
+
+
+## Pinned Foundation update — 2026-12-21
+
+Candidate Foundation commit `072969419b6edacc57c752501434fcdb73d2e5e3` replaces `1887ca96f52093ffbe28681b01c7c9fb4eb91f65` in core's sole direct dependency, the architecture contract and the independent ecosystem baseline. The 11-commit delta includes identifier helper/refactoring changes, Plist and the structured validation report API (Foundation #88). DMD and LDC builds/tests, architecture and documentation passed on that Foundation main commit. No lockfile containing Foundation is tracked at the candidate Framework base; do not fabricate a selection.
+
+Existing `uim.errors.ValidationResult` remains the Core compatibility contract. New structured reports should use `uim.foundation.errors.ValidationResult` and explicit `tryLegacyValidation`/`tryModernValidation` at representable boundaries. The Framework regression test covers ordered diagnostics, warning/error severity, round-trip conversion, and nonrepresentable critical severity; the ecosystem fixture checks a composite document key as well as existing numeric, text and UUID invariants. No implicit conversions, public signature changes, or second Foundation dependency.
+
+Merge gate: all public package/architecture/ecosystem CI of this candidate, plus successful private ERP validation on the exact candidate (previous ERP PR #14 is not a pass). Do not merge solely on the successful Foundation CI. After merge, repeat main CI and private validation for the exact merged SHA.
