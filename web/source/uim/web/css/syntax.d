@@ -96,7 +96,7 @@ package struct CssScanner {
   CssSpan readUntil(string stops) {
     size_t start = pos, bang = size_t.max;
     char[] closers;
-    char quote;
+    char quote = 0; // D char.init is 0xFF, not the no-quote sentinel.
     while (!eof) {
       char c = peek;
       if (c == '\\') {
@@ -193,4 +193,18 @@ package string[] splitCssSelectors(string input, size_t maxNesting = 64) {
     if (span.delimiter == '\0') return parts;
     scan.expect(',');
   }
+}
+
+unittest {
+  auto scan = CssScanner("color:red; content:\"a;b\";", 100, 8);
+  assert(scan.readUntil(":").text == "color");
+  scan.expect(':');
+  assert(scan.readUntil(";").text == "red");
+  scan.expect(';');
+  scan.skipTrivia();
+  assert(scan.readUntil(":").text == "content");
+  scan.expect(':');
+  assert(scan.readUntil(";").text == "\"a;b\"");
+  scan.expect(';');
+  assert(scan.eof);
 }
