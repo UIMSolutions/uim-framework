@@ -6,7 +6,7 @@
 module uim.service.helpers.helper;
 
 import std.process : environment;
-import std.uuid : randomUUID;
+import uim.foundation.core.datatypes.uuids.uuid : foundationGenerateUuid = generateUuid;
 
 import std.datetime : Clock;
 import uim.service;
@@ -284,11 +284,19 @@ long currentTimestamp() {
 */
 
 string generateId() {
-  return randomUUID().toString;
+  return foundationGenerateUuid().toString;
 }
 /*
   private string generateId() @safe {
     import std.random : uniform;
     return "pol-" ~ currentTimestamp.to!string ~ "-" ~ uniform(1000, 9999).to!string;
   } 
-*/ 
+*/
+
+unittest {
+  import uim.foundation.core.datatypes.uuids.uuid : foundationIsUuidText = isUuidText;
+  auto generated = generateId();
+  assert(foundationIsUuidText(generated));
+  assert(UUID(generated) != UUID.init);
+  assert(foundationIsUuidText(createId()));
+}

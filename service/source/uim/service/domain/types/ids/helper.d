@@ -9,7 +9,8 @@ import uim.service;
 import uim.foundation.core.datatypes.identifiers.typed : TypedIdentifier;
 import uim.core.datatypes.jsons.convert : fromIdentifierJson, toJson;
 import std.traits : isIntegral, isInstanceOf, Unqual;
-import std.uuid : UUID, randomUUID;
+import std.uuid : UUID;
+import uim.foundation.core.datatypes.uuids.uuid : foundationGenerateUuid = generateUuid;
 
 mixin(ShowModule!());
 
@@ -65,13 +66,13 @@ T serviceInitialEntityId(T)() {
     static if (is(T.Representation == string)) {
         return serviceIdFromText!T(generateId());
     } else static if (is(T.Representation == UUID)) {
-        return T.fromValue(randomUUID());
+        return T.fromValue(foundationGenerateUuid());
     } else static if (isInstanceOf!(TypedIdentifier, T)) {
         return T.init;
     } else static if (isIntegral!T) {
         throw new UIMValidationException("Supply an explicit numeric entity ID");
     } else static if (is(T == UUID)) {
-        return randomUUID();
+        return foundationGenerateUuid();
     } else static if (is(T == string)) {
         return generateId();
     } else {
@@ -111,4 +112,35 @@ unittest {
     ApplicationId[] appIds = toApplicationId(["1", "2", "3"]);
     assert(hasId(appIds, serviceIdFromText!ApplicationId("1")));
     assert(!hasId(appIds, serviceIdFromText!ApplicationId("4")));
+}
+
+unittest {
+    import std.exception : assertThrown;
+    import uim.foundation.core.datatypes.uuids.uuid : foundationIsUuidText = isUuidText;
+    import uim.foundation.core.datatypes.identifiers.typed : LongId, UuidId;
+
+    auto text = serviceInitialEntityId!TenantId();
+    assert(text.isAssigned && foundationIsUuidText(text.value));
+    assert(serviceIdFromText!TenantId("000123").value == "000123");
+    assert(foundationIsUuidText(serviceInitialEntityId!string()));
+
+    auto raw = serviceInitialEntityId!UUID();
+    assert(raw != UUID.init);
+    auto typed = serviceInitialEntityId!(UuidId!"ServiceTest")();
+    assert(typed.isAssigned && typed.value != UUID.init);
+
+    alias Number = LongId!"ServiceTest";
+    assert(!serviceInitialEntityId!Number().isAssigned);
+    assert(!serviceEntityIdIsUnassigned(Number.fromValue(0)));
+    assert(!serviceEntityIdIsUnassigned(0L));
+    assertThrown!UIMValidationException(serviceInitialEntityId!long());
+
+    struct Key {
+        enum isIdentifierKey = true;
+        string company;
+        long record;
+    }
+    alias Composite = TypedIdentifier!("ServiceTest", Key);
+    assert(!serviceInitialEntityId!Composite().isAssigned);
+    assert(!serviceEntityIdIsUnassigned(Composite.fromValue(Key("0001", 0))));
 }
