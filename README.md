@@ -1,3 +1,8 @@
+![DUB License](https://img.shields.io/dub/l/uim-framework)
+![DUB Version](https://img.shields.io/dub/v/uim-framework)
+![DUB Downloads](https://img.shields.io/dub/dm/uim-framework) 
+![DUB Score](https://img.shields.io/dub/score/uim-framework)
+
 # UIM Framework
 
 Modular D libraries for application development. Licensed under [Apache-2.0](LICENSE).
