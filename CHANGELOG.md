@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased — next candidate (version to be reviewed)
+## 26.12.3 (GitHub release; stable DUB indexing pending)
 
-- Foundation pin `06926f450a178837e62331c3e37225e69af67bdd` and canonical service UUID generation (#43), with full UUID format and numeric, text and composite identifier contracts retained.
+- Canonical service UUID generation (#43); numeric, text, UUID and composite identifier contracts retained. Framework now requires exact published Foundation `0.2.0` (#48), source commit `82194d7d66cd80730dcd98143201b765f42ded7d`.
 - Public consolidation scope documented (#42); historical aggregate `uim` archived, no package withdrawal.
 - Restore four published geographic import paths as Foundation forwarding modules; retain canonical type identity and stricter input validation. No binary or invalid-input behavior compatibility is implied.
-- Release readiness: [actual published baselines and audit](docs/architecture/release-readiness-2026-12-21.md). No new release published.
+- Published [v26.12.3-rc.1](https://github.com/UIMSolutions/uim-framework/releases/tag/v26.12.3-rc.1) and [v26.12.3](https://github.com/UIMSolutions/uim-framework/releases/tag/v26.12.3) at the same verified commit `59b365b12605bd8ceabf7a5263a6b0ac0d18f6bd`. The RC passed independent DUB consumer validation; stable registry indexing still pending as of 2026-12-22. See the [release record](docs/architecture/release-readiness-2026-12-21.md).
 
 ## Historical preparation notes — v26.12.2
 

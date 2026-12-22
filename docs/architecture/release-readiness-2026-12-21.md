@@ -41,3 +41,17 @@ Do not publish stable v0.2.0 until the registry gate, all applicable public CI, 
 ## Stable Foundation rollout candidate
 
 The proposed exact registry dependency is `==0.2.0`, with expected release source SHA `82194d7d66cd80730dcd98143201b765f42ded7d`. The RC and proposed release tree differ only in five documentation files. Do not open the rollout PR until the exact stable tag exists and DUB lists the version. The stable gate tests the committed manifest, not an edited Framework manifest. The ecosystem tests preserve the independent source baseline and all four public Platform configurations, and verify resolved Foundation versions; the isolated clean Git Framework consumer also checks its graph. The architecture guard rejects alternate Git/path dependencies and stale selections; the disposable forward canary remains supported. No private tests, published Framework version, or ABI claim.
+
+
+## Publication record — 2026-12-22
+
+- Foundation [v0.2.0](https://github.com/UIMSolutions/uim-foundation/releases/tag/v0.2.0) is published at `82194d7d66cd80730dcd98143201b765f42ded7d`; exact registry resolution succeeded. [Framework #48](https://github.com/UIMSolutions/uim-framework/pull/48) is merged, and all 15 main workflows succeeded after publication and selective failed-job retries.
+- Framework [v26.12.3-rc.1](https://github.com/UIMSolutions/uim-framework/releases/tag/v26.12.3-rc.1) and stable [v26.12.3](https://github.com/UIMSolutions/uim-framework/releases/tag/v26.12.3) point to the exact same tested commit `59b365b12605bd8ceabf7a5263a6b0ac0d18f6bd`.
+- [Independent RC registry consumer workflow](https://github.com/UIMSolutions/uim-framework/actions/runs/50902391498) passed: 12 Framework entries in the aggregate graph, 4 in the targeted graph, 17 Foundation entries in both; LDC linked and ran both applications.
+- Stable tag case was initially uppercase; the canonical lowercase tag now exists at the verified SHA. The [DUB registry](https://code.dlang.org/packages/uim-framework) still lists only the RC as of this check, so do not adopt stable in downstream manifests yet.
+
+## Repeatable published-package gate
+
+The workflow **Framework published release registry validation** accepts exact version, revision and Foundation version inputs. Once merged, run it manually from Actions when the stable package is indexed. For this release use `26.12.3`, `59b365b12605bd8ceabf7a5263a6b0ac0d18f6bd`, `0.2.0`. It validates the lowercase Git tag and DUB metadata before resolving dependencies in an isolated cache. It executes aggregate and core/errors-only consumers without local dependency paths or Git fallback.
+
+If indexing is delayed, the package maintainer can request an update in [DUB My Packages](https://code.dlang.org/my_packages/uim-framework). Never move a published tag to trigger indexing. A successful RC test is not a successful stable registry test. Source compatibility is not binary ABI, persisted type-name, database, or universal downstream compatibility.
