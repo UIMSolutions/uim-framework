@@ -17,3 +17,6 @@ public:
   import uim.web.css.stylesheet;
   import uim.web.css.units;
   import uim.web.css.variables;
+
+  import uim.web.css.parser : CssParseLimits, parseCssStyleSheet;
+  import uim.web.css.syntax : CssParseException;

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from check_architecture import PIN, FOUNDATION_URL, VIBE_D_CONSTRAINT, check_ecosystem_pin
+from check_architecture import PIN, FOUNDATION_VERSION, FOUNDATION_DEPENDENCY, VIBE_D_CONSTRAINT, check_ecosystem_pin
 from foundation_canary import prepare, verify
 
 
@@ -20,7 +20,7 @@ class FoundationCanaryTests(unittest.TestCase):
         (framework / "dub.sdl").write_text('subPackage "core"\ndependency ":core" version="*"\n' + vibe,
                                            encoding="utf-8")
         manifest = framework / "core/dub.sdl"
-        manifest.write_text(f'dependency "uim-foundation" repository="{FOUNDATION_URL}" version="{PIN}"\n' + vibe,
+        manifest.write_text(FOUNDATION_DEPENDENCY + "\n" + vibe,
                             encoding="utf-8")
         workflow = framework / ".github/workflows/uim-ecosystem.yml"
         workflow.write_text(f"          - repo: uim-foundation\n            ref: {PIN}\n", encoding="utf-8")
@@ -47,13 +47,13 @@ class FoundationCanaryTests(unittest.TestCase):
             self.assertEqual(original, manifest.read_text())
             workflow.write_text(f"          - repo: uim-foundation\n            ref: {PIN}\n")
             for invalid in ("~main", "main", "a" * 40):
-                manifest.write_text(original.replace(PIN, invalid))
+                manifest.write_text(original.replace(FOUNDATION_VERSION, invalid))
                 with self.assertRaisesRegex(ValueError, "pinned"):
                     prepare(framework, foundation)
-            manifest.write_text(original.replace(f'version="{PIN}"', f'version="{PIN}" version="~main"'))
+            manifest.write_text(original.replace(FOUNDATION_DEPENDENCY, FOUNDATION_DEPENDENCY + ' version="~main"'))
             with self.assertRaisesRegex(ValueError, "pinned"):
                 prepare(framework, foundation)
-            manifest.write_text(original.replace(PIN, "~main"))
+            manifest.write_text(original)
             with patch("check_architecture.PIN", "~main"):
                 with self.assertRaisesRegex(ValueError, "pinned"):
                     prepare(framework, foundation)

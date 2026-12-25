@@ -1,0 +1,111 @@
+name: Foundation stable release registry validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/uim-foundation-release-candidate.yml'
+      - 'tools/check_foundation_release_graph.py'
+      - 'tools/check_architecture.py'
+      - 'core/dub.sdl'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/uim-foundation-release-candidate.yml'
+      - 'tools/check_foundation_release_graph.py'
+      - 'tools/check_architecture.py'
+      - 'core/dub.sdl'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  FOUNDATION_VERSION: "0.2.0"
+  FOUNDATION_SHA: "82194d7d66cd80730dcd98143201b765f42ded7d"
+jobs:
+  registry-consumers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: framework
+      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
+        with:
+          compiler: ldc-latest
+      - name: Verify published tag and isolate DUB cache
+        run: |
+          set -eu
+          ref="refs/tags/v$FOUNDATION_VERSION"
+          refs=$(git ls-remote https://github.com/UIMSolutions/uim-foundation.git "$ref" "$ref^{}")
+          actual=$(printf '%s\n' "$refs" | awk -v ref="$ref" '$2 == ref {raw=$1} $2 == ref "^{}" {peeled=$1} END {print (peeled ? peeled : raw)}')
+          test "$actual" = "$FOUNDATION_SHA"
+          cd "$GITHUB_WORKSPACE/framework"
+          python3 -c 'import sys, os; sys.path.insert(0,"tools"); from check_architecture import PIN, FOUNDATION_VERSION; assert PIN == os.environ["FOUNDATION_SHA"] and FOUNDATION_VERSION == os.environ["FOUNDATION_VERSION"]'
+          mkdir -p "$RUNNER_TEMP/uim-release-dub"
+          echo "DUB_HOME=$RUNNER_TEMP/uim-release-dub" >> "$GITHUB_ENV"
+          command -v dub
+          dub --version
+      - name: Resolve stable release from DUB registry and run standalone fixture
+        run: |
+          set -eu
+          work="$RUNNER_TEMP/foundation-registry-consumer"
+          mkdir -p "$work/source"
+          cat > "$work/dub.sdl" <<EOF
+          name "foundation-registry-consumer"
+          targetType "executable"
+          sourcePaths "source"
+          dependency "uim-foundation" version="==$FOUNDATION_VERSION"
+          EOF
+          cat > "$work/source/app.d" <<'EOF'
+          import uim.foundation.core : StringId, LongId, UuidId;
+          import uim.foundation.ini : parseIni;
+          import uim.foundation.plist : parsePlistXml, serializePlistXml;
+          void main() {
+              assert(StringId!"Material".fromValue("000123").value == "000123");
+              assert(LongId!"Record".fromValue(0).isAssigned);
+              assert(UuidId!"Event".parse("12345678-1234-1234-1234-123456789abc").isAssigned);
+              auto ini = parseIni("[app]\nname=demo");
+              string name;
+              assert(ini.tryGet("app", "name", name) && name == "demo");
+              auto plist = parsePlistXml(`<plist version="1.0"><string>000123</string></plist>`);
+              assert(parsePlistXml(serializePlistXml(plist)).asString == "000123");
+          }
+          EOF
+          cd "$work"
+          dub describe --compiler="$DC" > resolved.json
+          python3 "$GITHUB_WORKSPACE/framework/tools/check_foundation_release_graph.py" resolved.json "$FOUNDATION_VERSION"
+          dub run --compiler="$DC"
+      - name: Build Framework and run public consumer with committed registry dependency
+        working-directory: framework
+        run: |
+          set -eu
+          dub describe --compiler="$DC" > "$RUNNER_TEMP/framework-stable-graph.json"
+          python3 tools/check_foundation_release_graph.py "$RUNNER_TEMP/framework-stable-graph.json" "$FOUNDATION_VERSION"
+          dub build --compiler="$DC"
+          cd tests/ecosystem
+          dub describe --compiler="$DC" > "$RUNNER_TEMP/fixture-stable-graph.json"
+          python3 ../../tools/check_foundation_release_graph.py "$RUNNER_TEMP/fixture-stable-graph.json" "$FOUNDATION_VERSION"
+          dub run --compiler="$DC"
+      - uses: actions/checkout@v4
+        with:
+          repository: UIMSolutions/neko-platform
+          ref: 4b682e9a6bcb014372c120d6a7d170ad1bc44209
+          path: platform
+      - name: Validate public platform open configuration against registry prerequisite
+        working-directory: platform
+        run: |
+          set -eu
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("dub.sdl")
+          s = p.read_text()
+          for package in ("oop", "service", "jsons"):
+              old = f'dependency "uim-framework:{package}" version="~>26.11.3"'
+              assert s.count(old) == 1, old
+              s = s.replace(old, f'dependency "uim-framework:{package}" path="../framework"')
+          p.write_text(s)
+          Path("dub.selections.json").unlink(missing_ok=True)
+          PY
+          dub describe --compiler="$DC" --config=open > "$RUNNER_TEMP/platform-stable-graph.json"
+          python3 ../framework/tools/check_foundation_release_graph.py "$RUNNER_TEMP/platform-stable-graph.json" "$FOUNDATION_VERSION"
+          dub build --compiler="$DC" --config=open
+          dub test --compiler="$DC" --config=open

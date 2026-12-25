@@ -6,8 +6,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "120210eac4acaf162152d300e982592b88e109b3"
-FOUNDATION_URL = "git+https://github.com/UIMSolutions/uim-foundation.git"
+PIN = "82194d7d66cd80730dcd98143201b765f42ded7d"  # immutable release source commit
+FOUNDATION_VERSION = "0.2.0"
+FOUNDATION_DEPENDENCY = f'dependency "uim-foundation" version="=={FOUNDATION_VERSION}"'
 VIBE_D_CONSTRAINT = "~>0.10.7"
 
 
@@ -33,6 +34,16 @@ def check_graph(graph):
 
     for node in graph:
         visit(node)
+
+
+def valid_foundation_selection(selected):
+    # Registry selections may be strings or version-only objects. Reject
+    # every repository/path override and any unrecognized source metadata.
+    if isinstance(selected, dict):
+        if set(selected) != {"version"}:
+            return False
+        selected = selected["version"]
+    return selected in (FOUNDATION_VERSION, "v" + FOUNDATION_VERSION)
 
 
 def check_manifests(root):
@@ -71,8 +82,7 @@ def check_manifests(root):
         lock = root / package / "dub.selections.json"
         if lock.is_file():
             selected = json.loads(lock.read_text(encoding="utf-8")).get("versions", {}).get("uim-foundation")
-            if selected is not None and (not isinstance(selected, dict) or
-                    selected.get("version") != PIN or selected.get("repository") != FOUNDATION_URL):
+            if selected is not None and not valid_foundation_selection(selected):
                 raise ValueError("stale Foundation selection: " + str(lock.relative_to(root)))
     if len(owners) != 1:
         raise ValueError("expected exactly one direct Foundation dependency")
@@ -81,14 +91,15 @@ def check_manifests(root):
     pairs = re.findall(attr_pattern, attrs)
     if (package != "core" or name != "uim-foundation" or
             not re.fullmatch(r"[0-9a-f]{40}", PIN) or
-            len(pairs) != 2 or
-            dict(pairs) != {"repository": FOUNDATION_URL, "version": PIN} or
+            not re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", FOUNDATION_VERSION) or
+            len(pairs) != 1 or
+            dict(pairs) != {"version": "==" + FOUNDATION_VERSION} or
             re.sub(attr_pattern, "", attrs).strip()):
         raise ValueError("Foundation must be pinned in core")
 
 
 def check_ecosystem_pin(root):
-    # The pinned independent baseline must match the consumer manifest.
+    # The independent baseline must match the verified release source commit.
     # Require the explicit matrix entry; do not accept a moving branch or a
     # second Foundation entry. The forward canary is a separate workflow.
     text = (root / ".github/workflows/uim-ecosystem.yml").read_text(encoding="utf-8")

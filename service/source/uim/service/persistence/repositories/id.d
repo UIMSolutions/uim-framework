@@ -57,8 +57,12 @@ class IdRepository(TEntity, TId) : BaseRepository!(TEntity), IIdRepository!(TEnt
   }
 
   void removeById(TId id) {
-    auto e = findById(id);
-    remove(e);
+    // A missing lookup returns TEntity.init, whose id can be a valid key
+    // (notably raw integer zero). Only invoke the remove hook on a hit.
+    if (auto found = id in store) {
+      auto entity = *found;
+      remove(entity);
+    }
   }
 
   bool existsAllById(TId[] ids) {
@@ -134,4 +138,33 @@ unittest {
   repo.removeById(TestEntityId.fromValue("1"));
   assert(!repo.existsById(TestEntityId.fromValue("1")));
   assert(repo.countAll() == 1);
+}
+
+version (unittest) {
+  private struct RepositoryNumericEntity(Id) {
+    Id id;
+    string name;
+  }
+}
+
+@safe unittest {
+  import uim.foundation.core.datatypes.identifiers.typed : LongId;
+  alias Raw = RepositoryNumericEntity!long;
+  auto raw = new IdRepository!(Raw, long)();
+  raw.save(Raw(0, "zero"));
+  raw.save(Raw(-1, "negative"));
+  raw.removeById(99);
+  assert(raw.countAll() == 2 && raw.existsById(0));
+  raw.removeById(0);
+  assert(raw.countAll() == 1 && !raw.existsById(0));
+
+  alias Record = LongId!"RepositoryRecord";
+  alias Typed = RepositoryNumericEntity!Record;
+  auto typed = new IdRepository!(Typed, Record)();
+  typed.save(Typed(Record.fromValue(0), "zero"));
+  typed.save(Typed(Record.fromValue(-1), "negative"));
+  typed.removeById(Record.fromValue(99));
+  assert(typed.countAll() == 2 && typed.existsById(Record.fromValue(0)));
+  typed.removeById(Record.fromValue(0));
+  assert(!typed.existsById(Record.fromValue(0)) && typed.countAll() == 1);
 }

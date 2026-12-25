@@ -6,12 +6,15 @@
 module uim.core.containers.sequential.arrays.deduplicate;
 
 import uim.core;
+import foundation = uim.foundation.collections.arrays.deduplicate;
 
 mixin(ShowModule!());
 @safe:
 
 auto deduplicate(T)(T[] arr) {
-  import std.algorithm : unique;
-  import std.array : array;
-  return arr.dup.unique.array;
+  return foundation.deduplicate(arr);
+}
+@safe unittest {
+  assert(deduplicate([1, 1, 2, 1, 1]) == [1, 2, 1]);
+  assert(deduplicate!int(null).length == 0);
 }

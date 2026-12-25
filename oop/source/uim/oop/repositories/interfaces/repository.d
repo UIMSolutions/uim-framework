@@ -28,7 +28,8 @@ interface IRepository(K, V) {
 
   /**
      * Find an entity by its ID.
-     * Returns: The entity or null if not found
+     * Returns: The entity or V.init if not found in the in-memory implementation.
+     * A default value can be stored; use exists to distinguish absence.
      */
   V findById(K id);
 

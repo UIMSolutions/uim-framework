@@ -38,3 +38,16 @@ The root manifest no longer lists commented-out historical package declarations.
 ## Acceptance gates
 
 Run the architecture check and package CI; then test Neko Platform and business application consumers before deprecation or removal. Keep Foundation errors diagnostic-only until an explicit redaction/transport policy is applied. See [compatibility history](foundation-compatibility.md) for precise fallbacks.
+
+
+## Pinned Foundation update — 2026-12-21
+
+Candidate Foundation commit `072969419b6edacc57c752501434fcdb73d2e5e3` replaces `1887ca96f52093ffbe28681b01c7c9fb4eb91f65` in core's sole direct dependency, the architecture contract and the independent ecosystem baseline. The 11-commit delta includes identifier helper/refactoring changes, Plist and the structured validation report API (Foundation #88). DMD and LDC builds/tests, architecture and documentation passed on that Foundation main commit. No lockfile containing Foundation is tracked at the candidate Framework base; do not fabricate a selection.
+
+Existing `uim.errors.ValidationResult` remains the Core compatibility contract. New structured reports should use `uim.foundation.errors.ValidationResult` and explicit `tryLegacyValidation`/`tryModernValidation` at representable boundaries. The Framework regression test covers ordered diagnostics, warning/error severity, round-trip conversion, and nonrepresentable critical severity; the ecosystem fixture checks a composite document key as well as existing numeric, text and UUID invariants. No implicit conversions, public signature changes, or second Foundation dependency.
+
+Historical merge gate: all public package/architecture/ecosystem CI of this candidate, plus successful private ERP validation on the exact candidate (previous ERP PR #14 is not a pass). On 2026-12-21 the owner excluded ERP and the two historical consumers from this consolidation. The [current scope and verified public checkpoint](ecosystem-integration.md#current-release-scope-and-validation--2026-12-21) supersede the ERP-specific gate prospectively; the historical private result remains unverified. All public package/architecture/ecosystem CI and exact merge-revision checks remain required.
+
+## Resource and service identifier consolidation — 2026-12-21
+
+Candidate Foundation pin `06926f450a178837e62331c3e37225e69af67bdd` replaces `072969419b6edacc57c752501434fcdb73d2e5e3` in the core manifest, architecture check and ecosystem baseline only. Foundation #89 merged with DMD/LDC/architecture and documentation green on main. Its short resource helper preserves the existing 16-character format; Framework's generateId, newUUID and serviceInitialEntityId deliberately continue to generate full UUIDs, now using Foundation's canonical generator. Existing text IDs retain leading zeroes, typed numeric and composite keys remain caller-assigned, raw integral initialization continues to reject implicit generation, and zero remains assigned. Regression tests cover these contracts. No import or public compatibility function is removed. Legacy mixins and unrelated Phobos calls are not changed in this batch. The current [public consolidation scope](ecosystem-integration.md#current-release-scope-and-validation--2026-12-21) applies; verify exact candidate and merge CI before release.

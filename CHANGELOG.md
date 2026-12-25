@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — proposed v26.12.2
+## 26.12.3 (GitHub release; stable DUB indexing pending)
+
+- Canonical service UUID generation (#43); numeric, text, UUID and composite identifier contracts retained. Framework now requires exact published Foundation `0.2.0` (#48), source commit `82194d7d66cd80730dcd98143201b765f42ded7d`.
+- Public consolidation scope documented (#42); historical aggregate `uim` archived, no package withdrawal.
+- Restore four published geographic import paths as Foundation forwarding modules; retain canonical type identity and stricter input validation. No binary or invalid-input behavior compatibility is implied.
+- Published [v26.12.3-rc.1](https://github.com/UIMSolutions/uim-framework/releases/tag/v26.12.3-rc.1) and [v26.12.3](https://github.com/UIMSolutions/uim-framework/releases/tag/v26.12.3) at the same verified commit `59b365b12605bd8ceabf7a5263a6b0ac0d18f6bd`. The RC passed independent DUB consumer validation; stable registry indexing still pending as of 2026-12-22. See the [release record](docs/architecture/release-readiness-2026-12-21.md).
+
+## Historical preparation notes — v26.12.2
+
+Published 2026-12-17 at `a3ca3256c6f1c977a86425943c36dff88df6a591`. The following is the historical planning record, not a verified list of changes included in the tag.
 
 - Consolidate portable UUID, collection, numeric, naming, enumeration and error contracts with UIM Foundation, pinned to 120210eac4acaf162152d300e982592b88e109b3.
 - Use Foundation's canonical color, geographic and sort types; retain the Framework geo umbrella, but migrate removed direct geographic import paths to Foundation.
@@ -21,4 +30,4 @@
 
 ### Release status
 
-Unreleased. See [release preparation](docs/architecture/release-26.12.2.md). No compatibility certification or publication is implied.
+Historical preparation record; see [v26.12.2 review](docs/architecture/release-26.12.2.md). The next release requires separate compatibility review and version approval.

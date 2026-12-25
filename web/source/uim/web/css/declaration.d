@@ -6,6 +6,7 @@
 module uim.web.css.declaration;
 
 import uim.web;
+import uim.web.css.syntax : CssScanner, declarationName, trimCss, importantSuffix;
 
 mixin(ShowModule!());
 
@@ -60,55 +61,62 @@ CssDeclaration cssDeclImportant(string property, string value) {
  * Parses declarations, e.g. the output of the helpers in uim.web.css.properties.
  *
  * Semicolons inside strings and parentheses, as in url("a;b"), do not end a declaration.
+ * Missing-colon segments remain ignored; malformed lexical structures throw.
+ * Shared scanner and fixed input/declaration limits also apply to this helper.
  */
 CssDeclaration[] parseCssDeclarations(string declarations) {
-  enum important = "!important";
-
-  CssDeclaration[] result;
-  foreach (part; splitDeclarations(declarations)) {
-    auto colonIndex = part.indexOf(':');
-    if (colonIndex <= 0) {
-      continue;
-    }
-    string value = part[colonIndex + 1 .. $].strip;
-    bool isImportant = value.endsWith(important);
-    if (isImportant) {
-      value = value[0 .. $ - important.length].stripRight;
-    }
-    result ~= new CssDeclaration(part[0 .. colonIndex].strip, value, isImportant);
-  }
-  return result;
+  auto scan = CssScanner(declarations, 1_048_576, 64);
+  // Retain the old helper's handling of segments with no colon. Malformed
+  // lexical structure now fails instead of producing truncated declarations.
+  return readCssDeclarations(scan, false, false, 10_000);
 }
 
-private string[] splitDeclarations(string text) {
-  string[] parts;
-  size_t start;
-  int depth;
-  char quote = 0;
-  for (size_t i; i < text.length; i++) {
-    char c = text[i];
-    if (quote != 0) {
-      if (c == '\\') {
-        i++;
-      } else if (c == quote) {
-        quote = 0;
-      }
-    } else if (c == '"' || c == '\'') {
-      quote = c;
-    } else if (c == '(') {
-      depth++;
-    } else if (c == ')') {
-      depth--;
-    } else if (c == ';' && depth <= 0) {
-      parts ~= text[start .. i];
-      start = i + 1;
+// Shared declaration grammar for the builder helper and full stylesheet
+// parser. The strict mode rejects missing names/colons and malformed blocks.
+// A declaration block consumes its closing brace, standalone input uses EOF.
+package CssDeclaration[] readCssDeclarations(ref CssScanner scan, bool block,
+    bool strict, size_t maxDeclarations) {
+  CssDeclaration[] result;
+  while (true) {
+    scan.skipTrivia();
+    if (scan.eof) {
+      if (block) scan.fail("Unclosed CSS declaration block");
+      return result;
     }
+    if (scan.peek == '}') {
+      if (!block) scan.fail("Unexpected closing CSS block");
+      scan.expect('}');
+      return result;
+    }
+    if (scan.peek == ';') { scan.expect(';'); continue; }
+    auto nameSpan = scan.readUntil(":;}");
+    if (nameSpan.delimiter != ':') {
+      if (strict) scan.fail("CSS declaration requires colon");
+      if (nameSpan.delimiter == ';') { scan.expect(';'); continue; }
+      if (nameSpan.delimiter == '}') scan.fail("Unexpected closing CSS block");
+      return result;
+    }
+    auto name = declarationName(nameSpan.text, scan.maxNesting);
+    if (!strict && name.length == 0) name = trimCss(nameSpan.text);
+    scan.expect(':');
+    auto valueSpan = scan.readUntil(";}");
+    auto value = trimCss(valueSpan.text);
+    bool important;
+    if (valueSpan.bang != size_t.max &&
+        importantSuffix(valueSpan.text[valueSpan.bang + 1 .. $], scan.maxNesting)) {
+      important = true;
+      value = trimCss(valueSpan.text[0 .. valueSpan.bang]);
+    }
+    if (name.length == 0) {
+      if (strict) scan.fail("Unsupported CSS property name");
+    } else {
+      if (strict && value.length == 0 && !name.startsWith("--"))
+        scan.fail("Empty CSS declaration value");
+      if (result.length >= maxDeclarations) scan.fail("CSS declaration limit");
+      result ~= new CssDeclaration(name, value, important);
+    }
+    if (valueSpan.delimiter == ';') scan.expect(';');
   }
-  if (start < text.length) {
-    parts ~= text[start .. $];
-  }
-  
-  return parts;
 }
 
 /// Renders a property/value pair directly, e.g. cssProperty("color", "red") -> "color: red;"
@@ -147,7 +155,20 @@ unittest {
 
   assert(parseCssDeclarations(`background: url("a;b.png"); content: "x;y"`).length == 2);
   assert(parseCssDeclarations("background: url(data:image/png;base64,AA==); color: red").length == 2);
-  assert(parseCssDeclarations(`content: "a\\"; b"; color: red`).length == 2);
+  // A single backslash escapes the quote in a D raw string.
+  assert(parseCssDeclarations(`content: "a\"; b"; color: red`).length == 2);
+  // Two backslashes escape each other; the later quote is unmatched.
+  import std.exception : assertThrown;
+  assertThrown(parseCssDeclarations(`content: "a\\"; b"; color: red`));
   assert(parseCssDeclarations("").length == 0);
   assert(parseCssDeclarations("no colon here").length == 0);
+}
+
+unittest {
+  import std.exception : assertThrown;
+  auto list = parseCssDeclarations("/* note */ color /*x*/: red ! /*flag*/ IMPORTANT; --gap: 1rem");
+  assert(list.length == 2 && list[0].important && list[0].value == "red");
+  assert(list[1].property == "--gap");
+  assertThrown(parseCssDeclarations("color: rgb(1,2"));
+  assertThrown(parseCssDeclarations("color: \"x"));
 }
