@@ -8,7 +8,7 @@ on:
       version:
         description: Published Framework version (without v)
         required: true
-        default: '26.12.4-rc.1'
+        default: '26.12.4'
       revision:
         description: Expected immutable Framework tag commit SHA
         required: true
@@ -23,7 +23,7 @@ concurrency:
   group: framework-release-registry-${{ github.ref }}
   cancel-in-progress: true
 env:
-  FRAMEWORK_VERSION: ${{ inputs.version || '26.12.4-rc.1' }}
+  FRAMEWORK_VERSION: ${{ inputs.version || '26.12.4' }}
   FRAMEWORK_SHA: ${{ inputs.revision || 'b9941ccdbc53b3a679e8b7bcae5fc868e1ff702b' }}
   FOUNDATION_VERSION: ${{ inputs.foundation || '0.3.0' }}
 jobs:
