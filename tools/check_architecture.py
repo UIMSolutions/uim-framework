@@ -6,8 +6,8 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "82194d7d66cd80730dcd98143201b765f42ded7d"  # immutable release source commit
-FOUNDATION_VERSION = "0.2.0"
+PIN = "a79cbcc7009a457fb67e054993523a1e94131712"  # immutable release source commit
+FOUNDATION_VERSION = "0.3.0"
 FOUNDATION_DEPENDENCY = f'dependency "uim-foundation" version="=={FOUNDATION_VERSION}"'
 VIBE_D_CONSTRAINT = "~>0.10.7"
 
