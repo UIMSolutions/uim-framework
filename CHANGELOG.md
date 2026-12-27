@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 26.12.4 candidate
+
+- Require published Foundation `0.3.0` at immutable commit `a79cbcc7009a457fb67e054993523a1e94131712`, identical to the validated RC1. Preserve existing identifier and compatibility APIs.
+- Consolidate the RC-only registry checks into the stable registry gate: verify tag, registry SHA, all 16 subpackages, aggregate and service graphs, LDC build, service tests and public ecosystem consumer. Retain the independent baseline, four Platform configurations, and architecture guards.
+- Existing release `26.12.3` retains Foundation `0.2.0`; no new Framework release is claimed pending CI and release approval.
+
 ## 26.12.3 (GitHub and DUB release)
 
 - Canonical service UUID generation (#43); numeric, text, UUID and composite identifier contracts retained. Framework now requires exact published Foundation `0.2.0` (#48), source commit `82194d7d66cd80730dcd98143201b765f42ded7d`.

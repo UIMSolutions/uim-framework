@@ -18,8 +18,8 @@ on:
 permissions:
   contents: read
 env:
-  FOUNDATION_VERSION: "0.2.0"
-  FOUNDATION_SHA: "82194d7d66cd80730dcd98143201b765f42ded7d"
+  FOUNDATION_VERSION: "0.3.0"
+  FOUNDATION_SHA: "a79cbcc7009a457fb67e054993523a1e94131712"
 jobs:
   registry-consumers:
     runs-on: ubuntu-latest
@@ -28,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: framework
+          persist-credentials: false
       - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
         with:
           compiler: ldc-latest
@@ -38,6 +39,18 @@ jobs:
           refs=$(git ls-remote https://github.com/UIMSolutions/uim-foundation.git "$ref" "$ref^{}")
           actual=$(printf '%s\n' "$refs" | awk -v ref="$ref" '$2 == ref {raw=$1} $2 == ref "^{}" {peeled=$1} END {print (peeled ? peeled : raw)}')
           test "$actual" = "$FOUNDATION_SHA"
+          curl -fsSL --retry 2 --max-time 60 https://code.dlang.org/api/packages/uim-foundation/info > "$RUNNER_TEMP/stable-registry.json"
+          python3 - "$RUNNER_TEMP/stable-registry.json" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          versions = json.loads(Path(sys.argv[1]).read_text())["versions"]
+          matches = [v for v in versions if v["version"] == os.environ["FOUNDATION_VERSION"]]
+          assert len(matches) == 1
+          assert matches[0]["commitID"] == os.environ["FOUNDATION_SHA"]
+          packages = [p["name"] for p in matches[0]["subPackages"]]
+          expected = set("core collections reflection types errors oop json xml yaml ini i18n emf numerics strings testing plist".split())
+          assert len(packages) == len(expected) and set(packages) == expected
+          PY
           cd "$GITHUB_WORKSPACE/framework"
           python3 -c 'import sys, os; sys.path.insert(0,"tools"); from check_architecture import PIN, FOUNDATION_VERSION; assert PIN == os.environ["FOUNDATION_SHA"] and FOUNDATION_VERSION == os.environ["FOUNDATION_VERSION"]'
           mkdir -p "$RUNNER_TEMP/uim-release-dub"
@@ -81,6 +94,10 @@ jobs:
           dub describe --compiler="$DC" > "$RUNNER_TEMP/framework-stable-graph.json"
           python3 tools/check_foundation_release_graph.py "$RUNNER_TEMP/framework-stable-graph.json" "$FOUNDATION_VERSION"
           dub build --compiler="$DC"
+          (cd service
+            dub describe --compiler="$DC" > "$RUNNER_TEMP/service-stable-graph.json"
+            python3 ../tools/check_foundation_release_graph.py "$RUNNER_TEMP/service-stable-graph.json" "$FOUNDATION_VERSION"
+            dub test --compiler="$DC")
           cd tests/ecosystem
           dub describe --compiler="$DC" > "$RUNNER_TEMP/fixture-stable-graph.json"
           python3 ../../tools/check_foundation_release_graph.py "$RUNNER_TEMP/fixture-stable-graph.json" "$FOUNDATION_VERSION"
@@ -90,6 +107,7 @@ jobs:
           repository: UIMSolutions/neko-platform
           ref: 4b682e9a6bcb014372c120d6a7d170ad1bc44209
           path: platform
+          persist-credentials: false
       - name: Validate public platform open configuration against registry prerequisite
         working-directory: platform
         run: |
@@ -109,64 +127,3 @@ jobs:
           python3 ../framework/tools/check_foundation_release_graph.py "$RUNNER_TEMP/platform-stable-graph.json" "$FOUNDATION_VERSION"
           dub build --compiler="$DC" --config=open
           dub test --compiler="$DC" --config=open
-
-  rc-030-framework:
-    name: Foundation 0.3.0 RC compatibility (test-only)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      CANDIDATE_VERSION: "0.3.0-rc.1"
-      CANDIDATE_SHA: "a79cbcc7009a457fb67e054993523a1e94131712"
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: dlang-community/setup-dlang@4c99aa991ce7d19dd3064de0a4f2f6b2f152e2d7
-        with:
-          compiler: ldc-latest
-      - name: Verify the indexed release and use the exact RC in this checkout only
-        shell: bash
-        run: |
-          set -eu
-          ref="refs/tags/v$CANDIDATE_VERSION"
-          refs=$(git ls-remote https://github.com/UIMSolutions/uim-foundation.git "$ref" "$ref^{}")
-          actual=$(printf '%s\n' "$refs" | awk -v ref="$ref" '$2 == ref {raw=$1} $2 == ref "^{}" {peeled=$1} END {print (peeled ? peeled : raw)}')
-          test "$actual" = "$CANDIDATE_SHA"
-          curl -fsSL --retry 2 --max-time 60 https://code.dlang.org/api/packages/uim-foundation/info > "$RUNNER_TEMP/rc-registry.json"
-          python3 - "$RUNNER_TEMP/rc-registry.json" <<'PY'
-          import json, os, sys
-          from pathlib import Path
-          versions = json.loads(Path(sys.argv[1]).read_text())["versions"]
-          matches = [v for v in versions if v["version"] == os.environ["CANDIDATE_VERSION"]]
-          assert len(matches) == 1
-          assert matches[0]["commitID"] == os.environ["CANDIDATE_SHA"]
-          packages = [p["name"] for p in matches[0]["subPackages"]]
-          expected = set("core collections reflection types errors oop json xml yaml ini i18n emf numerics strings testing plist".split())
-          assert len(packages) == len(expected) and set(packages) == expected
-          p = Path("core/dub.sdl")
-          old = 'dependency "uim-foundation" version="==' + os.environ["FOUNDATION_VERSION"] + '"'
-          new = 'dependency "uim-foundation" version="==' + os.environ["CANDIDATE_VERSION"] + '"'
-          s = p.read_text()
-          assert s.count(old) == 1
-          p.write_text(s.replace(old, new))
-          PY
-          test "$(git diff --name-only)" = "core/dub.sdl"
-          work=$(mktemp -d "$RUNNER_TEMP/framework-rc-dub.XXXXXX")
-          echo "DUB_HOME=$work" >> "$GITHUB_ENV"
-      - name: Framework aggregate, service regression and public consumer with RC
-        shell: bash
-        run: |
-          set -eu
-          checker="$GITHUB_WORKSPACE/tools/check_foundation_release_graph.py"
-          dub describe --compiler="$DC" > "$RUNNER_TEMP/framework-rc-graph.json"
-          python3 "$checker" "$RUNNER_TEMP/framework-rc-graph.json" "$CANDIDATE_VERSION"
-          dub build --compiler="$DC"
-          cd service
-          dub describe --compiler="$DC" > "$RUNNER_TEMP/service-rc-graph.json"
-          python3 "$checker" "$RUNNER_TEMP/service-rc-graph.json" "$CANDIDATE_VERSION"
-          dub test --compiler="$DC"
-          cd ../tests/ecosystem
-          dub describe --compiler="$DC" > "$RUNNER_TEMP/fixture-rc-graph.json"
-          python3 "$checker" "$RUNNER_TEMP/fixture-rc-graph.json" "$CANDIDATE_VERSION"
-          dub run --compiler="$DC"
-          printf 'Test-only Framework compatibility with Foundation %s (%s)\n' "$CANDIDATE_VERSION" "$CANDIDATE_SHA" >> "$GITHUB_STEP_SUMMARY"
