@@ -10,6 +10,7 @@ import uim.foundation.strings : NameStyle, tryFormatName;
 void main() @safe {
     testFoundationUpgrade();
     testBooleanCompatibility();
+    testPublishedCoreImportPaths();
     testOwnershipAdapters();
     testPinnedIdentifierInvariants();
     testGeographicCompatibility();
@@ -181,4 +182,13 @@ void main() @safe {
     // Strict validation is intentional; forwarding does not restore old behavior.
     assertThrown(point.distanceTo(oldCoordinate.GeoCoordinateD(91, 0, 0)));
     assertThrown(point.moved(-1, 0));
+}
+
+// These published compatibility paths remain importable until the documented
+// deprecation policy permits removal; they do not supply a second HTML engine.
+@safe void testPublishedCoreImportPaths() {
+    import uim.core.html.dom;
+    import uim.core.html.form;
+    import uim.core.html.table;
+    import uim.core.paths;
 }
