@@ -9,6 +9,7 @@ import uim.foundation.strings : NameStyle, tryFormatName;
 
 void main() @safe {
     testFoundationUpgrade();
+    testBooleanCompatibility();
     testOwnershipAdapters();
     testPinnedIdentifierInvariants();
     testGeographicCompatibility();
@@ -32,6 +33,24 @@ void main() @safe {
     assert(snapshot.category == ErrorCategory.validation);
     auto result = Outcome!int.err(info);
     assert(result.isErr && result.error().issues.length == 1);
+}
+
+@safe void testBooleanCompatibility() {
+    import legacy = uim.core.datatypes.booleans;
+    import directToggle = uim.core.datatypes.booleans.toggle;
+    import directTranslate = uim.core.datatypes.booleans.translate;
+    import foundationToggle = uim.foundation.core.datatypes.booleans.toggle;
+    import foundationTranslate = uim.foundation.core.datatypes.booleans.translate;
+    import uim.core : toggle, translateTo;
+    import uim.core.containers.unordered;
+    import uim.core.datatypes.bsons;
+    import uim.core.datatypes.longs;
+
+    assert(toggle(true) == foundationToggle.toggle(true));
+    assert(legacy.toggle([true, false]) == [false, true]);
+    assert(directToggle.toggle(false));
+    assert(translateTo(false, "yes", "no") == foundationTranslate.translateTo(false, "yes", "no"));
+    assert(directTranslate.translateTo(true, 1, 0) == 1);
 }
 
 @safe void testFoundationUpgrade() {
