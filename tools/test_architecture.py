@@ -145,7 +145,7 @@ class ArchitectureTests(unittest.TestCase):
             original = oop.read_text(encoding="utf-8")
             oop.write_text(original + expected + "\n", encoding="utf-8")
             check_manifests(root)
-            oop.write_text(original + 'dependency "vibe-d" version="~>0.10.6"\n',
+            oop.write_text(original + 'dependency "vibe-d" version="~>0.10.7"\n',
                            encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "vibe-d in oop"):
                 check_manifests(root)
