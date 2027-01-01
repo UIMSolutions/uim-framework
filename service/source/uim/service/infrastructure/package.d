@@ -16,3 +16,4 @@ public:
   import uim.service.infrastructure.tests;
   // Deprecated location (moved to uim.service.persistence)
   import uim.service.infrastructure.stores;
+  import uim.service.infrastructure.routing;
